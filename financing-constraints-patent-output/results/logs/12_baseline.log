@@ -1,0 +1,331 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Single-user 16-core  perpetual
+Serial number: 3851871377
+  Licensed to: 1
+               1
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do scripts/12_baseline.do 
+
+. *==============================================================
+. * 12_baseline.do
+. * 融资约束对企业专利申请量 / 授权量的影响（双向固定效应）
+. * 输出：output/bench_coef.csv  （长表：model,var,b,se,p）
+. *       output/bench_stat.csv  （model,N,r2_a,r2_w）
+. *==============================================================
+. clear all
+
+. set more off
+
+. set linesize 220
+
+. global raw "D:/金融大数据"
+
+. global out "C:/Users/32639/WorkBuddy/金融大数据/output"
+
+. 
+. *---------------- 1. 主表（控制变量 + 城市/行业） ----------------
+. use "$raw/上市公司 控制变量_剔除金融剔除ST或PT已缩尾_含DID.dta", clear
+(上市公司面板（含跨境电商综试区DID政策变量）)
+
+. keep stkcd year 省份 所属城市 Industry 行业代码 企业区域 SOE Size Lev ROA ROE ATO ///
+>      Cashflow INV FIXED Growth Loss Board Indep Dual Top1 Top5 Top10 Balance1 ///
+>      TobinQ ListAge FirmAge INST Mshare Mfee Occupy Big4 Employ
+
+. duplicates drop stkcd year, force
+
+Duplicates in terms of stkcd year
+
+(0 observations are duplicates)
+
+. tempfile base
+
+. save `base', replace
+(file C:\Users\32639\AppData\Local\Temp\ST_77fc_000001.tmp not found)
+file C:\Users\32639\AppData\Local\Temp\ST_77fc_000001.tmp saved as .dta format
+
+. 
+. *---------------- 2. 融资约束 ----------------
+. use "$raw/【2025最新】上市公司融资约束2000-2025/上市公司融资约束2000-2025（已剔除STPT已剔除金融业已缩尾）.dta", clear
+
+. keep stkcd year SA指数 KZ指数 FC指数 WW指数
+
+. rename (SA指数 KZ指数 FC指数 WW指数) (SA_raw KZ FC WW)
+
+. duplicates drop stkcd year, force
+
+Duplicates in terms of stkcd year
+
+(0 observations are duplicates)
+
+. tempfile fc
+
+. save `fc', replace
+(file C:\Users\32639\AppData\Local\Temp\ST_77fc_000002.tmp not found)
+file C:\Users\32639\AppData\Local\Temp\ST_77fc_000002.tmp saved as .dta format
+
+. 
+. *---------------- 3. 专利 ----------------
+. use "$raw/【2025最新】企业专利申请与获得数量/企业专利申请与获得数量（已剔除STPT已剔除金融业已缩尾）.dta", clear
+
+. keep stkcd year 企业专利申请总量 企业专利授权总量 当年独立申请的发明数量 当年独立获得的发明数量
+
+. rename (企业专利申请总量 企业专利授权总量 当年独立申请的发明数量 当年独立获得的发明数量) ///
+>        (pat_apply pat_grant inv_apply inv_grant)
+
+. duplicates drop stkcd year, force
+
+Duplicates in terms of stkcd year
+
+(0 observations are duplicates)
+
+. tempfile pat
+
+. save `pat', replace
+(file C:\Users\32639\AppData\Local\Temp\ST_77fc_000003.tmp not found)
+file C:\Users\32639\AppData\Local\Temp\ST_77fc_000003.tmp saved as .dta format
+
+. 
+. *---------------- 4. 合并与构造 ----------------
+. use `base', clear
+(上市公司面板（含跨境电商综试区DID政策变量）)
+
+. merge 1:1 stkcd year using `fc',  keep(master match) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         2,887
+        from master                     2,887  
+        from using                          0  
+
+    Matched                            55,723  
+    -----------------------------------------
+
+. merge 1:1 stkcd year using `pat', keep(master match) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                           365
+        from master                       365  
+        from using                          0  
+
+    Matched                            58,245  
+    -----------------------------------------
+
+. keep if inrange(year, 2011, 2024)
+(12,031 observations deleted)
+
+. drop if missing(SA_raw, pat_apply, pat_grant, Size, Lev, ROA)
+(2,404 observations deleted)
+
+. 
+. * 被解释变量
+. gen lpat   = ln(1 + pat_apply)
+
+. gen lgrant = ln(1 + pat_grant)
+
+. label var lpat   "专利申请量 ln(1+申请数)"
+
+. label var lgrant "专利授权量 ln(1+授权数)"
+
+. 
+. * 核心解释变量
+. gen SA = abs(SA_raw)
+
+. label var SA "融资约束 SA 指数"
+
+. 
+. * 控制变量
+. gen lnSize  = Size
+
+. gen lnBoard = ln(Board)
+(745 missing values generated)
+
+. gen lnAge   = ln(1 + ListAge)
+
+. label var lnSize  "企业规模"
+
+. label var Lev     "资产负债率"
+
+. label var ROA     "总资产收益率"
+
+. label var Growth  "营业收入增长率"
+
+. label var Cashflow "现金流比率"
+
+. label var ATO     "总资产周转率"
+
+. label var lnBoard "董事会规模"
+
+. label var Indep   "独立董事占比"
+
+. label var Dual    "两职合一"
+
+. label var Top1    "第一大股东持股"
+
+. label var TobinQ  "托宾Q值"
+
+. label var lnAge   "上市年限"
+
+. label var INST    "机构投资者持股"
+
+. label var Mshare  "管理层持股"
+
+. 
+. egen firmid = group(stkcd)
+
+. egen indid  = group(Industry)
+
+. egen cityid = group(所属城市)
+
+. 
+. global X "lnSize Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ lnAge INST Mshare"
+
+. 
+. *---------------- 5. 样本描述 ----------------
+. di "@@@ 样本规模 @@@"
+@@@ 样本规模 @@@
+
+. count
+  44,175
+
+. di "企业数 = " 
+企业数 = 
+
+. qui levelsof stkcd
+
+. di r(r)
+4963
+
+. tab year
+
+       年份 |
+  (从Accper |
+      提取) |      Freq.     Percent        Cum.
+------------+-----------------------------------
+       2011 |      1,884        4.26        4.26
+       2012 |      2,060        4.66        8.93
+       2013 |      2,078        4.70       13.63
+       2014 |      2,141        4.85       18.48
+       2015 |      2,307        5.22       23.70
+       2016 |      2,566        5.81       29.51
+       2017 |      2,982        6.75       36.26
+       2018 |      3,175        7.19       43.45
+       2019 |      3,316        7.51       50.95
+       2020 |      3,633        8.22       59.18
+       2021 |      4,129        9.35       68.53
+       2022 |      4,459       10.09       78.62
+       2023 |      4,773       10.80       89.42
+       2024 |      4,672       10.58      100.00
+------------+-----------------------------------
+      Total |     44,175      100.00
+
+. 
+. *---------------- 6. 回归 ----------------
+. capture program drop wr
+
+. program define wr
+  1.     args m
+  2.     local vlist "SA lnSize Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ lnAge INST Mshare _cons"
+  3.     foreach v of local vlist {
+  4.         capture local b = _b[`v']
+  5.         capture local s = _se[`v']
+  6.         if _rc==0 {
+  7.             local p = 2*ttail(e(df_r), abs(`b'/`s'))
+  8.             file write fh "`m',`v'," (`b') "," (`s') "," (`p') _n
+  9.         }
+ 10.     }
+ 11. end
+
+. 
+. file open fh using "$out/bench_coef.csv", write replace
+(file C:/Users/32639/WorkBuddy/金融大数据/output/bench_coef.csv not found)
+
+. file write fh "model,var,b,se,p" _n
+
+. 
+. file open fs using "$out/bench_stat.csv", write replace
+(file C:/Users/32639/WorkBuddy/金融大数据/output/bench_stat.csv not found)
+
+. file write fs "model,N,r2_a,r2_w,nfirm" _n
+
+. 
+. local m = 0
+
+. foreach y in lpat lgrant {
+  2.     * (a) 仅双向固定效应
+.     local ++m
+  3.     qui reghdfe `y' SA, absorb(firmid year) vce(cluster firmid)
+  4.     wr m`m'
+  5.     di "模型`m': `y' 仅FE  b=" %8.4f _b[SA] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA]/_se[SA])) " N=" e(N)
+  6.     file write fs "m`m'," (e(N)) "," (e(r2_a)) "," (e(r2_w)) ",`e(N_clust)'" _n
+  7. 
+.     * (b) 加控制变量
+.     local ++m
+  8.     qui reghdfe `y' SA $X, absorb(firmid year) vce(cluster firmid)
+  9.     wr m`m'
+ 10.     di "模型`m': `y' +控制  b=" %8.4f _b[SA] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA]/_se[SA])) " N=" e(N)
+ 11.     file write fs "m`m'," (e(N)) "," (e(r2_a)) "," (e(r2_w)) ",`e(N_clust)'" _n
+ 12. 
+.     * (c) 控制 + 行业×年份 固定效应
+.     local ++m
+ 13.     qui reghdfe `y' SA $X, absorb(firmid year indid#year) vce(cluster firmid)
+ 14.     wr m`m'
+ 15.     di "模型`m': `y' +行业年  b=" %8.4f _b[SA] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA]/_se[SA])) " N=" e(N)
+ 16.     file write fs "m`m'," (e(N)) "," (e(r2_a)) "," (e(r2_w)) ",`e(N_clust)'" _n
+ 17. }
+模型1: lpat 仅FE  b= -0.7086 p=0.0001 N=44162
+模型2: lpat +控制  b= -0.6262 p=0.0008 N=42207
+模型3: lpat +行业年  b= -0.4944 p=0.0073 N=42196
+模型4: lgrant 仅FE  b= -0.5868 p=0.0005 N=44162
+模型5: lgrant +控制  b= -0.6895 p=0.0001 N=42207
+模型6: lgrant +行业年  b= -0.5913 p=0.0005 N=42196
+
+. file close fh
+
+. file close fs
+
+. 
+. *---------------- 7. 稳健性（供备注引用） ----------------
+. di "@@@ 稳健性：换 KZ / WW / FC @@@"
+@@@ 稳健性：换 KZ / WW / FC @@@
+
+. foreach x in KZ WW FC {
+  2.     qui reghdfe lpat `x' $X, absorb(firmid year) vce(cluster firmid)
+  3.     di "`x'->lpat  b=" %8.4f _b[`x'] " p=" %6.4f 2*ttail(e(df_r),abs(_b[`x']/_se[`x'])) " N=" e(N)
+  4.     qui reghdfe lgrant `x' $X, absorb(firmid year) vce(cluster firmid)
+  5.     di "`x'->lgrant b=" %8.4f _b[`x'] " p=" %6.4f 2*ttail(e(df_r),abs(_b[`x']/_se[`x'])) " N=" e(N)
+  6. }
+KZ->lpat  b=  0.0101 p=0.0727 N=42207
+KZ->lgrant b=  0.0050 p=0.3364 N=42207
+WW->lpat  b= -0.7695 p=0.0010 N=42206
+WW->lgrant b= -0.4747 p=0.0249 N=42206
+FC->lpat  b= -0.0293 p=0.6084 N=42207
+FC->lgrant b= -0.0487 p=0.3435 N=42207
+
+. di "@@@ 稳健性：PPML（保留零专利样本）@@@"
+@@@ 稳健性：PPML（保留零专利样本）@@@
+
+. qui ppmlhdfe pat_apply SA $X, absorb(firmid year) vce(cluster firmid)
+command ppmlhdfe is unrecognized
+r(199);
+
+end of do-file
+r(199);

@@ -1,0 +1,207 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Single-user 16-core  perpetual
+Serial number: 3851871377
+  Licensed to: 1
+               1
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do scripts/05_battery2.do 
+
+. *==============================================================
+. * 05_battery2.do  被解释变量筛选
+. *==============================================================
+. clear all
+
+. set more off
+
+. set linesize 200
+
+. global raw "D:/金融大数据"
+
+. global out "C:/Users/32639/WorkBuddy/金融大数据/output"
+
+. 
+. *---- 漂绿 ----
+. use "$raw/上市公司-漂绿数据2009-2024/最终结果：gws漂绿2024.dta", clear
+
+. rename code stkcd_s
+
+. gen stkcd = real(stkcd_s)
+
+. keep stkcd year gws esgdis esgper
+
+. drop if missing(stkcd)
+(0 observations deleted)
+
+. duplicates drop stkcd year, force
+
+Duplicates in terms of stkcd year
+
+(0 observations are duplicates)
+
+. save "$out/_gws.dta", replace
+file C:/Users/32639/WorkBuddy/金融大数据/output/_gws.dta saved
+
+. 
+. *---- 两套DID 分别合并 ----
+. foreach shock in gf cb {
+  2.     if "`shock'"=="gf"  local f "$raw/上市公司 控制变量_含绿色金融DID.dta"
+  3.     if "`shock'"=="cb"  local f "$out/_base.dta"
+  4.     use "`f'", clear
+  5.     merge 1:1 stkcd year using "$out/_fc.dta",  keep(master match) nogen
+  6.     merge 1:1 stkcd year using "$out/_pat.dta", keep(master match) nogen
+  7.     merge 1:1 stkcd year using "$out/_gws.dta", keep(master match) nogen
+  8.     merge 1:1 stkcd year using "$out/_co2.dta", keep(master match) nogen
+  9.     keep if inrange(year,2011,2024)
+ 10.     gen SA  = abs(SA_raw)
+ 11.     gen lpat = ln(1+patent_apply)
+ 12.     gen linv = ln(1+inv_apply)
+ 13.     gen lnSize = Size
+ 14.     gen lnBoard = ln(Board)
+ 15.     gen lnAge  = ln(1+ListAge)
+ 16.     egen firmid = group(stkcd)
+ 17.     egen cityid = group(所属城市)
+ 18.     global X1 "lnSize Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ lnAge INST Mshare"
+ 19.     global X0 "Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ"
+ 20. 
+.     di "@@@@@@@@@@ SHOCK = `shock' @@@@@@@@@@"
+ 21.     foreach dv in SA FC KZ WW lpat linv co2int lnco2int gws {
+ 22.         capture confirm variable `dv'
+ 23.         if !_rc {
+ 24.             if "`dv'"=="SA" {
+ 25.                 quietly reghdfe `dv' DID $X0, absorb(firmid year) vce(cluster firmid)
+ 26.             }
+ 27.             else if "`dv'"=="co2int" | "`dv'"=="lnco2int" {
+ 28.                 quietly reghdfe `dv' DID $X1 if has_co2==1, absorb(firmid year) vce(cluster firmid)
+ 29.             }
+ 30.             else {
+ 31.                 quietly reghdfe `dv' DID $X1, absorb(firmid year) vce(cluster firmid)
+ 32.             }
+ 33.             local b = _b[DID]
+ 34.             local s = _se[DID]
+ 35.             local p = 2*ttail(e(df_r), abs(`b'/`s'))
+ 36.             local n = e(N)
+ 37.             di "`shock'  `dv'  b=" %9.5f `b' "  se=" %9.5f `s' "  p=" %6.4f `p' "  N=" `n'
+ 38.         }
+ 39.     }
+ 40. }
+(上市公司控制变量+绿色金融改革创新试验区DID)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         2,910
+        from master                     2,910  
+        from using                          0  
+
+    Matched                            56,331  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                           366
+        from master                       366  
+        from using                          0  
+
+    Matched                            58,875  
+    -----------------------------------------
+(variable stkcd was long, now double to accommodate using data's values)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                        47,192
+        from master                    47,192  
+        from using                          0  
+
+    Matched                            12,049  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            59,241  
+    -----------------------------------------
+(12,192 observations deleted)
+(2,269 missing values generated)
+(260 missing values generated)
+(260 missing values generated)
+(888 missing values generated)
+@@@@@@@@@@ SHOCK = gf @@@@@@@@@@
+gf  SA  b= -0.00341  se=  0.00634  p=0.5905  N=43943
+gf  FC  b= -0.00756  se=  0.00604  p=0.2112  N=42782
+gf  KZ  b= -0.05571  se=  0.05614  p=0.3211  N=42782
+gf  WW  b=  0.00185  se=  0.00153  p=0.2265  N=42781
+gf  lpat  b= -0.07107  se=  0.07187  p=0.3228  N=44628
+gf  linv  b= -0.03549  se=  0.05916  p=0.5487  N=44628
+gf  co2int  b= -0.02392  se=  0.02492  p=0.3372  N=28614
+gf  lnco2int  b=  0.00344  se=  0.03764  p=0.9272  N=28613
+gf  gws  b= -0.19642  se=  0.11953  p=0.1006  N=10449
+(上市公司面板（含跨境电商综试区DID政策变量）)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         2,887
+        from master                     2,887  
+        from using                          0  
+
+    Matched                            55,723  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                           365
+        from master                       365  
+        from using                          0  
+
+    Matched                            58,245  
+    -----------------------------------------
+(variable stkcd was long, now double to accommodate using data's values)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                        46,711
+        from master                    46,711  
+        from using                          0  
+
+    Matched                            11,899  
+    -----------------------------------------
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            58,610  
+    -----------------------------------------
+(12,031 observations deleted)
+(2,246 missing values generated)
+(259 missing values generated)
+(259 missing values generated)
+(878 missing values generated)
+@@@@@@@@@@ SHOCK = cb @@@@@@@@@@
+cb  SA  b= -0.00112  se=  0.00159  p=0.4809  N=43503
+cb  FC  b=  0.00425  se=  0.00257  p=0.0986  N=42351
+cb  KZ  b=  0.01706  se=  0.02155  p=0.4285  N=42351
+cb  WW  b= -0.00081  se=  0.00051  p=0.1157  N=42350
+cb  lpat  b=  0.00014  se=  0.02247  p=0.9952  N=44180
+cb  linv  b=  0.00429  se=  0.01881  p=0.8196  N=44180
+cb  co2int  b= -0.00971  se=  0.00672  p=0.1482  N=28299
+cb  lnco2int  b= -0.00035  se=  0.00973  p=0.9714  N=28298
+cb  gws  b=  0.00201  se=  0.05048  p=0.9682  N=10323
+
+. 
+end of do-file

@@ -1,0 +1,58 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Single-user 16-core  perpetual
+Serial number: 3851871377
+  Licensed to: 1
+               1
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do scripts/04_battery.do 
+
+. *==============================================================
+. * 04_battery.do  被解释变量筛选（绿色金融 / 跨境电商 两套DID）
+. *==============================================================
+. clear all
+
+. set more off
+
+. set linesize 200
+
+. global raw "D:/金融大数据"
+
+. global out "C:/Users/32639/WorkBuddy/金融大数据/output"
+
+. 
+. * 漂绿
+. use "$raw/上市公司-漂绿数据2009-2024/最终结果：gws漂绿2024.dta", clear
+
+. describe, short
+
+Contains data from D:/金融大数据/上市公司-漂绿数据2009-2024/最终结果：gws漂绿2024.dta
+ Observations:        13,202                  
+    Variables:            12                  29 Dec 2025 11:42
+Sorted by: code  year
+
+. di "变量：" 
+变量：
+
+. ds
+code          year          huazhenge     industry      bloomberge    bloommean     bloomstd      huazhengmean  huazhengstd   esgdis        esgper        gws
+
+. 
+end of do-file

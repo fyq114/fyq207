@@ -1,0 +1,243 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Single-user 16-core  perpetual
+Serial number: 3851871377
+  Licensed to: 1
+               1
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do scripts/30_final.do 
+
+. clear all
+
+. set more off
+
+. set linesize 240
+
+. global out "C:/Users/32639/WorkBuddy/金融大数据/output"
+
+. global tab "C:/Users/32639/WorkBuddy/金融大数据/output/tabs"
+
+. capture mkdir "$tab"
+
+. use "$out/_ana.dta", clear
+(上市公司面板（含跨境电商综试区DID政策变量）)
+
+. 
+. *==============================================================
+. * 变量构造
+. *==============================================================
+. gen lgrant   = ln(1+patent_grant)
+(259 missing values generated)
+
+. gen lnongrant= ln(1+(patent_apply-inv_apply)) if patent_apply>=inv_apply
+(259 missing values generated)
+
+. replace lnongrant = 0 if missing(lnongrant)
+(259 real changes made)
+
+. gen lnSize2  = lnSize^2
+
+. gen byte east = (企业区域==2)
+
+. 
+. global X  "lnSize Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ lnAge INST Mshare"
+
+. global XN "Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ INST Mshare"
+
+. 
+. *--- 超额融资约束：剔除 SA 指数由规模/年龄构造的机械成分 ---
+. quietly regress SA lnSize lnSize2 lnAge
+
+. predict SA_res, resid
+(2,246 missing values generated)
+
+. label var SA_res "超额融资约束(SA剔除规模年龄机械成分)"
+
+. 
+. *--- 滞后项 ---
+. xtset firmid year
+
+Panel variable: firmid (unbalanced)
+ Time variable: year, 2011 to 2024, but with gaps
+         Delta: 1 unit
+
+. gen LSA = L.SA
+(7,937 missing values generated)
+
+. gen LSA_res = L.SA_res
+(7,937 missing values generated)
+
+. 
+. save "$out/_final.dta", replace
+(file C:/Users/32639/WorkBuddy/金融大数据/output/_final.dta not found)
+file C:/Users/32639/WorkBuddy/金融大数据/output/_final.dta saved
+
+. 
+. *==============================================================
+. * 表2 基准回归
+. *==============================================================
+. eststo clear
+
+. eststo m1: quietly reghdfe lpat   SA, absorb(firmid year) vce(cluster firmid)
+
+. eststo m2: quietly reghdfe lpat   SA $X, absorb(firmid year) vce(cluster firmid)
+
+. eststo m3: quietly reghdfe lpat   SA $X, absorb(firmid year indid#year) vce(cluster firmid)
+
+. eststo m4: quietly reghdfe lgrant SA $X, absorb(firmid year) vce(cluster firmid)
+
+. eststo m5: quietly reghdfe lgrant SA $X, absorb(firmid year indid#year) vce(cluster firmid)
+
+. eststo m6: quietly reghdfe linv   SA $X, absorb(firmid year) vce(cluster firmid)
+
+. esttab m1 m2 m3 m4 m5 m6 using "$tab/t2.csv", replace ///
+>     keep(SA) b(%9.4f) se(%9.4f) star(* 0.10 ** 0.05 *** 0.01) ///
+>     stats(N r2_a, fmt(%9.0f %9.4f)) nogaps plain
+(file C:/Users/32639/WorkBuddy/金融大数据/output/tabs/t2.csv not found)
+(output written to C:/Users/32639/WorkBuddy/金融大数据/output/tabs/t2.csv)
+
+. 
+. *==============================================================
+. * 表3 超额融资约束
+. *==============================================================
+. eststo clear
+
+. eststo e1: quietly reghdfe lpat   SA_res $XN, absorb(firmid year) vce(cluster firmid)
+
+. eststo e2: quietly reghdfe lpat   SA_res $XN, absorb(firmid year indid#year) vce(cluster firmid)
+
+. eststo e3: quietly reghdfe lgrant SA_res $XN, absorb(firmid year) vce(cluster firmid)
+
+. eststo e4: quietly reghdfe lgrant SA_res $XN, absorb(firmid year indid#year) vce(cluster firmid)
+
+. eststo e5: quietly reghdfe linv   SA_res $XN, absorb(firmid year) vce(cluster firmid)
+
+. eststo e6: quietly reghdfe lnongrant SA_res $XN, absorb(firmid year) vce(cluster firmid)
+
+. esttab e1 e2 e3 e4 e5 e6 using "$tab/t3.csv", replace ///
+>     keep(SA_res) b(%9.4f) se(%9.4f) star(* 0.10 ** 0.05 *** 0.01) ///
+>     stats(N r2_a, fmt(%9.0f %9.4f)) nogaps plain
+(file C:/Users/32639/WorkBuddy/金融大数据/output/tabs/t3.csv not found)
+(output written to C:/Users/32639/WorkBuddy/金融大数据/output/tabs/t3.csv)
+
+. 
+. *==============================================================
+. * 表4 面板负二项固定效应（IRR，对标贾俊生2017）
+. *==============================================================
+. eststo clear
+
+. eststo n1: quietly xtnbreg patent_apply SA $X i.year, fe
+
+. eststo n2: quietly xtnbreg patent_grant SA $X i.year, fe
+
+. eststo n3: quietly xtnbreg inv_apply    SA $X i.year, fe
+
+. esttab n1 n2 n3 using "$tab/t4.csv", replace ///
+>     keep(SA) b(%9.4f) se(%9.4f) star(* 0.10 ** 0.05 *** 0.01) ///
+>     stats(N) nogaps plain
+(file C:/Users/32639/WorkBuddy/金融大数据/output/tabs/t4.csv not found)
+(output written to C:/Users/32639/WorkBuddy/金融大数据/output/tabs/t4.csv)
+
+. 
+. *==============================================================
+. * 表5 稳健性
+. *==============================================================
+. eststo clear
+
+. eststo r1: quietly reghdfe lpat WW  $X, absorb(firmid year) vce(cluster firmid)
+
+. eststo r2: quietly reghdfe lpat LSA $X, absorb(firmid year) vce(cluster firmid)
+
+. eststo r3: quietly reghdfe lpat SA_res $XN if !inrange(year,2020,2022), absorb(firmid year) vce(cluster firmid)
+
+. eststo r4: quietly reghdfe lpat SA_res $XN if SOE==0, absorb(firmid year) vce(cluster firmid)
+
+. eststo r5: quietly reghdfe linv SA_res $XN, absorb(firmid year indid#year) vce(cluster firmid)
+
+. eststo r6: quietly reghdfe lgrant LSA_res $XN, absorb(firmid year) vce(cluster firmid)
+
+. esttab r1 r2 r3 r4 r5 r6 using "$tab/t5.csv", replace ///
+>     keep(WW LSA SA_res LSA_res) b(%9.4f) se(%9.4f) star(* 0.10 ** 0.05 *** 0.01) ///
+>     stats(N r2_a, fmt(%9.0f %9.4f)) nogaps plain
+(file C:/Users/32639/WorkBuddy/金融大数据/output/tabs/t5.csv not found)
+(output written to C:/Users/32639/WorkBuddy/金融大数据/output/tabs/t5.csv)
+
+. 
+. *==============================================================
+. * 表6 异质性（区域）
+. *==============================================================
+. eststo clear
+
+. eststo h1: quietly reghdfe lpat SA_res $XN if 企业区域==2, absorb(firmid year) vce(cluster firmid)
+
+. eststo h2: quietly reghdfe lpat SA_res $XN if 企业区域==1, absorb(firmid year) vce(cluster firmid)
+
+. eststo h3: quietly reghdfe lpat SA_res $XN if 企业区域==0, absorb(firmid year) vce(cluster firmid)
+
+. esttab h1 h2 h3 using "$tab/t6.csv", replace ///
+>     keep(SA_res) b(%9.4f) se(%9.4f) star(* 0.10 ** 0.05 *** 0.01) ///
+>     stats(N r2_a, fmt(%9.0f %9.4f)) nogaps plain
+(file C:/Users/32639/WorkBuddy/金融大数据/output/tabs/t6.csv not found)
+(output written to C:/Users/32639/WorkBuddy/金融大数据/output/tabs/t6.csv)
+
+. 
+. *==============================================================
+. * 表1 描述性统计
+. *==============================================================
+. estpost summarize lpat lgrant linv lnongrant SA SA_res KZ WW ///
+>     lnSize Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ lnAge INST Mshare if !missing(lpat), detail
+
+             |  e(count)   e(sum_w)    e(mean)     e(Var)      e(sd)  e(skewn~)  e(kurto~)     e(sum)     e(min)     e(max)      e(p1)      e(p5)     e(p10)     e(p25)     e(p50)     e(p75)     e(p90)     e(p95)     e(p99) 
+-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+        lpat |     46320      46320   1.942932    2.81397   1.677489   .3658231   2.166306   89996.62          0   6.059123          0          0          0          0    1.94591   3.178054   4.174387   4.859812   6.059123 
+      lgrant |     46320      46320   1.754865   2.429989   1.558842   .4749601    2.32175   81285.35          0   5.771441          0          0          0          0   1.791759   2.890372   3.871201   4.532599   5.771441 
+        linv |     46320      46320   1.190293    1.81631   1.347705   .9441016   3.050601   55134.37          0   5.187386          0          0          0          0   .6931472   2.079442   3.135494   3.806663   5.187386 
+   lnongrant |     46320      46320   1.548581   2.454148   1.566572   .6707018    2.47896   71730.27          0   6.059123          0          0          0          0   1.386294    2.70805     3.7612   4.465908   5.521461 
+          SA |     44175      44175   3.865151   .0735929   .2712802   .0064683   3.083269     170743   3.064028   4.561322   3.191701   3.431447   3.526637   3.678274   3.865431   4.037852   4.217151   4.317878   4.558374 
+      SA_res |     44175      44175   -.000084   .0498505   .2232723   .4550092   3.209625  -3.712724  -.6507241   1.090641   -.440982  -.3279133  -.2746382  -.1616591    -.01555   .1404447   .2963521   .3866444   .5972055 
+          KZ |     44175      44175   1.161324   6.122285   2.474325  -.5046423   3.780133   51301.49  -6.564195   7.704912  -6.564195  -3.347594  -1.983727   -.210035   1.395813   2.754863    3.98825   4.822044   6.784128 
+          WW |     44154      44154  -1.017485   .0048832     .06988  -.3479071   3.272868  -44926.02  -1.218107     -.8403  -1.218107  -1.141832  -1.107808  -1.059068  -1.013402   -.971273   -.932327   -.907994   -.864995 
+      lnSize |     46320      46320   22.20512   1.711799   1.308357    .789147    3.53043    1028541   19.56277   26.45228   19.93958   20.41409   20.71332   21.26857   21.99762   22.93643   23.99675    24.6981   26.10927 
+         Lev |     46320      46320   .4119505   .0432255   .2079075   .2707222   2.275822   19081.55   .0318682   .9347042   .0564805   .0993789   .1406485   .2432635   .4009708   .5645502   .6970003   .7743198   .8915737 
+         ROA |     46319      46319   .0376427   .0045838   .0677035  -1.124449   8.193304   1743.571   -.374996    .255226   -.208251   -.079128   -.027618    .011923    .038114    .071667     .10994     .13718     .20619 
+      Growth |     46296      46296   .1359317   .1367671   .3698204   2.979418   20.58965   6293.092   -.654414   3.808222   -.524888   -.304635   -.191636    -.04517    .085636   .2383765    .461053    .697239   1.726426 
+    Cashflow |     46320      46320   .0460167    .004625   .0680077  -.0761781   3.940385   2131.492  -.1994403   .2656142  -.1454848  -.0672698  -.0341144   .0080992   .0455386   .0858683   .1276612   .1587034   .2225273 
+         ATO |     46315      46315   .6240883   .1783342   .4222963   1.977045   8.564419   28904.65    .053673   2.891314    .080284    .156359    .218463    .351525    .532929    .771515   1.104648   1.420462   2.370448 
+     lnBoard |     45477      45477   .7410769   .0094302   .0971092  -.7512707   4.028192   33701.95    .475885   .9962289    .475885   .5831981   .6657298   .6657298    .787195    .787195   .8340325   .8745914   .9419387 
+       Indep |     45477      45477   37.76476   28.93695   5.379308   1.178027   4.311202    1717428      28.57         60      33.33      33.33      33.33      33.33      36.36      42.86      42.86         50      57.14 
+        Dual |     46320      46320   .3030009   .2111959   .4595606   .8573463   1.735043      14035          0          1          0          0          0          0          0          1          1          1          1 
+        Top1 |     46279      46279    .336257   .0219371   .1481119   .5411313   2.705913   15561.64    .074013    .757786    .087211    .126334    .157834    .221851      .3125    .433883    .545486    .612995    .727182 
+      TobinQ |     46320      46320   1.987025   1.695632   1.302165   3.372698   21.45221   92039.01    .788775   16.64723    .834803    .959608   1.041638   1.230565   1.578353   2.242525   3.319274   4.436121   7.275938 
+       lnAge |     46320      46320   1.046957   .1537871    .392157   -1.28679    4.05256   48495.03          0   1.496434          0          0    .526589   .8697417   1.162283   1.343703   1.429846   1.448822   1.481877 
+        INST |     45440      45440   .4256923   .0623853   .2497705   .0037086   1.920542   19343.46    .001024    .923765      .0045   .0320235   .0727655    .210682   .4351405   .6292615    .756876    .821931    .906083 
+      Mshare |     44323      44323   15.19888   407.8781   20.19599   1.115361   2.935429     673660          0     70.382          0          0          0      .0032     2.2118    28.9722     48.824     57.525    67.9598 
+
+. esttab using "$tab/t1.csv", replace ///
+>     cells("count mean sd p50 min max") noobs nogaps plain
+(tabulating estimates stored by eststo; specify "." to tabulate the active results)
+(file C:/Users/32639/WorkBuddy/金融大数据/output/tabs/t1.csv not found)
+(output written to C:/Users/32639/WorkBuddy/金融大数据/output/tabs/t1.csv)
+
+. 
+. di "===== 全部表格已导出 ====="
+===== 全部表格已导出 =====
+
+. 
+end of do-file

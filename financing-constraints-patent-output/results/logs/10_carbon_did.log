@@ -1,0 +1,147 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Single-user 16-core  perpetual
+Serial number: 3851871377
+  Licensed to: 1
+               1
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do scripts/10_carbon_did.do 
+
+. clear all
+
+. set more off
+
+. set linesize 200
+
+. global out "C:/Users/32639/WorkBuddy/金融大数据/output"
+
+. use "$out/_ana.dta", clear
+(上市公司面板（含跨境电商综试区DID政策变量）)
+
+. gen byte pilot = inlist(所属城市,"北京市","天津市","上海市","重庆市","广州市","深圳市","武汉市")
+
+. gen byte post13 = (year>=2013)
+
+. gen DIDc = pilot*post13
+
+. replace DIDc = 0 if missing(所属城市)
+(0 real changes made)
+
+. global X "lnSize Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ lnAge INST Mshare"
+
+. tab DIDc
+
+       DIDc |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          0 |     32,912       70.66       70.66
+          1 |     13,667       29.34      100.00
+------------+-----------------------------------
+      Total |     46,579      100.00
+
+. foreach y in lpat linv patent_grant lninv {
+  2.   capture confirm variable `y'
+  3.   if !_rc {
+  4.     quietly reghdfe `y' DIDc $X, absorb(firmid year) vce(cluster firmid)
+  5.     di "DIDc->`y' b=" %10.4f _b[DIDc] " p=" %6.4f 2*ttail(e(df_r),abs(_b[DIDc]/_se[DIDc])) " N=" e(N)
+  6.   }
+  7. }
+DIDc->lpat b=   -0.0271 p=0.5458 N=44180
+DIDc->linv b=   -0.0605 p=0.1089 N=44180
+DIDc->patent_grant b=   -2.0617 p=0.1513 N=44180
+
+. * 2010-2022 子样本
+. foreach y in lpat linv {
+  2.     quietly reghdfe `y' DIDc $X if inrange(year,2010,2022), absorb(firmid year) vce(cluster firmid)
+  3.     di "2010-22 DIDc->`y' b=" %10.4f _b[DIDc] " p=" %6.4f 2*ttail(e(df_r),abs(_b[DIDc]/_se[DIDc])) " N=" e(N)
+  4. }
+2010-22 DIDc->lpat b=   -0.0176 p=0.6822 N=34917
+2010-22 DIDc->linv b=   -0.0540 p=0.1368 N=34917
+
+. * 平行趋势：事件研究
+. gen ev = year - 2013 if pilot==1
+(31,590 missing values generated)
+
+. forvalues k=4(-1)1 {
+  2.     gen d_`k' = (ev==-`k')
+  3. }
+
+. forvalues k=0/8 {
+  2.     gen d`k' = (ev==`k')
+  3. }
+
+. reghdfe linv d_4 d_3 d_2 d0 d1 d2 d3 d4 d5 d6 d7 d8 $X, absorb(firmid year) vce(cluster firmid)
+(dropped 74 singleton observations)
+(MWFE estimator converged in 7 iterations)
+note: d_4 omitted because of collinearity
+note: d_3 omitted because of collinearity
+
+HDFE Linear regression                            Number of obs   =     44,180
+Absorbing 2 HDFE groups                           F(  24,   5105) =       6.19
+Statistics robust to heteroskedasticity           Prob > F        =     0.0000
+                                                  R-squared       =     0.7663
+                                                  Adj R-squared   =     0.7355
+                                                  Within R-sq.    =     0.0087
+Number of clusters (firmid)  =      5,106         Root MSE        =     0.6920
+
+                             (Std. err. adjusted for 5,106 clusters in firmid)
+------------------------------------------------------------------------------
+             |               Robust
+        linv | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         d_4 |          0  (omitted)
+         d_3 |          0  (omitted)
+         d_2 |    .038516   .0467168     0.82   0.410     -.053069     .130101
+          d0 |  -.0189371   .0424437    -0.45   0.655    -.1021448    .0642707
+          d1 |  -.0226552   .0423464    -0.53   0.593    -.1056723    .0603619
+          d2 |  -.0476778   .0393158    -1.21   0.225    -.1247535     .029398
+          d3 |  -.0437686   .0372098    -1.18   0.240    -.1167158    .0291786
+          d4 |  -.0075623   .0361442    -0.21   0.834    -.0784203    .0632958
+          d5 |  -.0754982   .0335961    -2.25   0.025     -.141361   -.0096354
+          d6 |  -.0006639   .0314379    -0.02   0.983    -.0622958    .0609679
+          d7 |   .0244184   .0277607     0.88   0.379    -.0300046    .0788414
+          d8 |     .03391   .0229076     1.48   0.139    -.0109987    .0788187
+      lnSize |   .1159863    .019721     5.88   0.000     .0773246    .1546481
+         Lev |  -.1158089   .0565561    -2.05   0.041    -.2266831   -.0049347
+         ROA |   .4250305   .0955053     4.45   0.000     .2377992    .6122619
+      Growth |  -.0356916   .0104929    -3.40   0.001    -.0562621   -.0151211
+    Cashflow |  -.1668321   .0686836    -2.43   0.015    -.3014814   -.0321827
+         ATO |   .0091912   .0283971     0.32   0.746    -.0464792    .0648617
+     lnBoard |  -.0685668   .1313419    -0.52   0.602    -.3260533    .1889196
+       Indep |  -.0002968   .0018168    -0.16   0.870    -.0038586    .0032649
+        Dual |  -.0113343    .017158    -0.66   0.509    -.0449713    .0223027
+        Top1 |   .1502576   .1258242     1.19   0.232    -.0964117    .3969269
+      TobinQ |   .0032614   .0055977     0.58   0.560    -.0077125    .0142353
+       lnAge |   .0871235   .0288679     3.02   0.003     .0305301    .1437169
+        INST |  -.0390478   .0744641    -0.52   0.600    -.1850293    .1069337
+      Mshare |    .004381   .0008294     5.28   0.000      .002755    .0060069
+       _cons |  -1.470041   .4598157    -3.20   0.001    -2.371477   -.5686046
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      firmid |      5106        5106           0    *|
+        year |        14           1          13     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. 
+end of do-file

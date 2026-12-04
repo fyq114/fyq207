@@ -1,0 +1,162 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Single-user 16-core  perpetual
+Serial number: 3851871377
+  Licensed to: 1
+               1
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do scripts/20_diag.do 
+
+. clear all
+
+. set more off
+
+. set linesize 220
+
+. global out "C:/Users/32639/WorkBuddy/金融大数据/output"
+
+. use "$out/_ana.dta", clear
+(上市公司面板（含跨境电商综试区DID政策变量）)
+
+. 
+. *=== 被解释变量 ===
+. gen lgrant = ln(1+patent_grant)
+(259 missing values generated)
+
+. gen lnongrant = ln(1+(patent_apply-inv_apply)) if patent_apply>=inv_apply
+(259 missing values generated)
+
+. replace lnongrant = 0 if missing(lnongrant)
+(259 real changes made)
+
+. 
+. *=== 行业资产可抵押性：先算企业样本期均值，再取行业中位数 ===
+. bysort stkcd: egen fa_m = mean(FIXED)
+
+. bysort indid: egen collat = median(fa_m)
+
+. label var collat "行业资产可抵押性(行业中位固定资产占比)"
+
+. 
+. *=== 融资约束标准化（便于读交互）===
+. egen zSA = std(SA)
+(2,246 missing values generated)
+
+. 
+. global X "lnSize Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ lnAge INST Mshare"
+
+. 
+. di "@@@ 样本概况 @@@"
+@@@ 样本概况 @@@
+
+. sum patent_apply patent_grant if !missing(lpat)
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+patent_apply |     46,320     27.6277    65.46879          0        427
+patent_grant |     46,320    20.13521    47.97656          0        320
+
+. count if patent_apply==0 & !missing(lpat)
+  14,444
+
+. di "零专利申请占比 = " %6.4f r(N)/_N
+零专利申请占比 = 0.3101
+
+. tab year if !missing(lpat)
+
+       年份 |
+  (从Accper |
+      提取) |      Freq.     Percent        Cum.
+------------+-----------------------------------
+       2011 |      1,998        4.31        4.31
+       2012 |      2,187        4.72        9.03
+       2013 |      2,198        4.75       13.78
+       2014 |      2,257        4.87       18.65
+       2015 |      2,429        5.24       23.90
+       2016 |      2,674        5.77       29.67
+       2017 |      3,089        6.67       36.34
+       2018 |      3,287        7.10       43.43
+       2019 |      3,429        7.40       50.84
+       2020 |      3,773        8.15       58.98
+       2021 |      4,320        9.33       68.31
+       2022 |      4,736       10.22       78.53
+       2023 |      5,022       10.84       89.38
+       2024 |      4,921       10.62      100.00
+------------+-----------------------------------
+      Total |     46,320      100.00
+
+. 
+. di "@@@ A1 基准 双向FE @@@"
+@@@ A1 基准 双向FE @@@
+
+. quietly reghdfe lpat SA $X, absorb(firmid year) vce(cluster firmid)
+
+. di "lpat  b=" %9.4f _b[SA] " t=" %6.2f _b[SA]/_se[SA] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA]/_se[SA])) " N=" e(N)
+lpat  b=  -0.6262 t= -3.34 p=0.0008 N=42207
+
+. 
+. di "@@@ A2 加行业x年份FE @@@"
+@@@ A2 加行业x年份FE @@@
+
+. quietly reghdfe lpat SA $X, absorb(firmid year indid#year) vce(cluster firmid)
+
+. di "lpat  b=" %9.4f _b[SA] " t=" %6.2f _b[SA]/_se[SA] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA]/_se[SA])) " N=" e(N)
+lpat  b=  -0.4944 t= -2.68 p=0.0073 N=42196
+
+. 
+. di "@@@ A3 授权端 @@@"
+@@@ A3 授权端 @@@
+
+. quietly reghdfe lgrant SA $X, absorb(firmid year) vce(cluster firmid)
+
+. di "lgrant b=" %9.4f _b[SA] " t=" %6.2f _b[SA]/_se[SA] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA]/_se[SA])) " N=" e(N)
+lgrant b=  -0.6895 t= -4.00 p=0.0001 N=42207
+
+. 
+. di "@@@ A4 发明 @@@"
+@@@ A4 发明 @@@
+
+. quietly reghdfe linv SA $X, absorb(firmid year) vce(cluster firmid)
+
+. di "linv  b=" %9.4f _b[SA] " t=" %6.2f _b[SA]/_se[SA] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA]/_se[SA])) " N=" e(N)
+linv  b=  -0.2270 t= -1.42 p=0.1564 N=42207
+
+. 
+. di "@@@ B 交互：SA x 行业可抵押性 @@@"
+@@@ B 交互：SA x 行业可抵押性 @@@
+
+. gen SA_collat = SA*collat
+(2,246 missing values generated)
+
+. quietly reghdfe lpat SA SA_collat collat $X, absorb(firmid year) vce(cluster firmid)
+
+. di "SA       b=" %9.4f _b[SA] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA]/_se[SA]))
+SA       b=  -0.6986 p=0.0014
+
+. di "SAxcoll  b=" %9.4f _b[SA_collat] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA_collat]/_se[SA_collat])) " N=" e(N)
+SAxcoll  b=   0.4188 p=0.5233 N=42207
+
+. 
+. quietly reghdfe lpat zSA zSA_collat collat $X, absorb(firmid year) vce(cluster firmid)
+variable zSA_collat not found
+r(111);
+
+end of do-file
+r(111);

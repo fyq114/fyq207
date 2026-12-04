@@ -1,0 +1,169 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Single-user 16-core  perpetual
+Serial number: 3851871377
+  Licensed to: 1
+               1
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do scripts/02_build_analysis.do 
+
+. *==============================================================
+. * 02_build_analysis.do
+. * 从 01_prep.do 的三个中间文件直接构建论文所用分析样本
+. * （不依赖碳排放、漂绿等仅用于选题筛查的辅助数据）
+. * 输出：$out/_final2.dta，应与 30_final.do 中的 _final.dta 完全一致
+. *==============================================================
+. clear all
+
+. set more off
+
+. set linesize 200
+
+. global raw "D:/金融大数据"
+
+. global out "C:/Users/32639/WorkBuddy/金融大数据/output"
+
+. 
+. *---- 1. 合并三张表 ----
+. use "$out/_base.dta", clear
+(上市公司面板（含跨境电商综试区DID政策变量）)
+
+. merge 1:1 stkcd year using "$out/_fc.dta",  keep(master match) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         2,887
+        from master                     2,887  
+        from using                          0  
+
+    Matched                            55,723  
+    -----------------------------------------
+
+. merge 1:1 stkcd year using "$out/_pat.dta", keep(master match) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                           365
+        from master                       365  
+        from using                          0  
+
+    Matched                            58,245  
+    -----------------------------------------
+
+. 
+. keep if inrange(year, 2011, 2024)
+(12,031 observations deleted)
+
+. di "样本期观测：" _N
+样本期观测：46579
+
+. 
+. *---- 2. 变量构造 ----
+. gen SA   = abs(SA_raw)
+(2,246 missing values generated)
+
+. gen lpat = ln(1+patent_apply)
+(259 missing values generated)
+
+. gen linv = ln(1+inv_apply)
+(259 missing values generated)
+
+. gen lgrant = ln(1+patent_grant)
+(259 missing values generated)
+
+. gen lnongrant = ln(1+(patent_apply-inv_apply)) if patent_apply>=inv_apply
+(259 missing values generated)
+
+. replace lnongrant = 0 if missing(lnongrant)
+(259 real changes made)
+
+. 
+. gen lnSize  = Size
+
+. gen lnBoard = ln(Board)          // 注意：Board 原始字段已是对数，见 docs/02-research-design.md 5.1
+(878 missing values generated)
+
+. gen lnAge   = ln(1+ListAge)
+
+. gen lnSize2 = lnSize^2
+
+. 
+. egen firmid = group(stkcd)
+
+. egen cityid = group(所属城市)
+
+. egen indid  = group(Industry)
+
+. 
+. *---- 3. 超额融资约束 ----
+. quietly regress SA lnSize lnSize2 lnAge
+
+. predict SA_res, resid
+(2,246 missing values generated)
+
+. label var SA_res "超额融资约束(SA剔除规模年龄机械成分)"
+
+. 
+. *---- 4. 滞后项 ----
+. xtset firmid year
+
+Panel variable: firmid (unbalanced)
+ Time variable: year, 2011 to 2024, but with gaps
+         Delta: 1 unit
+
+. gen LSA     = L.SA
+(7,937 missing values generated)
+
+. gen LSA_res = L.SA_res
+(7,937 missing values generated)
+
+. 
+. compress
+  variable inv_grant was int now byte
+  variable patent_apply was float now int
+  variable patent_grant was float now int
+  variable firmid was float now int
+  variable cityid was float now int
+  variable indid was float now byte
+  (558,948 bytes saved)
+
+. save "$out/_final2.dta", replace
+(file C:/Users/32639/WorkBuddy/金融大数据/output/_final2.dta not found)
+file C:/Users/32639/WorkBuddy/金融大数据/output/_final2.dta saved
+
+. 
+. *---- 5. 自检：基准系数应复现 -0.6262 ----
+. global X  "lnSize Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ lnAge INST Mshare"
+
+. quietly reghdfe lpat SA $X, absorb(firmid year) vce(cluster firmid)
+
+. di "@@@ 自检 lpat b=" %9.4f _b[SA] " t=" %6.2f _b[SA]/_se[SA] " N=" e(N)
+@@@ 自检 lpat b=  -0.6262 t= -3.34 N=42207
+
+. quietly reghdfe lgrant SA $X, absorb(firmid year) vce(cluster firmid)
+
+. di "@@@ 自检 lgrant b=" %9.4f _b[SA] " t=" %6.2f _b[SA]/_se[SA] " N=" e(N)
+@@@ 自检 lgrant b=  -0.6895 t= -4.00 N=42207
+
+. di "共 " _N " 个观测"
+共 46579 个观测
+
+. 
+end of do-file

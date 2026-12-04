@@ -1,0 +1,106 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Single-user 16-core  perpetual
+Serial number: 3851871377
+  Licensed to: 1
+               1
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do scripts/31_margin.do 
+
+. clear all
+
+. set more off
+
+. set linesize 220
+
+. global out "C:/Users/32639/WorkBuddy/金融大数据/output"
+
+. use "$out/_final.dta", clear
+(上市公司面板（含跨境电商综试区DID政策变量）)
+
+. global XN "Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ INST Mshare"
+
+. gen byte anypat = (patent_apply>0) if !missing(patent_apply)
+(259 missing values generated)
+
+. gen byte anygrt = (patent_grant>0) if !missing(patent_grant)
+(259 missing values generated)
+
+. 
+. di "@@@ 广延边际：是否申请专利 @@@"
+@@@ 广延边际：是否申请专利 @@@
+
+. quietly reghdfe anypat SA_res $XN, absorb(firmid year) vce(cluster firmid)
+
+. di "ext b=" %9.4f _b[SA_res] " t=" %6.2f _b[SA_res]/_se[SA_res] " N=" e(N)
+ext b=  -0.0206 t= -0.58 N=42207
+
+. quietly reghdfe anygrt SA_res $XN, absorb(firmid year) vce(cluster firmid)
+
+. di "extgrt b=" %9.4f _b[SA_res] " t=" %6.2f _b[SA_res]/_se[SA_res] " N=" e(N)
+extgrt b=  -0.0584 t= -1.62 N=42207
+
+. 
+. di "@@@ 集约边际：申请量>0 子样本 @@@"
+@@@ 集约边际：申请量>0 子样本 @@@
+
+. quietly reghdfe lpat SA_res $XN if patent_apply>0, absorb(firmid year) vce(cluster firmid)
+
+. di "int b=" %9.4f _b[SA_res] " t=" %6.2f _b[SA_res]/_se[SA_res] " N=" e(N)
+int b=  -0.3970 t= -3.59 N=29697
+
+. quietly reghdfe lgrant SA_res $XN if patent_grant>0, absorb(firmid year) vce(cluster firmid)
+
+. di "intgrt b=" %9.4f _b[SA_res] " t=" %6.2f _b[SA_res]/_se[SA_res] " N=" e(N)
+intgrt b=  -0.3815 t= -3.62 N=29634
+
+. 
+. di "@@@ 期初有无专利分组 @@@"
+@@@ 期初有无专利分组 @@@
+
+. gen byte pre = (patent_apply>0 & year<=2012)
+
+. bysort stkcd: egen had = max(pre)
+
+. foreach g in 1 0 {
+  2.   quietly reghdfe lpat SA_res $XN if had==`g', absorb(firmid year) vce(cluster firmid)
+  3.   di "had=`g' b=" %9.4f _b[SA_res] " t=" %6.2f _b[SA_res]/_se[SA_res] " N=" e(N)
+  4. }
+had=1 b=   0.1379 t=  0.42 N=18615
+had=0 b=  -0.5819 t= -4.94 N=23592
+
+. 
+. di "@@@ 分布 @@@"
+@@@ 分布 @@@
+
+. count if anypat==0 & !missing(anypat)
+  14,444
+
+. di "零申请占比=" %6.4f r(N)/_N
+零申请占比=0.3101
+
+. sum anypat if !missing(anypat)
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      anypat |     46,320    .6881693    .4632461          0          1
+
+. 
+end of do-file

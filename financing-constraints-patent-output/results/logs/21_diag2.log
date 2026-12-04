@@ -1,0 +1,195 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Single-user 16-core  perpetual
+Serial number: 3851871377
+  Licensed to: 1
+               1
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do scripts/21_diag2.do 
+
+. clear all
+
+. set more off
+
+. set linesize 220
+
+. global out "C:/Users/32639/WorkBuddy/金融大数据/output"
+
+. use "$out/_ana.dta", clear
+(上市公司面板（含跨境电商综试区DID政策变量）)
+
+. 
+. gen lgrant = ln(1+patent_grant)
+(259 missing values generated)
+
+. bysort stkcd: egen fa_m = mean(FIXED)
+
+. bysort indid: egen collat = median(fa_m)
+
+. 
+. global X "lnSize Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ lnAge INST Mshare"
+
+. 
+. di "@@@ 1 交互：SA x 企业自身固定资产占比 @@@"
+@@@ 1 交互：SA x 企业自身固定资产占比 @@@
+
+. gen SA_FA = SA*FIXED
+(2,246 missing values generated)
+
+. quietly reghdfe lpat SA SA_FA FIXED $X, absorb(firmid year) vce(cluster firmid)
+
+. di "SA     b=" %9.4f _b[SA] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA]/_se[SA]))
+SA     b=  -0.7104 p=0.0003
+
+. di "SAxFA  b=" %9.4f _b[SA_FA] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA_FA]/_se[SA_FA])) " N=" e(N)
+SAxFA  b=   0.5633 p=0.0676 N=42207
+
+. 
+. di "@@@ 2 交互：SA x 行业可抵押性 @@@"
+@@@ 2 交互：SA x 行业可抵押性 @@@
+
+. gen SA_col = SA*collat
+(2,246 missing values generated)
+
+. quietly reghdfe lpat SA SA_col collat $X, absorb(firmid year) vce(cluster firmid)
+
+. di "SAcol  b=" %9.4f _b[SA_col] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA_col]/_se[SA_col])) " N=" e(N)
+SAcol  b=   0.4188 p=0.5233 N=42207
+
+. 
+. di "@@@ 3 交互：SA x 国企 @@@"
+@@@ 3 交互：SA x 国企 @@@
+
+. gen SA_SOE = SA*SOE
+(2,246 missing values generated)
+
+. quietly reghdfe lpat SA SA_SOE $X, absorb(firmid year) vce(cluster firmid)
+
+. di "SASOE  b=" %9.4f _b[SA_SOE] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA_SOE]/_se[SA_SOE])) " N=" e(N)
+SASOE  b=   0.5254 p=0.0000 N=42207
+
+. 
+. di "@@@ 4 交互：SA x 东部 @@@"
+@@@ 4 交互：SA x 东部 @@@
+
+. gen byte east = (企业区域==2)
+
+. gen SA_east = SA*east
+(2,246 missing values generated)
+
+. quietly reghdfe lpat SA SA_east $X, absorb(firmid year) vce(cluster firmid)
+
+. di "SAeast b=" %9.4f _b[SA_east] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA_east]/_se[SA_east])) " N=" e(N)
+SAeast b=  -0.0763 p=0.5247 N=42207
+
+. 
+. di "@@@ 5 交互：SA x 大企业 @@@"
+@@@ 5 交互：SA x 大企业 @@@
+
+. egen sz_med = median(lnSize), by(year)
+
+. gen byte big = (lnSize>=sz_med) if !missing(lnSize)
+
+. gen SA_big = SA*big
+(2,246 missing values generated)
+
+. quietly reghdfe lpat SA SA_big $X, absorb(firmid year) vce(cluster firmid)
+
+. di "SAbig  b=" %9.4f _b[SA_big] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA_big]/_se[SA_big])) " N=" e(N)
+SAbig  b=   0.0008 p=0.9073 N=42207
+
+. 
+. di "@@@ 6 DID 2021 x 低固定资产 @@@"
+@@@ 6 DID 2021 x 低固定资产 @@@
+
+. gen post21 = (year>=2021)
+
+. egen fa_med = median(FIXED), by(year)
+
+. gen byte lowfa = (FIXED <= fa_med) if !missing(FIXED)
+
+. gen DID21 = lowfa*post21
+
+. quietly reghdfe lpat DID21 $X, absorb(firmid year) vce(cluster firmid)
+
+. di "DID21 all  b=" %9.4f _b[DID21] " p=" %6.4f 2*ttail(e(df_r),abs(_b[DID21]/_se[DID21])) " N=" e(N)
+DID21 all  b=  -0.0148 p=0.5509 N=44180
+
+. quietly reghdfe lpat DID21 $X if year>=2015, absorb(firmid year) vce(cluster firmid)
+
+. di "DID21 15+  b=" %9.4f _b[DID21] " p=" %6.4f 2*ttail(e(df_r),abs(_b[DID21]/_se[DID21])) " N=" e(N)
+DID21 15+  b=   0.0095 p=0.6692 N=35773
+
+. 
+. di "@@@ 7 DID 2021 连续强度：流动资产占比 @@@"
+@@@ 7 DID 2021 连续强度：流动资产占比 @@@
+
+. gen liq = 1-FIXED
+
+. gen DIDc21 = liq*post21
+
+. quietly reghdfe lpat DIDc21 $X if year>=2015, absorb(firmid year) vce(cluster firmid)
+
+. di "DIDc21 b=" %9.4f _b[DIDc21] " p=" %6.4f 2*ttail(e(df_r),abs(_b[DIDc21]/_se[DIDc21])) " N=" e(N)
+DIDc21 b=  -0.1454 p=0.1084 N=35773
+
+. 
+. di "@@@ 8 负二项/泊松面板FE @@@"
+@@@ 8 负二项/泊松面板FE @@@
+
+. xtset firmid year
+
+Panel variable: firmid (unbalanced)
+ Time variable: year, 2011 to 2024, but with gaps
+         Delta: 1 unit
+
+. quietly xtpoisson patent_apply SA $X i.year, fe
+
+. di "pois IRR=" %8.3f exp(_b[SA]) " z=" %6.2f _b[SA]/_se[SA] " N=" e(N)
+pois IRR=   1.684 z= 28.79 N=37172
+
+. quietly xtnbreg patent_apply SA $X i.year, fe
+
+. di "nbreg IRR=" %8.3f exp(_b[SA]) " z=" %6.2f _b[SA]/_se[SA] " N=" e(N)
+nbreg IRR=   0.852 z= -3.67 N=37172
+
+. 
+. di "@@@ 9 分布 @@@"
+@@@ 9 分布 @@@
+
+. sum collat, detail
+
+                           collat
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     .0181788       .0181788
+ 5%     .0529089       .0181788
+10%     .0693398       .0181788       Obs              46,579
+25%     .1226862       .0181788       Sum of wgt.      46,579
+
+50%     .1783655                      Mean           .1837022
+                        Largest       Std. dev.      .0874959
+75%     .2395366       .4778324
+90%     .2395366       .4778324       Variance       .0076555
+95%     .3551589       .4778324       Skewness       .8392679
+99%     .4778324       .4778324       Kurtosis       5.213167
+
+. 
+end of do-file

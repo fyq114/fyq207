@@ -1,0 +1,128 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Single-user 16-core  perpetual
+Serial number: 3851871377
+  Licensed to: 1
+               1
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do scripts/11_topicA.do 
+
+. clear all
+
+. set more off
+
+. set linesize 200
+
+. global out "C:/Users/32639/WorkBuddy/金融大数据/output"
+
+. use "$out/_ana.dta", clear
+(上市公司面板（含跨境电商综试区DID政策变量）)
+
+. 
+. gen lgrant   = ln(1+patent_grant)
+(259 missing values generated)
+
+. gen inv_share = inv_apply/patent_apply if patent_apply>0
+(14,703 missing values generated)
+
+. global X "lnSize Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ lnAge INST Mshare"
+
+. 
+. di "@@@ 1 数量：ln专利总量 @@@"
+@@@ 1 数量：ln专利总量 @@@
+
+. quietly reghdfe lpat SA $X, absorb(firmid year) vce(cluster firmid)
+
+. di "lpat  b=" %8.4f _b[SA] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA]/_se[SA])) " N=" e(N)
+lpat  b= -0.6262 p=0.0008 N=42207
+
+. di "@@@ 2 质量：ln发明专利 @@@"
+@@@ 2 质量：ln发明专利 @@@
+
+. quietly reghdfe linv SA $X, absorb(firmid year) vce(cluster firmid)
+
+. di "linv  b=" %8.4f _b[SA] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA]/_se[SA])) " N=" e(N)
+linv  b= -0.2270 p=0.1564 N=42207
+
+. di "@@@ 3 质量结构：发明专利占比 @@@"
+@@@ 3 质量结构：发明专利占比 @@@
+
+. quietly reghdfe inv_share SA $X if patent_apply>0, absorb(firmid year) vce(cluster firmid)
+
+. di "invshare b=" %8.4f _b[SA] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA]/_se[SA])) " N=" e(N)
+invshare b= -0.0318 p=0.5094 N=29697
+
+. di "@@@ 4 授权端：ln授权总量 @@@"
+@@@ 4 授权端：ln授权总量 @@@
+
+. quietly reghdfe lgrant SA $X, absorb(firmid year) vce(cluster firmid)
+
+. di "lgrant b=" %8.4f _b[SA] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA]/_se[SA])) " N=" e(N)
+lgrant b= -0.6895 p=0.0001 N=42207
+
+. di "@@@ 5 异质性：国企 vs 非国企 @@@"
+@@@ 5 异质性：国企 vs 非国企 @@@
+
+. foreach g in 0 1 {
+  2.   quietly reghdfe lpat SA $X if SOE==`g', absorb(firmid year) vce(cluster firmid)
+  3.   di "SOE=`g' b=" %8.4f _b[SA] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA]/_se[SA])) " N=" e(N)
+  4. }
+SOE=0 b= -0.2964 p=0.1781 N=28617
+SOE=1 b= -0.9738 p=0.0021 N=13590
+
+. di "@@@ 6 交互：SA x SOE @@@"
+@@@ 6 交互：SA x SOE @@@
+
+. gen SA_SOE = SA*SOE
+(2,246 missing values generated)
+
+. quietly reghdfe lpat SA SA_SOE $X, absorb(firmid year) vce(cluster firmid)
+
+. di "SA b=" %8.4f _b[SA] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA]/_se[SA]))
+SA b= -0.7640 p=0.0001
+
+. di "SAxSOE b=" %8.4f _b[SA_SOE] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA_SOE]/_se[SA_SOE]))
+SAxSOE b=  0.5254 p=0.0000
+
+. di "@@@ 7 滞后一期 @@"
+@@@ 7 滞后一期 @@
+
+. xtset firmid year
+
+Panel variable: firmid (unbalanced)
+ Time variable: year, 2011 to 2024, but with gaps
+         Delta: 1 unit
+
+. quietly reghdfe lpat L.SA $X, absorb(firmid year) vce(cluster firmid)
+
+. di "L.SA b=" %8.4f _b[L.SA] " p=" %6.4f 2*ttail(e(df_r),abs(_b[L.SA]/_se[L.SA])) " N=" e(N)
+L.SA b= -0.5407 p=0.0054 N=36359
+
+. di "@@@ 8 专利为0的比例 @@@"
+@@@ 8 专利为0的比例 @@@
+
+. count if patent_apply==0
+  14,444
+
+. di "零专利占比=" %6.3f r(N)/_N
+零专利占比= 0.310
+
+. 
+end of do-file

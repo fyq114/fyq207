@@ -1,0 +1,64 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Single-user 16-core  perpetual
+Serial number: 3851871377
+  Licensed to: 1
+               1
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do scripts/33_nbN.do 
+
+. clear all
+
+. set more off
+
+. global out "C:/Users/32639/WorkBuddy/金融大数据/output"
+
+. use "$out/_final.dta", clear
+(上市公司面板（含跨境电商综试区DID政策变量）)
+
+. global X  "lnSize Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ 
+> lnAge INST Mshare"
+
+. xtset firmid year
+
+Panel variable: firmid (unbalanced)
+ Time variable: year, 2011 to 2024, but with gaps
+         Delta: 1 unit
+
+. quietly xtnbreg patent_apply SA $X i.year, fe
+
+. di "N1=" %12.0f e(N) " IRR=" %8.4f exp(_b[SA]) " SE=" %8.4f exp(_b[SA])*_se[S
+> A]
+N1=       37172 IRR=  0.8524 SE=  0.0370
+
+. quietly xtnbreg patent_grant SA $X i.year, fe
+
+. di "N2=" %12.0f e(N) " IRR=" %8.4f exp(_b[SA]) " SE=" %8.4f exp(_b[SA])*_se[S
+> A]
+N2=       37029 IRR=  0.7832 SE=  0.0359
+
+. quietly xtnbreg inv_apply SA $X i.year, fe
+
+. di "N3=" %12.0f e(N) " IRR=" %8.4f exp(_b[SA]) " SE=" %8.4f exp(_b[SA])*_se[S
+> A]
+N3=       34814 IRR=  0.9101 SE=  0.0478
+
+. 
+end of do-file

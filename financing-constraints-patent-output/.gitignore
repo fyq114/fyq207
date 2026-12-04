@@ -1,0 +1,31 @@
+# 原始数据不入库（授权与体积原因），见 data/README.md
+*.dta
+*.dta.bak
+*.xlsx
+*.xls
+
+# Stata 临时文件
+*.smcl
+*.log.bak
+_stata_temp/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# 预览与临时文件
+_preview.*
+_preview*.png
+_p*.pdf
+_p*.png
+_pp*.png
+_pg*.png
+_fg*.png
+_chk*.png
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini

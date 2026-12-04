@@ -1,0 +1,69 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Single-user 16-core  perpetual
+Serial number: 3851871377
+  Licensed to: 1
+               1
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do scripts/32_margin_export.do 
+
+. clear all
+
+. set more off
+
+. set linesize 220
+
+. global out "C:/Users/32639/WorkBuddy/金融大数据/output"
+
+. global tab "C:/Users/32639/WorkBuddy/金融大数据/output/tabs"
+
+. use "$out/_final.dta", clear
+(上市公司面板（含跨境电商综试区DID政策变量）)
+
+. global XN "Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ INST Mshare"
+
+. gen byte anypat = (patent_apply>0) if !missing(patent_apply)
+(259 missing values generated)
+
+. gen byte anygrt = (patent_grant>0) if !missing(patent_grant)
+(259 missing values generated)
+
+. 
+. eststo clear
+
+. eststo g1: quietly reghdfe anypat SA_res $XN, absorb(firmid year) vce(cluster firmid)
+
+. eststo g2: quietly reghdfe anygrt SA_res $XN, absorb(firmid year) vce(cluster firmid)
+
+. eststo g3: quietly reghdfe lpat   SA_res $XN if patent_apply>0, absorb(firmid year) vce(cluster firmid)
+
+. eststo g4: quietly reghdfe lgrant SA_res $XN if patent_grant>0, absorb(firmid year) vce(cluster firmid)
+
+. esttab g1 g2 g3 g4 using "$tab/t7.csv", replace ///
+>     keep(SA_res) b(%9.4f) se(%9.4f) star(* 0.10 ** 0.05 *** 0.01) ///
+>     stats(N r2_a, fmt(%9.0f %9.4f)) nogaps plain
+(file C:/Users/32639/WorkBuddy/金融大数据/output/tabs/t7.csv not found)
+(output written to C:/Users/32639/WorkBuddy/金融大数据/output/tabs/t7.csv)
+
+. di "OK"
+OK
+
+. 
+end of do-file

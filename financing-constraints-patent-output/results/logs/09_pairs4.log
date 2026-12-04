@@ -1,0 +1,76 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Single-user 16-core  perpetual
+Serial number: 3851871377
+  Licensed to: 1
+               1
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do scripts/09_pairs4.do 
+
+. clear all
+
+. set more off
+
+. set linesize 200
+
+. global out "C:/Users/32639/WorkBuddy/金融大数据/output"
+
+. use "$out/_ana.dta", clear
+(上市公司面板（含跨境电商综试区DID政策变量）)
+
+. drop gws
+
+. merge 1:1 stkcd year using "$out/_gws2.dta", keep(master match) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                        35,320
+        from master                    35,320  
+        from using                          0  
+
+    Matched                            11,259  
+    -----------------------------------------
+
+. global X "lnSize Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ lnAge INST Mshare"
+
+. foreach y in co2int lnco2i lnco2int {
+  2.   capture confirm variable `y'
+  3.   if !_rc {
+  4.     quietly reghdfe `y' huazhenge $X if has_co2==1, absorb(firmid year) vce(cluster firmid)
+  5.     di "ESG->`y'  b=" %12.5f _b[huazhenge] " p=" %6.4f 2*ttail(e(df_r),abs(_b[huazhenge]/_se[huazhenge])) " N=" e(N)
+  6.   }
+  7. }
+ESG->co2int  b=    -0.00192 p=0.0003 N=6811
+ESG->lnco2i  b=    -0.00200 p=0.0020 N=6811
+ESG->lnco2int  b=    -0.00200 p=0.0020 N=6811
+
+. quietly reghdfe co2int gws $X if has_co2==1, absorb(firmid year) vce(cluster firmid)
+
+. di "gws->co2int b=" %12.5f _b[gws] " p=" %6.4f 2*ttail(e(df_r),abs(_b[gws]/_se[gws])) " N=" e(N)
+gws->co2int b=     0.00164 p=0.5778 N=6811
+
+. * 碳排放强度 -> 融资约束（城市聚类）
+. quietly reghdfe SA lnco2i Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ if has_co2==1, absorb(firmid year) vce(cluster cityid)
+
+. di "co2->SA(city) b=" %10.4f _b[lnco2i] " p=" %6.4f 2*ttail(e(df_r),abs(_b[lnco2i]/_se[lnco2i])) " N=" e(N)
+co2->SA(city) b=    0.0035 p=0.3259 N=28786
+
+. 
+end of do-file

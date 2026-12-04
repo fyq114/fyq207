@@ -1,0 +1,183 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Single-user 16-core  perpetual
+Serial number: 3851871377
+  Licensed to: 1
+               1
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do scripts/22_diag3.do 
+
+. clear all
+
+. set more off
+
+. set linesize 220
+
+. global out "C:/Users/32639/WorkBuddy/金融大数据/output"
+
+. use "$out/_ana.dta", clear
+(上市公司面板（含跨境电商综试区DID政策变量）)
+
+. 
+. gen lgrant = ln(1+patent_grant)
+(259 missing values generated)
+
+. gen lnongrant = ln(1+(patent_apply-inv_apply)) if patent_apply>=inv_apply
+(259 missing values generated)
+
+. replace lnongrant = 0 if missing(lnongrant)
+(259 real changes made)
+
+. global X "lnSize Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ lnAge INST Mshare"
+
+. 
+. *--- 行业内相对融资约束 ---
+. bysort indid year: egen SA_indmed = median(SA)
+(1,368 missing values generated)
+
+. gen SA_rel = SA - SA_indmed
+(2,246 missing values generated)
+
+. bysort year: egen SA_med = median(SA)
+
+. gen SA_dm = SA - SA_med
+(2,246 missing values generated)
+
+. 
+. di "@@@ 1 行业内相对SA @@@"
+@@@ 1 行业内相对SA @@@
+
+. quietly reghdfe lpat SA_rel $X, absorb(firmid year) vce(cluster firmid)
+
+. di "rel  b=" %9.4f _b[SA_rel] " t=" %6.2f _b[SA_rel]/_se[SA_rel] " N=" e(N)
+rel  b=  -0.5078 t= -3.18 N=42207
+
+. quietly reghdfe lpat SA_dm $X, absorb(firmid year) vce(cluster firmid)
+
+. di "dm   b=" %9.4f _b[SA_dm] " t=" %6.2f _b[SA_dm]/_se[SA_dm] " N=" e(N)
+dm   b=  -0.6262 t= -3.34 N=42207
+
+. quietly reghdfe lpat SA_rel $X, absorb(firmid year indid#year) vce(cluster firmid)
+
+. di "rel+iy b=" %9.4f _b[SA_rel] " t=" %6.2f _b[SA_rel]/_se[SA_rel] " N=" e(N)
+rel+iy b=  -0.4944 t= -2.68 N=42196
+
+. quietly reghdfe lgrant SA_rel $X, absorb(firmid year indid#year) vce(cluster firmid)
+
+. di "rel+iy grant b=" %9.4f _b[SA_rel] " t=" %6.2f _b[SA_rel]/_se[SA_rel] " N=" e(N)
+rel+iy grant b=  -0.5913 t= -3.47 N=42196
+
+. 
+. *--- 广延边际 / 集约边际（钱雪松逻辑）---
+. di "@@@ 2 广延/集约 @@@"
+@@@ 2 广延/集约 @@@
+
+. bysort stkcd (year): gen firstyr = year[1]
+
+. gen byte pre_pat = 0
+
+. replace pre_pat = 1 if patent_apply>0 & year<=2012
+(2,546 real changes made)
+
+. bysort stkcd: egen had_pre = max(pre_pat)
+
+. tab had_pre if !missing(lpat)
+
+    had_pre |      Freq.     Percent        Cum.
+------------+-----------------------------------
+          0 |     26,953       58.19       58.19
+          1 |     19,367       41.81      100.00
+------------+-----------------------------------
+      Total |     46,320      100.00
+
+. 
+. di "-- 有研发基础组 --"
+-- 有研发基础组 --
+
+. quietly reghdfe lpat SA $X if had_pre==1, absorb(firmid year) vce(cluster firmid)
+
+. di "had=1 b=" %9.4f _b[SA] " t=" %6.2f _b[SA]/_se[SA] " N=" e(N)
+had=1 b=  -0.4809 t= -1.74 N=18615
+
+. di "-- 无研发基础组 --"
+-- 无研发基础组 --
+
+. quietly reghdfe lpat SA $X if had_pre==0, absorb(firmid year) vce(cluster firmid)
+
+. di "had=0 b=" %9.4f _b[SA] " t=" %6.2f _b[SA]/_se[SA] " N=" e(N)
+had=0 b=  -0.8148 t= -3.18 N=23592
+
+. di "-- 集约边际：仅申请量>0 --"
+-- 集约边际：仅申请量>0 --
+
+. quietly reghdfe lpat SA $X if patent_apply>0, absorb(firmid year) vce(cluster firmid)
+
+. di "inten b=" %9.4f _b[SA] " t=" %6.2f _b[SA]/_se[SA] " N=" e(N)
+inten b=  -0.3457 t= -1.82 N=29697
+
+. 
+. *--- 稳健性：替换度量 ---
+. di "@@@ 3 替换融资约束度量 @@@"
+@@@ 3 替换融资约束度量 @@@
+
+. foreach v in KZ WW FC {
+  2.   quietly reghdfe lpat `v' $X, absorb(firmid year) vce(cluster firmid)
+  3.   di "`v'  b=" %9.4f _b[`v'] " t=" %6.2f _b[`v']/_se[`v'] " N=" e(N)
+  4. }
+KZ  b=   0.0101 t=  1.79 N=42207
+WW  b=  -0.7695 t= -3.29 N=42206
+FC  b=  -0.0293 t= -0.51 N=42207
+
+. di "@@@ 4 滞后一期 @@@"
+@@@ 4 滞后一期 @@@
+
+. xtset firmid year
+
+Panel variable: firmid (unbalanced)
+ Time variable: year, 2011 to 2024, but with gaps
+         Delta: 1 unit
+
+. gen LSA = L.SA
+(7,937 missing values generated)
+
+. quietly reghdfe lpat LSA $X, absorb(firmid year) vce(cluster firmid)
+
+. di "LSA  b=" %9.4f _b[LSA] " t=" %6.2f _b[LSA]/_se[LSA] " N=" e(N)
+LSA  b=  -0.5407 t= -2.78 N=36359
+
+. 
+. di "@@@ 5 剔除疫情年份 @@@"
+@@@ 5 剔除疫情年份 @@@
+
+. quietly reghdfe lpat SA $X if !inrange(year,2020,2022), absorb(firmid year) vce(cluster firmid)
+
+. di "nocovid b=" %9.4f _b[SA] " t=" %6.2f _b[SA]/_se[SA] " N=" e(N)
+nocovid b=  -0.6359 t= -3.39 N=30066
+
+. 
+. di "@@@ 6 计数模型：行业+年份FE (无企业FE) @@@"
+@@@ 6 计数模型：行业+年份FE (无企业FE) @@@
+
+. quietly ppmlhdfe patent_apply SA $X, absorb(indid year) vce(cluster firmid)
+command ppmlhdfe is unrecognized
+r(199);
+
+end of do-file
+r(199);

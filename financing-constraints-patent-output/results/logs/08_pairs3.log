@@ -1,0 +1,131 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Single-user 16-core  perpetual
+Serial number: 3851871377
+  Licensed to: 1
+               1
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do scripts/08_pairs3.do 
+
+. clear all
+
+. set more off
+
+. set linesize 200
+
+. global out "C:/Users/32639/WorkBuddy/金融大数据/output"
+
+. use "$out/_ana.dta", clear
+(上市公司面板（含跨境电商综试区DID政策变量）)
+
+. drop gws
+
+. merge 1:1 stkcd year using "$out/_gws2.dta", keep(master match) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                        35,320
+        from master                    35,320  
+        from using                          0  
+
+    Matched                            11,259  
+    -----------------------------------------
+
+. gen lnco2i = ln(1+co2int)
+(17,319 missing values generated)
+
+. global X "lnSize Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ lnAge INST Mshare"
+
+. 
+. sum huazhenge, detail
+
+                           E得分
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%        47.63          35.48
+ 5%        52.51          36.59
+10%        55.32          37.11       Obs              11,259
+25%        59.31          37.22       Sum of wgt.      11,259
+
+50%        63.77                      Mean           64.48199
+                        Largest       Std. dev.      7.789537
+75%        69.23           92.3
+90%        75.01           92.3       Variance       60.67689
+95%        78.57           92.3       Skewness       .3306874
+99%        84.65          95.16       Kurtosis       3.242579
+
+. sum co2int, detail
+
+      碳排放强度（吨二氧化碳/万元营业收
+                           入）
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%        .0392          -.113
+ 5%        .0608          .0004
+10%         .073          .0011       Obs              29,260
+25%        .0969          .0027       Sum of wgt.      29,260
+
+50%        .1596                      Mean           .4622209
+                        Largest       Std. dev.      .5779831
+75%        .6261         3.1889
+90%       1.4367         3.2779       Variance       .3340645
+95%       1.7669         3.3156       Skewness       1.641689
+99%       2.2985         3.4544       Kurtosis       4.712293
+
+. 
+. foreach y in lpat linv patent_grant {
+  2.   capture confirm variable `y'
+  3.   if !_rc {
+  4.     quietly reghdfe `y' co2int $X if has_co2==1, absorb(firmid year) vce(cluster firmid)
+  5.     di "co2int->`y' b=" %10.4f _b[co2int] " p=" %6.4f 2*ttail(e(df_r),abs(_b[co2int]/_se[co2int])) " N=" e(N)
+  6.   }
+  7. }
+co2int->lpat b=   -0.0740 p=0.1663 N=28191
+co2int->linv b=   -0.1442 p=0.0010 N=28191
+co2int->patent_grant b=   -4.0780 p=0.0073 N=28191
+
+. foreach y in TobinQ ROA {
+  2.     quietly reghdfe `y' huazhenge $X, absorb(firmid year) vce(cluster firmid)
+  3.     di "ESG->`y' b=" %10.5f _b[huazhenge] " p=" %6.4f 2*ttail(e(df_r),abs(_b[huazhenge]/_se[huazhenge])) " N=" e(N)
+  4. }
+ESG->TobinQ b=   0.00000 p=0.0000 N=10323
+ESG->ROA b=   0.00000 p=0.0095 N=10323
+
+. quietly reghdfe lpat gws $X, absorb(firmid year) vce(cluster firmid)
+
+. di "gws->lpat b=" %10.4f _b[gws] " p=" %6.4f 2*ttail(e(df_r),abs(_b[gws]/_se[gws])) " N=" e(N)
+gws->lpat b=    0.0171 p=0.1461 N=10313
+
+. 
+. * 融资约束->创新 的稳健版：不含规模/年龄控制，看系数是否稳定
+. global XS "Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ"
+
+. quietly reghdfe lpat SA $XS, absorb(firmid year) vce(cluster firmid)
+
+. di "SA->lpat(无Size/Age) b=" %10.4f _b[SA] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA]/_se[SA])) " N=" e(N)
+SA->lpat(无Size/Age) b=   -0.6615 p=0.0004 N=43346
+
+. quietly reghdfe lpat KZ $X, absorb(firmid year) vce(cluster firmid)
+
+. di "KZ->lpat b=" %10.4f _b[KZ] " p=" %6.4f 2*ttail(e(df_r),abs(_b[KZ]/_se[KZ])) " N=" e(N)
+KZ->lpat b=    0.0101 p=0.0727 N=42207
+
+. 
+end of do-file

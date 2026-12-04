@@ -1,0 +1,520 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Single-user 16-core  perpetual
+Serial number: 3851871377
+  Licensed to: 1
+               1
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do scripts/03_compare.do 
+
+. *==============================================================
+. * 03_compare.do  两种政策冲击 × 多个被解释变量 的可行性对比
+. *==============================================================
+. clear all
+
+. set more off
+
+. set linesize 200
+
+. global raw "D:/金融大数据"
+
+. global out "C:/Users/32639/WorkBuddy/金融大数据/output"
+
+. 
+. *=========== 绿色金融试验区 + 融资约束/专利 ===========
+. use "$raw/上市公司 控制变量_含绿色金融DID.dta", clear
+(上市公司控制变量+绿色金融改革创新试验区DID)
+
+. merge 1:1 stkcd year using "$out/_fc.dta", keep(master match) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         2,910
+        from master                     2,910  
+        from using                          0  
+
+    Matched                            56,331  
+    -----------------------------------------
+
+. merge 1:1 stkcd year using "$out/_pat.dta", keep(master match) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                           366
+        from master                       366  
+        from using                          0  
+
+    Matched                            58,875  
+    -----------------------------------------
+
+. keep if inrange(year,2011,2024)
+(12,192 observations deleted)
+
+. gen SA = abs(SA_raw)
+(2,269 missing values generated)
+
+. gen lpat = ln(1+patent_apply)
+(260 missing values generated)
+
+. gen linv = ln(1+inv_apply)
+(260 missing values generated)
+
+. gen lnSize = Size
+
+. gen lnBoard = ln(Board)
+(888 missing values generated)
+
+. gen lnAge  = ln(1+ListAge)
+
+. egen firmid = group(stkcd)
+
+. egen cityid = group(所属城市)
+
+. egen indid  = group(Industry)
+
+. global X0 "Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ"
+
+. global X1 "lnSize Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ lnAge INST Mshare"
+
+. 
+. di "########## GF-A1 SA 无规模年龄 ##########"
+########## GF-A1 SA 无规模年龄 ##########
+
+. reghdfe SA DID $X0, absorb(firmid year) vce(cluster firmid)
+(dropped 61 singleton observations)
+(MWFE estimator converged in 6 iterations)
+
+HDFE Linear regression                            Number of obs   =     43,943
+Absorbing 2 HDFE groups                           F(  11,   4960) =      28.30
+Statistics robust to heteroskedasticity           Prob > F        =     0.0000
+                                                  R-squared       =     0.9675
+                                                  Adj R-squared   =     0.9633
+                                                  Within R-sq.    =     0.0433
+Number of clusters (firmid)  =      4,961         Root MSE        =     0.0519
+
+                             (Std. err. adjusted for 4,961 clusters in firmid)
+------------------------------------------------------------------------------
+             |               Robust
+          SA | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         DID |  -.0034093   .0063354    -0.54   0.591    -.0158294    .0090108
+         Lev |   .0612422   .0074746     8.19   0.000     .0465886    .0758958
+         ROA |  -.0246378   .0100886    -2.44   0.015    -.0444158   -.0048597
+      Growth |   .0077059   .0013273     5.81   0.000     .0051037    .0103081
+    Cashflow |   .0245412   .0071546     3.43   0.001     .0105149    .0385674
+         ATO |   .0031994   .0044391     0.72   0.471    -.0055031     .011902
+     lnBoard |   .0187156   .0138316     1.35   0.176    -.0084005    .0458317
+       Indep |   .0000176   .0002068     0.09   0.932    -.0003878     .000423
+        Dual |  -.0034104   .0014874    -2.29   0.022    -.0063264   -.0004944
+        Top1 |  -.0887003   .0166696    -5.32   0.000    -.1213801   -.0560205
+      TobinQ |  -.0070974   .0008399    -8.45   0.000     -.008744   -.0054509
+       _cons |   3.865871   .0179668   215.17   0.000     3.830648    3.901094
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      firmid |      4961        4961           0    *|
+        year |        14           1          13     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. di "########## GF-A2 SA 全控制 ##########"
+########## GF-A2 SA 全控制 ##########
+
+. reghdfe SA DID $X1, absorb(firmid year) vce(cluster firmid)
+(dropped 70 singleton observations)
+(MWFE estimator converged in 7 iterations)
+
+HDFE Linear regression                            Number of obs   =     42,782
+Absorbing 2 HDFE groups                           F(  15,   4930) =      96.01
+Statistics robust to heteroskedasticity           Prob > F        =     0.0000
+                                                  R-squared       =     0.9711
+                                                  Adj R-squared   =     0.9673
+                                                  Within R-sq.    =     0.1347
+Number of clusters (firmid)  =      4,931         Root MSE        =     0.0487
+
+                             (Std. err. adjusted for 4,931 clusters in firmid)
+------------------------------------------------------------------------------
+             |               Robust
+          SA | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         DID |  -.0021476   .0060012    -0.36   0.720    -.0139125    .0096174
+      lnSize |  -.0079404   .0034228    -2.32   0.020    -.0146505   -.0012302
+         Lev |   .0377951   .0075649     5.00   0.000     .0229644    .0526257
+         ROA |    .047567    .010123     4.70   0.000     .0277214    .0674127
+      Growth |   .0055704    .001258     4.43   0.000     .0031043    .0080366
+    Cashflow |   -.001403   .0069453    -0.20   0.840     -.015019     .012213
+         ATO |   .0078454   .0042578     1.84   0.065    -.0005018    .0161927
+     lnBoard |   .0373679   .0127468     2.93   0.003     .0123785    .0623574
+       Indep |   .0000581   .0001913     0.30   0.761    -.0003168    .0004331
+        Dual |  -.0013086   .0014225    -0.92   0.358    -.0040974    .0014802
+        Top1 |  -.0374631   .0163614    -2.29   0.022    -.0695387   -.0053874
+      TobinQ |  -.0112369   .0008743   -12.85   0.000    -.0129509   -.0095228
+       lnAge |   .0781665   .0030506    25.62   0.000     .0721861     .084147
+        INST |  -.0179482   .0075963    -2.36   0.018    -.0328402   -.0030561
+      Mshare |  -.0007053   .0000814    -8.67   0.000    -.0008649   -.0005458
+       _cons |   3.959775   .0769154    51.48   0.000     3.808987    4.110564
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      firmid |      4931        4931           0    *|
+        year |        14           1          13     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. di "########## GF-B1 专利 ##########"
+########## GF-B1 专利 ##########
+
+. reghdfe lpat DID $X1, absorb(firmid year) vce(cluster firmid)
+(dropped 76 singleton observations)
+(MWFE estimator converged in 6 iterations)
+
+HDFE Linear regression                            Number of obs   =     44,628
+Absorbing 2 HDFE groups                           F(  15,   5156) =      10.61
+Statistics robust to heteroskedasticity           Prob > F        =     0.0000
+                                                  R-squared       =     0.8003
+                                                  Adj R-squared   =     0.7741
+                                                  Within R-sq.    =     0.0122
+Number of clusters (firmid)  =      5,157         Root MSE        =     0.7956
+
+                             (Std. err. adjusted for 5,157 clusters in firmid)
+------------------------------------------------------------------------------
+             |               Robust
+        lpat | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         DID |  -.0710682   .0718685    -0.99   0.323    -.2119609    .0698246
+      lnSize |   .1477867    .025872     5.71   0.000     .0970665    .1985069
+         Lev |  -.2156315   .0751731    -2.87   0.004    -.3630026   -.0682604
+         ROA |   .5876223   .1198517     4.90   0.000     .3526621    .8225826
+      Growth |  -.0362529   .0132256    -2.74   0.006    -.0621807   -.0103252
+    Cashflow |  -.2771085   .0863551    -3.21   0.001     -.446401   -.1078159
+         ATO |   .0319491    .039505     0.81   0.419    -.0454975    .1093957
+     lnBoard |  -.0021084   .1614324    -0.01   0.990    -.3185843    .3143676
+       Indep |    .000369   .0023183     0.16   0.874    -.0041759    .0049138
+        Dual |   -.003284   .0202903    -0.16   0.871    -.0430617    .0364936
+        Top1 |   .2985649   .1642188     1.82   0.069    -.0233737    .6205034
+      TobinQ |   .0024913   .0064851     0.38   0.701    -.0102223    .0152049
+       lnAge |   .0991614   .0336904     2.94   0.003     .0331138    .1652089
+        INST |  -.2011758   .0925743    -2.17   0.030    -.3826607   -.0196909
+      Mshare |   .0063039   .0010496     6.01   0.000     .0042462    .0083616
+       _cons |   -1.49127   .6046913    -2.47   0.014    -2.676721   -.3058183
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      firmid |      5157        5157           0    *|
+        year |        14           1          13     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. di "########## GF-B2 发明 ##########"
+########## GF-B2 发明 ##########
+
+. reghdfe linv DID $X1, absorb(firmid year) vce(cluster firmid)
+(dropped 76 singleton observations)
+(MWFE estimator converged in 6 iterations)
+
+HDFE Linear regression                            Number of obs   =     44,628
+Absorbing 2 HDFE groups                           F(  15,   5156) =       8.33
+Statistics robust to heteroskedasticity           Prob > F        =     0.0000
+                                                  R-squared       =     0.7666
+                                                  Adj R-squared   =     0.7360
+                                                  Within R-sq.    =     0.0079
+Number of clusters (firmid)  =      5,157         Root MSE        =     0.6917
+
+                             (Std. err. adjusted for 5,157 clusters in firmid)
+------------------------------------------------------------------------------
+             |               Robust
+        linv | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         DID |   -.035485   .0591601    -0.60   0.549     -.151464    .0804939
+      lnSize |    .112495    .019648     5.73   0.000     .0739767    .1510133
+         Lev |  -.1075026   .0563454    -1.91   0.056    -.2179634    .0029582
+         ROA |   .4208767   .0947071     4.44   0.000     .2352105    .6065429
+      Growth |  -.0337413   .0104569    -3.23   0.001    -.0542413   -.0132414
+    Cashflow |   -.159311   .0681286    -2.34   0.019    -.2928719     -.02575
+         ATO |   .0068466   .0282498     0.24   0.809     -.048535    .0622281
+     lnBoard |  -.0803397    .130945    -0.61   0.540    -.3370474    .1763681
+       Indep |  -.0007144   .0018205    -0.39   0.695    -.0042833    .0028544
+        Dual |  -.0085061   .0171391    -0.50   0.620     -.042106    .0250938
+        Top1 |   .1451504    .124803     1.16   0.245    -.0995165    .3898172
+      TobinQ |   .0028629   .0055441     0.52   0.606    -.0080058    .0137316
+       lnAge |   .0856039   .0286917     2.98   0.003      .029356    .1418518
+        INST |  -.0540434   .0745576    -0.72   0.469    -.2002079     .092121
+      Mshare |   .0043012   .0008279     5.20   0.000     .0026781    .0059243
+       _cons |  -1.360024   .4586106    -2.97   0.003    -2.259095   -.4609526
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      firmid |      5157        5157           0    *|
+        year |        14           1          13     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. 
+. di "########## GF 处理组分布 ##########"
+########## GF 处理组分布 ##########
+
+. preserve
+
+. keep stkcd year 所属城市 省份 DID Treat Post
+
+. duplicates drop 所属城市, force
+
+Duplicates in terms of 所属城市
+
+(46,625 observations deleted)
+
+. list 所属城市 省份 Treat in 1/60, noobs
+
+  +---------------------------------------+
+  |   所属城市               省份   Treat |
+  |---------------------------------------|
+  |     深圳市             广东省       0 |
+  |     北京市             北京市       0 |
+  |     长春市             吉林省       0 |
+  |     海安市             江苏省       0 |
+  |     盘锦市             辽宁省       0 |
+  |---------------------------------------|
+  |     惠州市             广东省       0 |
+  |     汕头市             广东省       0 |
+  |     芜湖市             安徽省       0 |
+  |     成都市             四川省       0 |
+  |     杭州市             浙江省       0 |
+  |---------------------------------------|
+  |     长沙市             湖南省       0 |
+  |   石家庄市             河北省       0 |
+  | 乌鲁木齐市   新疆维吾尔自治区       0 |
+  |     苏州市             江苏省       0 |
+  |     佛山市             广东省       0 |
+  |---------------------------------------|
+  |     潍坊市             山东省       0 |
+  |     许昌市             河南省       0 |
+  |     唐山市             河北省       0 |
+  |     太原市             山西省       0 |
+  |   景德镇市             江西省       0 |
+  |---------------------------------------|
+  |     济南市             山东省       0 |
+  |   格尔木市             青海省       0 |
+  |     沈阳市             辽宁省       0 |
+  |     青岛市             山东省       0 |
+  |     合肥市             安徽省       0 |
+  |---------------------------------------|
+  |     吉林市             吉林省       0 |
+  |     南京市             江苏省       0 |
+  |     宜昌市             湖北省       0 |
+  |     聊城市             山东省       0 |
+  |     徐州市             江苏省       0 |
+  |---------------------------------------|
+  |     赤峰市       内蒙古自治区       0 |
+  |     广州市             广东省       1 |
+  |   张家界市             湖南省       0 |
+  |     寿光市             山东省       0 |
+  |     武汉市             湖北省       0 |
+  |---------------------------------------|
+  |     海口市             海南省       0 |
+  |     珠海市             广东省       0 |
+  |     南充市             四川省       0 |
+  |     德阳市             四川省       0 |
+  |     重庆市             重庆市       1 |
+  |---------------------------------------|
+  |     西安市             陕西省       0 |
+  |     宁波市             浙江省       0 |
+  |     江阴市             江苏省       0 |
+  |     湘潭市             湖南省       0 |
+  |     厦门市             福建省       0 |
+  |---------------------------------------|
+  |     柳州市     广西壮族自治区       0 |
+  |     大连市             辽宁省       0 |
+  |     福州市             福建省       0 |
+  |     天津市             天津市       0 |
+  |     昆明市             云南省       0 |
+  |---------------------------------------|
+  |     贵阳市             贵州省       1 |
+  |     郑州市             河南省       0 |
+  |     南昌市             江西省       1 |
+  |     白银市             甘肃省       0 |
+  |     荆州市             湖北省       0 |
+  |---------------------------------------|
+  |     泰安市             山东省       0 |
+  |     银川市     宁夏回族自治区       0 |
+  |     宝鸡市             陕西省       0 |
+  |     泸州市             四川省       0 |
+  |     常州市             江苏省       0 |
+  +---------------------------------------+
+
+. restore
+
+. save "$out/_gf.dta", replace
+(file C:/Users/32639/WorkBuddy/金融大数据/output/_gf.dta not found)
+file C:/Users/32639/WorkBuddy/金融大数据/output/_gf.dta saved
+
+. 
+. *=========== 跨境电商 × 碳排放 ===========
+. use "$raw/分析数据_碳排放_绿色金融DID.dta", clear
+(财务控制变量+碳排放+绿色金融试验区DID（碳排放未插补版）)
+
+. keep stkcd year co2int lnco2int has_co2
+
+. duplicates drop stkcd year, force
+
+Duplicates in terms of stkcd year
+
+(0 observations are duplicates)
+
+. save "$out/_co2.dta", replace
+(file C:/Users/32639/WorkBuddy/金融大数据/output/_co2.dta not found)
+file C:/Users/32639/WorkBuddy/金融大数据/output/_co2.dta saved
+
+. 
+. use "$out/_merged.dta", clear
+(上市公司面板（含跨境电商综试区DID政策变量）)
+
+. merge 1:1 stkcd year using "$out/_co2.dta", keep(master match) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            46,579  
+    -----------------------------------------
+
+. di "########## CB-CO2 碳排放强度 ##########"
+########## CB-CO2 碳排放强度 ##########
+
+. reghdfe co2int DID $X0 lnSize lnAge if has_co2==1, absorb(firmid year) vce(cluster firmid)
+(dropped 285 singleton observations)
+(MWFE estimator converged in 7 iterations)
+
+HDFE Linear regression                            Number of obs   =     28,944
+Absorbing 2 HDFE groups                           F(  13,   3609) =      17.24
+Statistics robust to heteroskedasticity           Prob > F        =     0.0000
+                                                  R-squared       =     0.9220
+                                                  Adj R-squared   =     0.9108
+                                                  Within R-sq.    =     0.0283
+Number of clusters (firmid)  =      3,610         Root MSE        =     0.1728
+
+                             (Std. err. adjusted for 3,610 clusters in firmid)
+------------------------------------------------------------------------------
+             |               Robust
+      co2int | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         DID |  -.0081957   .0067458    -1.21   0.224    -.0214215    .0050302
+         Lev |   .0524515   .0289388     1.81   0.070    -.0042866    .1091895
+         ROA |  -.4632761   .0449847   -10.30   0.000    -.5514741   -.3750781
+      Growth |  -.0076412    .005065    -1.51   0.131    -.0175717    .0022892
+    Cashflow |  -.1350931   .0316273    -4.27   0.000    -.1971022    -.073084
+         ATO |   .0318724   .0174315     1.83   0.068    -.0023042     .066049
+     lnBoard |  -.0073225   .0468144    -0.16   0.876    -.0991078    .0844628
+       Indep |    -.00062   .0006636    -0.93   0.350    -.0019211    .0006812
+        Dual |  -.0023937   .0052947    -0.45   0.651    -.0127746    .0079872
+        Top1 |   .0166197   .0518103     0.32   0.748    -.0849607    .1182001
+      TobinQ |  -.0047122   .0017873    -2.64   0.008    -.0082164   -.0012081
+      lnSize |  -.0077047    .008595    -0.90   0.370    -.0245563    .0091469
+       lnAge |   .0238685    .009306     2.56   0.010      .005623     .042114
+       _cons |   .6340991   .2024234     3.13   0.002     .2372234    1.030975
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      firmid |      3610        3610           0    *|
+        year |        13           1          12     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. di "########## CB-SA 无控制 ##########"
+########## CB-SA 无控制 ##########
+
+. reghdfe SA DID, absorb(firmid year) vce(cluster firmid)
+(dropped 13 singleton observations)
+(MWFE estimator converged in 6 iterations)
+
+HDFE Linear regression                            Number of obs   =     44,320
+Absorbing 2 HDFE groups                           F(   1,   4961) =       0.08
+Statistics robust to heteroskedasticity           Prob > F        =     0.7771
+                                                  R-squared       =     0.9660
+                                                  Adj R-squared   =     0.9618
+                                                  Within R-sq.    =     0.0000
+Number of clusters (firmid)  =      4,962         Root MSE        =     0.0531
+
+                             (Std. err. adjusted for 4,962 clusters in firmid)
+------------------------------------------------------------------------------
+             |               Robust
+          SA | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         DID |   .0004704   .0016616     0.28   0.777    -.0027871    .0037279
+       _cons |   3.865093   .0009374  4123.04   0.000     3.863255    3.866931
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      firmid |      4962        4962           0    *|
+        year |        14           1          13     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. di "########## CB-专利 无控制 ##########"
+########## CB-专利 无控制 ##########
+
+. reghdfe lpat DID, absorb(firmid year) vce(cluster firmid)
+(dropped 4 singleton observations)
+(MWFE estimator converged in 6 iterations)
+
+HDFE Linear regression                            Number of obs   =     46,316
+Absorbing 2 HDFE groups                           F(   1,   5197) =       0.09
+Statistics robust to heteroskedasticity           Prob > F        =     0.7630
+                                                  R-squared       =     0.7968
+                                                  Adj R-squared   =     0.7710
+                                                  Within R-sq.    =     0.0000
+Number of clusters (firmid)  =      5,198         Root MSE        =     0.8027
+
+                             (Std. err. adjusted for 5,198 clusters in firmid)
+------------------------------------------------------------------------------
+             |               Robust
+        lpat | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         DID |  -.0068039   .0225606    -0.30   0.763    -.0510321    .0374243
+       _cons |    1.94695   .0127645   152.53   0.000     1.921926    1.971973
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      firmid |      5198        5198           0    *|
+        year |        14           1          13     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. 
+end of do-file

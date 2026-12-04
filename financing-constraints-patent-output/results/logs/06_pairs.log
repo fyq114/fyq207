@@ -1,0 +1,209 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Single-user 16-core  perpetual
+Serial number: 3851871377
+  Licensed to: 1
+               1
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do scripts/06_pairs.do 
+
+. *==============================================================
+. * 06_pairs.do  候选「解释变量—被解释变量」组合的显著性与方向筛查
+. *==============================================================
+. clear all
+
+. set more off
+
+. set linesize 200
+
+. global raw "D:/金融大数据"
+
+. global out "C:/Users/32639/WorkBuddy/金融大数据/output"
+
+. 
+. use "$out/_base.dta", clear
+(上市公司面板（含跨境电商综试区DID政策变量）)
+
+. merge 1:1 stkcd year using "$out/_fc.dta",   keep(master match) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                         2,887
+        from master                     2,887  
+        from using                          0  
+
+    Matched                            55,723  
+    -----------------------------------------
+
+. merge 1:1 stkcd year using "$out/_pat.dta",  keep(master match) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                           365
+        from master                       365  
+        from using                          0  
+
+    Matched                            58,245  
+    -----------------------------------------
+
+. merge 1:1 stkcd year using "$out/_gws.dta",  keep(master match) nogen
+(variable stkcd was long, now double to accommodate using data's values)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                        46,711
+        from master                    46,711  
+        from using                          0  
+
+    Matched                            11,899  
+    -----------------------------------------
+
+. merge 1:1 stkcd year using "$out/_co2.dta",  keep(master match) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            58,610  
+    -----------------------------------------
+
+. keep if inrange(year,2011,2024)
+(12,031 observations deleted)
+
+. 
+. gen SA  = abs(SA_raw)
+(2,246 missing values generated)
+
+. gen lpat = ln(1+patent_apply)
+(259 missing values generated)
+
+. gen linv = ln(1+inv_apply)
+(259 missing values generated)
+
+. gen lnSize = Size
+
+. gen lnBoard = ln(Board)
+(878 missing values generated)
+
+. gen lnAge  = ln(1+ListAge)
+
+. egen firmid = group(stkcd)
+
+. egen cityid = group(所属城市)
+
+. egen indid  = group(Industry)
+
+. global X "lnSize Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ lnAge"
+
+. 
+. *---- 描述 ----
+. sum SA KZ FC WW lpat linv gws co2int co2 TobinQ ROA INST Mshare Size Lev, sep(0)
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+          SA |     44,333    3.865365    .2714818   3.064028   4.561322
+          KZ |     44,333    1.162592    2.474927  -6.564195   7.704912
+          FC |     44,333     .490934    .2900718    .004572    .960992
+          WW |     44,311   -1.017356    .0699756  -1.218107     -.8403
+        lpat |     46,320    1.942932    1.677489          0   6.059123
+        linv |     46,320    1.190293    1.347705          0   5.187386
+         gws |     11,259    .0066219    1.166891  -4.913522   6.297095
+      co2int |     29,260    .4622209    .5779831      -.113     3.4544
+      co2int |     29,260    .4622209    .5779831      -.113     3.4544
+      TobinQ |     46,576    1.985389    1.304031    .788775   16.64723
+         ROA |     46,575    .0374422    .0678673   -.374996    .255226
+        INST |     45,663    .4261759    .2496661    .001024    .923765
+      Mshare |     44,532    15.15085    20.18296          0     70.382
+        Size |     46,579    22.20213    1.309218   19.56277   26.45228
+         Lev |     46,579     .412369    .2083267   .0318682   .9347042
+
+. 
+. *---- 组合筛查：连续型解释变量 ----
+. di "@@@@@ 1. 融资约束 -> 创新 @@@@@"
+@@@@@ 1. 融资约束 -> 创新 @@@@@
+
+. foreach x in SA KZ FC {
+  2.     quietly reghdfe lpat `x' $X, absorb(firmid year) vce(cluster firmid)
+  3.     di "`x' -> lpat  b=" %8.4f _b[`x'] " se=" %8.4f _se[`x'] " p=" %6.4f 2*ttail(e(df_r),abs(_b[`x']/_se[`x'])) " N=" e(N)
+  4.     quietly reghdfe linv `x' $X, absorb(firmid year) vce(cluster firmid)
+  5.     di "`x' -> linv  b=" %8.4f _b[`x'] " se=" %8.4f _se[`x'] " p=" %6.4f 2*ttail(e(df_r),abs(_b[`x']/_se[`x'])) " N=" e(N)
+  6. }
+SA -> lpat  b= -0.7703 se=  0.1928 p=0.0001 N=43346
+SA -> linv  b= -0.3020 se=  0.1598 p=0.0588 N=43346
+KZ -> lpat  b=  0.0108 se=  0.0056 p=0.0551 N=43346
+KZ -> linv  b=  0.0122 se=  0.0051 p=0.0162 N=43346
+FC -> lpat  b= -0.0004 se=  0.0568 p=0.9937 N=43346
+FC -> linv  b= -0.0287 se=  0.0471 p=0.5426 N=43346
+
+. 
+. di "@@@@@ 2. 机构投资者 -> 漂绿/ESG @@@@@"
+@@@@@ 2. 机构投资者 -> 漂绿/ESG @@@@@
+
+. quietly reghdfe gws INST $X, absorb(firmid year) vce(cluster firmid)
+
+. di "INST -> gws  b=" %8.4f _b[INST] " se=" %8.4f _se[INST] " p=" %6.4f 2*ttail(e(df_r),abs(_b[INST]/_se[INST])) " N=" e(N)
+INST -> gws  b=  0.1619 se=  0.1950 p=0.4065 N=10799
+
+. quietly reghdfe gws Top1 $X, absorb(firmid year) vce(cluster firmid)
+
+. di "Top1 -> gws  b=" %8.4f _b[Top1] " se=" %8.4f _se[Top1] " p=" %6.4f 2*ttail(e(df_r),abs(_b[Top1]/_se[Top1])) " N=" e(N)
+Top1 -> gws  b=  0.0484 se=  0.2667 p=0.8562 N=10799
+
+. 
+. di "@@@@@ 3. 碳排放 -> 企业价值/绩效 @@@@@"
+@@@@@ 3. 碳排放 -> 企业价值/绩效 @@@@@
+
+. foreach y in TobinQ ROA ROE {
+  2.     quietly reghdfe `y' co2int $X if has_co2==1, absorb(firmid year) vce(cluster firmid)
+  3.     di "co2int -> `y'  b=" %8.4f _b[co2int] " se=" %8.4f _se[co2int] " p=" %6.4f 2*ttail(e(df_r),abs(_b[co2int]/_se[co2int])) " N=" e(N)
+  4. }
+co2int -> TobinQ  b=  0.0000 se=  0.0000 p=0.8588 N=28944
+co2int -> ROA  b=  0.0000 se=  0.0000 p=0.9986 N=28944
+co2int -> ROE  b= -0.0047 se=  0.0032 p=0.1406 N=28914
+
+. 
+. di "@@@@@ 4. 融资约束 -> 漂绿 @@@@@"
+@@@@@ 4. 融资约束 -> 漂绿 @@@@@
+
+. quietly reghdfe gws SA Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ, absorb(firmid year) vce(cluster firmid)
+
+. di "SA -> gws  b=" %8.4f _b[SA] " se=" %8.4f _se[SA] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA]/_se[SA])) " N=" e(N)
+SA -> gws  b=  0.3239 se=  0.3448 p=0.3477 N=10362
+
+. 
+. di "@@@@@ 5. 数字/治理 -> 融资约束 @@@@@"
+@@@@@ 5. 数字/治理 -> 融资约束 @@@@@
+
+. foreach x in INST Mshare Top1 Balance1 Dual Indep {
+  2.     quietly reghdfe SA `x' $X, absorb(firmid year) vce(cluster firmid)
+  3.     di "`x' -> SA  b=" %8.4f _b[`x'] " se=" %8.4f _se[`x'] " p=" %6.4f 2*ttail(e(df_r),abs(_b[`x']/_se[`x'])) " N=" e(N)
+  4. }
+INST -> SA  b=  0.0019 se=  0.0074 p=0.7946 N=43469
+Mshare -> SA  b= -0.0006 se=  0.0001 p=0.0000 N=42385
+Top1 -> SA  b= -0.0581 se=  0.0160 p=0.0003 N=43503
+Balance1 -> SA  b= -0.0210 se=  0.0054 p=0.0001 N=43502
+Dual -> SA  b= -0.0015 se=  0.0014 p=0.2908 N=43503
+Indep -> SA  b=  0.0001 se=  0.0002 p=0.6149 N=43503
+
+. save "$out/_ana.dta", replace
+(file C:/Users/32639/WorkBuddy/金融大数据/output/_ana.dta not found)
+file C:/Users/32639/WorkBuddy/金融大数据/output/_ana.dta saved
+
+. 
+end of do-file

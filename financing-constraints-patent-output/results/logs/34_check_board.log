@@ -1,0 +1,89 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Single-user 16-core  perpetual
+Serial number: 3851871377
+  Licensed to: 1
+               1
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do scripts/34_check_board.do 
+
+. clear all
+
+. set more off
+
+. set linesize 200
+
+. global out "C:/Users/32639/WorkBuddy/金融大数据/output"
+
+. use "$out/_final.dta", clear
+(上市公司面板（含跨境电商综试区DID政策变量）)
+
+. global X  "lnSize Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ lnAge INST Mshare"
+
+. global XB "lnSize Lev ROA Growth Cashflow ATO Board Indep Dual Top1 TobinQ lnAge INST Mshare"
+
+. di "@@@ 原设定（lnBoard 二次取对数）@@@"
+@@@ 原设定（lnBoard 二次取对数）@@@
+
+. quietly reghdfe lpat SA $X, absorb(firmid year) vce(cluster firmid)
+
+. di "lpat b=" %9.4f _b[SA] " t=" %6.2f _b[SA]/_se[SA] " N=" e(N)
+lpat b=  -0.6262 t= -3.34 N=42207
+
+. quietly reghdfe lgrant SA $X, absorb(firmid year) vce(cluster firmid)
+
+. di "lgrant b=" %9.4f _b[SA] " t=" %6.2f _b[SA]/_se[SA] " N=" e(N)
+lgrant b=  -0.6895 t= -4.00 N=42207
+
+. di "@@@ 修正设定（Board 已是对数，直接用）@@@"
+@@@ 修正设定（Board 已是对数，直接用）@@@
+
+. quietly reghdfe lpat SA $XB, absorb(firmid year) vce(cluster firmid)
+
+. di "lpat b=" %9.4f _b[SA] " t=" %6.2f _b[SA]/_se[SA] " N=" e(N)
+lpat b=  -0.6245 t= -3.33 N=42207
+
+. quietly reghdfe lgrant SA $XB, absorb(firmid year) vce(cluster firmid)
+
+. di "lgrant b=" %9.4f _b[SA] " t=" %6.2f _b[SA]/_se[SA] " N=" e(N)
+lgrant b=  -0.6880 t= -3.99 N=42207
+
+. di "@@@ 修正后 SA_res @@"
+@@@ 修正后 SA_res @@
+
+. global XNB "Lev ROA Growth Cashflow ATO Board Indep Dual Top1 TobinQ INST Mshare"
+
+. quietly regress SA lnSize lnSize2 lnAge
+
+. predict SA_res2, resid
+(2,246 missing values generated)
+
+. quietly reghdfe lpat SA_res2 $XNB, absorb(firmid year) vce(cluster firmid)
+
+. di "res lpat b=" %9.4f _b[SA_res2] " t=" %6.2f _b[SA_res2]/_se[SA_res2] " N=" e(N)
+res lpat b=  -0.5362 t= -4.68 N=42207
+
+. quietly reghdfe lgrant SA_res2 $XNB, absorb(firmid year) vce(cluster firmid)
+
+. di "res grant b=" %9.4f _b[SA_res2] " t=" %6.2f _b[SA_res2]/_se[SA_res2] " N=" e(N)
+res grant b=  -0.6121 t= -5.82 N=42207
+
+. 
+end of do-file

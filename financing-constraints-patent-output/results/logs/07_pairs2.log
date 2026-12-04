@@ -1,0 +1,277 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Single-user 16-core  perpetual
+Serial number: 3851871377
+  Licensed to: 1
+               1
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do scripts/07_pairs2.do 
+
+. *==============================================================
+. * 07_pairs2.do  第二组候选组合筛查
+. *==============================================================
+. clear all
+
+. set more off
+
+. set linesize 200
+
+. global out "C:/Users/32639/WorkBuddy/金融大数据/output"
+
+. * 补齐 ESG 变量
+. use "D:/金融大数据/上市公司-漂绿数据2009-2024/最终结果：gws漂绿2024.dta", clear
+
+. rename code stkcd_s
+
+. gen stkcd = real(stkcd_s)
+
+. keep stkcd year gws esgdis esgper huazhenge bloomberge
+
+. drop if missing(stkcd)
+(0 observations deleted)
+
+. duplicates drop stkcd year, force
+
+Duplicates in terms of stkcd year
+
+(0 observations are duplicates)
+
+. save "$out/_gws2.dta", replace
+(file C:/Users/32639/WorkBuddy/金融大数据/output/_gws2.dta not found)
+file C:/Users/32639/WorkBuddy/金融大数据/output/_gws2.dta saved
+
+. 
+. use "$out/_ana.dta", clear
+(上市公司面板（含跨境电商综试区DID政策变量）)
+
+. drop gws
+
+. merge 1:1 stkcd year using "$out/_gws2.dta", keep(master match) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                        35,320
+        from master                    35,320  
+        from using                          0  
+
+    Matched                            11,259  
+    -----------------------------------------
+
+. 
+. di "==== 描述：关键变量 ===="
+==== 描述：关键变量 ====
+
+. sum SA lpat linv gws co2int TobinQ huazhenge, detail
+
+                             SA
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     3.191472       3.064028
+ 5%     3.431404       3.064028
+10%     3.526729       3.064028       Obs              44,333
+25%     3.678432       3.064028       Sum of wgt.      44,333
+
+50%     3.865529                      Mean           3.865365
+                        Largest       Std. dev.      .2714818
+75%     4.037886       4.561322
+90%     4.217536       4.561322       Variance       .0737024
+95%      4.31794       4.561322       Skewness       .0078752
+99%     4.561322       4.561322       Kurtosis       3.084893
+
+                            lpat
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%            0              0
+ 5%            0              0
+10%            0              0       Obs              46,320
+25%            0              0       Sum of wgt.      46,320
+
+50%      1.94591                      Mean           1.942932
+                        Largest       Std. dev.      1.677489
+75%     3.178054       6.059123
+90%     4.174387       6.059123       Variance        2.81397
+95%     4.859812       6.059123       Skewness       .3658231
+99%     6.059123       6.059123       Kurtosis       2.166306
+
+                            linv
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%            0              0
+ 5%            0              0
+10%            0              0       Obs              46,320
+25%            0              0       Sum of wgt.      46,320
+
+50%     .6931472                      Mean           1.190293
+                        Largest       Std. dev.      1.347705
+75%     2.079442       5.187386
+90%     3.135494       5.187386       Variance        1.81631
+95%     3.806663       5.187386       Skewness       .9441016
+99%     5.187386       5.187386       Kurtosis       3.050601
+
+                             gws
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%    -2.564492      -4.913522
+ 5%    -1.824052      -3.874958
+10%    -1.414212      -3.852901       Obs              11,259
+25%    -.7539425      -3.775102       Sum of wgt.      11,259
+
+50%    -.0387864                      Mean           .0066219
+                        Largest       Std. dev.      1.166891
+75%     .6900015       5.438034
+90%     1.514567       5.909008       Variance       1.361634
+95%     2.034221       6.141089       Skewness       .3661162
+99%     3.134547       6.297095       Kurtosis        3.77637
+
+      碳排放强度（吨二氧化碳/万元营业收
+                           入）
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%        .0392          -.113
+ 5%        .0608          .0004
+10%         .073          .0011       Obs              29,260
+25%        .0969          .0027       Sum of wgt.      29,260
+
+50%        .1596                      Mean           .4622209
+                        Largest       Std. dev.      .5779831
+75%        .6261         3.1889
+90%       1.4367         3.2779       Variance       .3340645
+95%       1.7669         3.3156       Skewness       1.641689
+99%       2.2985         3.4544       Kurtosis       4.712293
+
+                         托宾Q值
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%      .833835        .788775
+ 5%      .958685        .788775
+10%     1.040049        .788775       Obs              46,576
+25%     1.228884        .788775       Sum of wgt.      46,576
+
+50%     1.575877                      Mean           1.985389
+                        Largest       Std. dev.      1.304031
+75%     2.240283       16.64723
+90%     3.318907       16.64723       Variance       1.700497
+95%     4.435256       16.64723       Skewness       3.384311
+99%     7.275938       16.64723       Kurtosis       21.57678
+
+                           E得分
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%        47.63          35.48
+ 5%        52.51          36.59
+10%        55.32          37.11       Obs              11,259
+25%        59.31          37.22       Sum of wgt.      11,259
+
+50%        63.77                      Mean           64.48199
+                        Largest       Std. dev.      7.789537
+75%        69.23           92.3
+90%        75.01           92.3       Variance       60.67689
+95%        78.57           92.3       Skewness       .3306874
+99%        84.65          95.16       Kurtosis       3.242579
+
+. 
+. * 构造
+. gen lnco2i = ln(1+co2int)
+(17,319 missing values generated)
+
+. global X "lnSize Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ lnAge INST Mshare"
+
+. 
+. di "@@@@ A. ESG -> 融资约束 @@@@"
+@@@@ A. ESG -> 融资约束 @@@@
+
+. quietly reghdfe SA huazhenge Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ, absorb(firmid year) vce(cluster firmid)
+
+. di "ESG->SA b=" %8.4f _b[huazhenge] " p=" %6.4f 2*ttail(e(df_r),abs(_b[huazhenge]/_se[huazhenge])) " N=" e(N)
+ESG->SA b= -0.0013 p=0.0000 N=10362
+
+. 
+. di "@@@@ B. ESG -> 创新 @@@@"
+@@@@ B. ESG -> 创新 @@@@
+
+. quietly reghdfe lpat huazhenge $X, absorb(firmid year) vce(cluster firmid)
+
+. di "ESG->lpat b=" %8.4f _b[huazhenge] " p=" %6.4f 2*ttail(e(df_r),abs(_b[huazhenge]/_se[huazhenge])) " N=" e(N)
+ESG->lpat b=  0.0031 p=0.1153 N=10313
+
+. 
+. di "@@@@ C. 漂绿 -> 企业价值 @@@@"
+@@@@ C. 漂绿 -> 企业价值 @@@@
+
+. quietly reghdfe TobinQ gws $X, absorb(firmid year) vce(cluster firmid)
+
+. di "gws->TobinQ b=" %8.4f _b[gws] " p=" %6.4f 2*ttail(e(df_r),abs(_b[gws]/_se[gws])) " N=" e(N)
+gws->TobinQ b=  0.0000 p=0.1166 N=10323
+
+. 
+. di "@@@@ D. 漂绿 -> 融资约束 @@@@"
+@@@@ D. 漂绿 -> 融资约束 @@@@
+
+. quietly reghdfe SA gws Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ, absorb(firmid year) vce(cluster firmid)
+
+. di "gws->SA b=" %8.4f _b[gws] " p=" %6.4f 2*ttail(e(df_r),abs(_b[gws]/_se[gws])) " N=" e(N)
+gws->SA b=  0.0010 p=0.3500 N=10362
+
+. 
+. di "@@@@ E. 碳排放强度 -> 融资约束 @@@@"
+@@@@ E. 碳排放强度 -> 融资约束 @@@@
+
+. quietly reghdfe SA lnco2i Lev ROA Growth Cashflow ATO lnBoard Indep Dual Top1 TobinQ if has_co2==1, absorb(firmid year) vce(cluster firmid)
+
+. di "co2->SA b=" %8.4f _b[lnco2i] " p=" %6.4f 2*ttail(e(df_r),abs(_b[lnco2i]/_se[lnco2i])) " N=" e(N)
+co2->SA b=  0.0168 p=0.0799 N=28787
+
+. 
+. di "@@@@ F. 机构投资者 -> 创新 @@@@"
+@@@@ F. 机构投资者 -> 创新 @@@@
+
+. quietly reghdfe lpat INST $X, absorb(firmid year) vce(cluster firmid)
+
+. di "INST->lpat b=" %8.4f _b[INST] " p=" %6.4f 2*ttail(e(df_r),abs(_b[INST]/_se[INST])) " N=" e(N)
+INST->lpat b= -0.1692 p=0.0658 N=44180
+
+. 
+. di "@@@@ G. 管理层持股 -> 创新 @@@@"
+@@@@ G. 管理层持股 -> 创新 @@@@
+
+. quietly reghdfe lpat Mshare $X, absorb(firmid year) vce(cluster firmid)
+
+. di "Mshare->lpat b=" %8.4f _b[Mshare] " p=" %6.4f 2*ttail(e(df_r),abs(_b[Mshare]/_se[Mshare])) " N=" e(N)
+Mshare->lpat b=  0.0064 p=0.0000 N=44180
+
+. 
+. di "@@@@ H. 融资约束 -> 企业价值 @@@@"
+@@@@ H. 融资约束 -> 企业价值 @@@@
+
+. quietly reghdfe TobinQ SA $X, absorb(firmid year) vce(cluster firmid)
+
+. di "SA->TobinQ b=" %8.4f _b[SA] " p=" %6.4f 2*ttail(e(df_r),abs(_b[SA]/_se[SA])) " N=" e(N)
+SA->TobinQ b= -0.0000 p=0.1356 N=42351
+
+. 
+. di "@@@@ I. 融资约束 -> 创新（分发明专利/实用新型）@@@@"
+@@@@ I. 融资约束 -> 创新（分发明专利/实用新型）@@@@
+
+. quietly reghdfe ln(1+patent_grant) SA $X, absorb(firmid year) vce(cluster firmid)
+ln ambiguous abbreviation
+r(111);
+
+end of do-file
+r(111);
