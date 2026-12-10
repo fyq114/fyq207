@@ -1,5 +1,5 @@
 """
-城市生长模拟 v3
+城市生长模拟 v4
 ----------------
 地形不再"画"出来，而是按自然规律"长"出来：
   ① 高度场 = 多层随机噪声（山谷、丘陵、平原自己成形）
@@ -7,8 +7,11 @@
   ③ 山在高处、林在湿处、田在近水的低平处（坡缓、有水源才开田）
   ④ 绿地和空地都能开发，但绿地吃掉太多会反过来压制增长
   ⑤ 路随城市一起长：先有街区，才打通街道，再沿路网外扩
+  ⑥ 灾害由你手动放：点地图瞄准 → 按 1/2/3 选地震/洪水/火灾 → 按 f 释放
+     地震、洪水是一瞬间的事；火灾会一步一步烧出去，看得到火苗在爬
 
 按键：空格=暂停  →=单步  -=慢  +=快  r=重来  t=换一片新地形
+      鼠标左键=瞄准  1/2/3=选灾害  f=放灾  esc=取消瞄准  q=随手放一次
 """
 
 import heapq
@@ -24,9 +27,10 @@ plt.rcParams['axes.unicode_minus'] = False
 # ================= 世界的基本设定 =================
 W, H = 120, 96                      # 一块 120 × 96 的地
 
-WATER, LAND, MOUNTAIN, FARM, GREEN, ROAD, RES, COM, IND = range(9)
+WATER, LAND, MOUNTAIN, FARM, GREEN, ROAD, RES, COM, IND, RUBBLE, ONFIRE = range(11)
 
-NAMES = ['河流', '空地', '山地', '农田', '绿地', '道路', '住宅', '商业', '工业']
+NAMES = ['河流', '空地', '山地', '农田', '绿地', '道路', '住宅', '商业', '工业', '废墟', '着火']
+
 COLORS = ['#1f5f8b',   # 河流
           '#26302a',   # 空地
           '#6b7075',   # 山地
@@ -35,7 +39,10 @@ COLORS = ['#1f5f8b',   # 河流
           '#e3eaf0',   # 道路
           '#ffd166',   # 住宅
           '#ef476f',   # 商业
-          '#9b8ec4']   # 工业
+          '#9b8ec4',   # 工业
+          '#6d5039',   # 废墟：暗褐，比空地暖、比农田暗，一眼能看出这里塌了
+          '#ff7a18']   # 着火：亮橙，烧完变成废墟或焦土
+
 
 BG_COLOR = '#0b1013'
 PANEL_COLOR = '#111a1f'
@@ -52,14 +59,15 @@ FIG_W, FIG_H = 10.4, 6.9            # 英寸；10.4 × 6.9 ≈ 1040 × 690 像�
 
 UI_LEFT = 1.00                      # 左栏字号倍率
 UI_NOTE = 1.00                      # 底栏字号倍率
+UI_SCALE = 1.00                     # 总开关：整屏嫌字小就调 1.1，嫌大就 0.9（改这一个就够了）
 
 
 def FS_L(x):
-    return x * UI_LEFT
+    return x * UI_LEFT * UI_SCALE
 
 
 def FS_B(x):
-    return x * UI_NOTE
+    return x * UI_NOTE * UI_SCALE
 
 
 # ================= 规则里的可调参数 =================
@@ -83,6 +91,21 @@ ROAD_FIRST = 45            # 城区长到这么多格，才铺第一条主街（
 ROAD_FULL = 420            # 城区长到这么多格，修路速度到达满档
 ROAD_BASE = 0.040          # 满档时，路边每一格每步长出路来的概率
 ROAD_STUB = 0.22           # 从干道上分岔（开新路口）的概率折扣，比直着修慢得多
+
+# ---- 灾害 ----
+QUAKE_R = 9               # 地震波及半径（格）
+RUBBLE_CLEAR = 0.035      # 废墟每步被清理的概率（旁边有城区/路才清）
+FLOOD_R = 12              # 洪水能漫出去多远（格）
+FLOOD_DROP = 0.045        # 水往"更低"处走：可建度比脚下低这么多就爬不上去
+FLOOD_THIN = 0.62         # 越往外水越浅：边缘淹不满，留下锯齿状的边界
+FIRE_R = 12               # 火灾蔓延半径（格）
+FIRE_SPREAD = 0.45        # 每一格每步引燃邻格的概率（邻居越多越容易着）
+FIRE_LIFE = 3             # 一处火烧几步后熄灭，留下废墟/焦土
+RUBBLE_FADE = 0.006       # 深坑里的废墟没人清，只能自己慢慢塌（比 RUBBLE_CLEAR 慢很多）
+
+DIS_CN = {'quake': '地震', 'flood': '洪水', 'fire': '火灾'}
+DIS_R = {'quake': QUAKE_R, 'flood': FLOOD_R, 'fire': FIRE_R}
+
 
 
 # ================= 工具函数 =================
@@ -383,6 +406,108 @@ def build_world(seed):
 
 
 # ================= 规则 =================
+def quake(world, cy, cx, radius=QUAKE_R, rng=None):
+    """在 (cy,cx) 震一次：圆内的房子、路、田塌成废墟。水、山、绿地不毁。"""
+    rng = rng or np.random.default_rng()
+    yy = np.arange(H)[:, None]
+    xx = np.arange(W)[None, :]
+    d = np.hypot(yy - cy, xx - cx)
+
+    core = d <= radius * 0.55                      # 震中：全塌
+    outer = (d <= radius) & (rng.random((H, W)) < np.clip(1.30 - d / radius, 0.0, 1.0))
+    hit = (core | outer) & np.isin(world, (RES, COM, IND, ROAD, FARM))
+    world[hit] = RUBBLE
+    return int(hit.sum())
+
+
+def flood(world, fit, cy, cx, rng=None, radius=FLOOD_R):
+    """洪水：从 (cy,cx) 一圈圈往外漫，但水不往坡上爬 —— 只淹平坦低地。
+    庄稼、林子被冲成烂地（变空地）；房子、路塌成废墟。"""
+    reach = np.zeros((H, W), bool)
+    reach[cy, cx] = True
+    ring = [(cy, cx)]
+    for _ in range(int(radius)):
+        nxt = []
+        for y, x in ring:
+            for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                ny, nx = y + dy, x + dx
+                if not (0 <= ny < H and 0 <= nx < W) or reach[ny, nx]:
+                    continue
+                if (ny - cy) ** 2 + (nx - cx) ** 2 > radius * radius:
+                    continue                                  # 漫不出这个圈
+                if fit[ny, nx] < fit[y, x] - FLOOD_DROP:
+                    continue                                  # 比脚下高太多：坡地，水爬不上去
+                if rng.random() < FLOOD_THIN * np.hypot(ny - cy, nx - cx) / radius:
+                    continue                                  # 越往外水越浅，边缘淹不满
+                reach[ny, nx] = True
+                nxt.append((ny, nx))
+        ring = nxt
+        if not ring:
+            break                                             # 四面八方都被高地挡住了
+
+    hit = reach & np.isin(world, (RES, COM, IND, ROAD, FARM, GREEN))
+    world[hit & np.isin(world, (FARM, GREEN))] = LAND          # 冲成烂地
+    world[hit & np.isin(world, (RES, COM, IND, ROAD))] = RUBBLE
+    return int(hit.sum())
+
+
+def ignite(world, fuel, fire_age, cy, cx, rng, radius=FIRE_R):
+    """点一把火：中心附近能烧的东西先着起来，之后每走一步自己往外烧一圈。
+    水、石山、马路烧不过去（天然防火带）。返回点着的格数。"""
+    yy = np.arange(H)[:, None]
+    xx = np.arange(W)[None, :]
+    d = np.hypot(yy - cy, xx - cx)
+    seed = (d <= 1.8) & np.isin(world, (RES, COM, IND, FARM, GREEN))
+    if not seed.any():
+        return 0                                              # 点到水面上/空地中间：什么也点不着
+    fuel[seed] = world[seed]                                  # 记住原来是什么，烧完才知道变废墟还是焦土
+    world[seed] = ONFIRE
+    fire_age[seed] = 0
+    return int(seed.sum())
+
+
+def burn_step(world, fuel, fire_age, src, rng):
+    """火走一步：烧够时间的熄灭，同时往邻格蔓延。返回这一步新点着的格数。"""
+    fire = (world == ONFIRE)
+    if not fire.any():
+        return 0
+
+    cy, cx = src
+    yy = np.arange(H)[:, None]
+    xx = np.arange(W)[None, :]
+    d = np.hypot(yy - cy, xx - cx)
+
+    n_hot = neighbors_sum(fire)
+    flam = np.isin(world, (RES, COM, IND, FARM, GREEN))       # 只有这些能烧
+    p = 1.0 - (1.0 - FIRE_SPREAD) ** n_hot                    # 周围火越多，越容易被引燃
+    p = p * np.clip(1.25 - d / float(FIRE_R + 1), 0.12, 1.0)  # 离火源越远，火越弱
+    light = (~fire) & flam & (n_hot > 0) & (d <= FIRE_R) & (rng.random((H, W)) < p)
+
+    # (a) 烧够时间的先熄灭：房子变废墟，林田变焦土
+    fire_age[fire] += 1
+    out = fire & (fire_age >= FIRE_LIFE)
+    if out.any():
+        after = np.where(np.isin(fuel, (FARM, GREEN)), LAND, RUBBLE)
+        world[out] = after[out]
+        fire_age[out] = 0
+        fuel[out] = 0
+
+    # (b) 再把新点着的写上
+    fuel[light] = world[light]
+    world[light] = ONFIRE
+    fire_age[light] = 0
+    return int(light.sum())
+
+
+def strike(world, fit, cy, cx, kind, rng, fuel=None, fire_age=None):
+    """按种类放一次灾害，返回毁掉（或点着）的格数"""
+    if kind == 'flood':
+        return flood(world, fit, cy, cx, rng)
+    if kind == 'fire':
+        return ignite(world, fuel, fire_age, cy, cx, rng)
+    return quake(world, cy, cx, QUAKE_R, rng)
+
+
 def step(world, fit, green0, rng):
     res = (world == RES)
     com = (world == COM)
@@ -525,6 +650,15 @@ def step(world, fit, green0, rng):
     takeover = res & (rent >= thr) & (r3 < P_TAKEOVER)
     world[takeover] = COM
 
+    # ---- 灾后：废墟不会自己长回来，得靠周边城区一点点清 ----
+    rub = (world == RUBBLE)
+    if rub.any():
+        near_city = (n_urb + n_road) >= 2          # 旁边还有人、有路，才有人来清墟
+        p_clear = np.where(near_city, RUBBLE_CLEAR, RUBBLE_FADE)   # 深坑里没人管，只能自己塌
+        clear = rub & (rng.random((H, W)) < p_clear)
+        world[clear] = LAND                        # 清成空地，下一步才会被正常规则重建
+
+
 
 def city_stats(world):
     return dict(
@@ -533,6 +667,8 @@ def city_stats(world):
         land=int((world == LAND).sum()), mountain=int((world == MOUNTAIN).sum()),
         farm=int((world == FARM).sum()), green=int((world == GREEN).sum()),
         water=int((world == WATER).sum()),
+        rubble=int((world == RUBBLE).sum()),
+
         pop=int((world == RES).sum()) * 55 + int((world == COM).sum()) * 40)
 
 
@@ -552,6 +688,12 @@ def main():
     img = ax.imshow(world, cmap=cmap, vmin=-0.5, vmax=len(COLORS) - 0.5,
                     interpolation='none', aspect='auto')
 
+    # ---- 瞄准圈：鼠标点哪儿，就在哪儿画一个虚线圆，半径跟着灾害种类变 ----
+    aim_circle = plt.Circle((0, 0), 1.0, fill=False, edgecolor=HILITE,
+                            linewidth=1.5, linestyle=(0, (4, 3)), zorder=4)
+    aim_circle.set_visible(False)
+    ax.add_patch(aim_circle)
+
     # ---- 两个面板底框 ----
     rule_panel = FancyBboxPatch((0.010, 0.40), 0.460, 0.57, transform=fig.transFigure,
                                 facecolor=PANEL_COLOR, edgecolor='#2f4a57', linewidth=1.2,
@@ -570,63 +712,51 @@ def main():
     measure = {}
 
     # ---- 左栏 ----
-    title_t = fig.text(0, 0, '城市生长模拟', fontsize=FS_L(31), color=HILITE, va='top', zorder=6)
-    sub_t = fig.text(0, 0, 'v3　地形按自然规律长出来', fontsize=FS_L(15), color=SUB_COLOR,
+    title_t = fig.text(0, 0, '城市生长模拟', fontsize=FS_L(27), color=HILITE, va='top', zorder=6)
+    sub_t = fig.text(0, 0, 'v4　地形 + 城市 + 手动灾害', fontsize=FS_L(16.5), color=SUB_COLOR,
                      va='top', zorder=6)
 
-    h1 = fig.text(0, 0, '① 地形：山、林、田、河', fontsize=FS_L(17.5), color=ACCENT, va='top', zorder=6)
-    b1 = fig.text(0, 0, '高处成山，湿处成林；\n水往低处流，一条主干带几条支流；\n田只开在近水平坦的河谷',
-                  fontsize=FS_L(14.5), color=TEXT_COLOR, va='top', zorder=6, linespacing=1.5)
+    H_FS, B_FS = 20.0, 16.5          # 左栏只留两级字号：规则标题 / 规则说明，其余一律向它们看齐
 
-    h2 = fig.text(0, 0, '② 绿地也能建，建多了刹车', fontsize=FS_L(17.5), color=ACCENT,
+    h1 = fig.text(0, 0, '① 地形：山、林、田、河', fontsize=FS_L(H_FS), color=ACCENT, va='top', zorder=6)
+    b1 = fig.text(0, 0, '高处成山，湿处成林；\n水往低处流，一条主干带几条支流；\n田只开在近水平坦的河谷',
+                  fontsize=FS_L(B_FS), color=TEXT_COLOR, va='top', zorder=6, linespacing=1.12)
+
+    h2 = fig.text(0, 0, '② 绿地也能建，建多了刹车', fontsize=FS_L(H_FS), color=ACCENT,
                   va='top', zorder=6)
-    h3 = fig.text(0, 0, '③ 三个区各找各的位置', fontsize=FS_L(17.5), color=ACCENT,
+    h3 = fig.text(0, 0, '③ 三个区各找各的位置', fontsize=FS_L(H_FS), color=ACCENT,
                   va='top', zorder=6)
     b3 = fig.text(0, 0, '住宅自发长；商业抢中心；工业靠水边低地',
-                  fontsize=FS_L(14.5), color=TEXT_COLOR, va='top', zorder=6)
-    h4 = fig.text(0, 0, '④ 路随城市一起长；太挤就减速', fontsize=FS_L(17.5), color=ACCENT, va='top', zorder=6)
+                  fontsize=FS_L(B_FS), color=TEXT_COLOR, va='top', zorder=6)
+    h4 = fig.text(0, 0, '④ 路随城市一起长；太挤就减速', fontsize=FS_L(H_FS), color=ACCENT, va='top', zorder=6)
 
-    h5 = fig.text(0, 0, '图例', fontsize=FS_L(16), color=ACCENT, va='top', zorder=6)
+    h5 = fig.text(0, 0, '图例', fontsize=FS_L(H_FS), color=ACCENT, va='top', zorder=6)
 
     legend_pairs = []
     for name, col in zip(NAMES, COLORS):
-        legend_pairs.append((fig.text(0, 0, '■', fontsize=FS_L(16.5), color=col, va='top', zorder=6),
-                             fig.text(0, 0, name, fontsize=FS_L(15), color=TEXT_COLOR,
+        legend_pairs.append((fig.text(0, 0, '■', fontsize=FS_L(B_FS + 1.5), color=col, va='top', zorder=6),
+                             fig.text(0, 0, name, fontsize=FS_L(B_FS), color=TEXT_COLOR,
                                       va='top', zorder=6)))
 
     # ---- 底栏 ----
-    note_title = fig.text(0, 0, '这一版是怎么跑的', fontsize=FS_B(16), color=HILITE,
+    N_FS = 16.5                        # 底栏正文统一字号：按键提示、灾情、状态行都用它
+    note_title = fig.text(0, 0, '当前状态', fontsize=FS_B(20), color=HILITE,
                           va='top', zorder=6)
-    hint_t = fig.text(0, 0, '空格=暂停　→=单步　-=慢　+=快　r=重来　t=换地形', fontsize=FS_B(12),
-                      color=SUB_COLOR, va='top', zorder=6)
-    note_body = fig.text(0, 0,
-                         '山形来自三层随机噪声，每次打开都不同；水顺最低处往下流，支流汇进主河；田只开近水平坦处。\n'
-                         '周边有住宅、商业或道路就有人来建；绿地也能建，但周边绿地被吃光后很难再批地，人太挤也会刹车。',
-                         fontsize=FS_B(13.5), color=TEXT_COLOR, va='top', zorder=6, linespacing=1.55)
-    info = fig.text(0, 0, '', fontsize=FS_B(14.5), color=ACCENT, va='top', zorder=6)
+    hint_t = fig.text(0, 0, '空格=暂停　→=单步　-+=调速　r=重来　t=换地形\n'
+                            '点地图=瞄准　1/2/3=选灾害　f=放灾　esc=取消',
+                      fontsize=FS_B(N_FS), color=SUB_COLOR, va='top', zorder=6, linespacing=1.45)
+    dis_t = fig.text(0, 0, '灾情：暂无　（鼠标点地图定位置　1 地震 / 2 洪水 / 3 火灾　f 放灾）',
+                     fontsize=FS_B(N_FS), color='#ff9a6b', va='top', zorder=6)
+    info = fig.text(0, 0, '', fontsize=FS_B(N_FS), color=ACCENT, va='top', zorder=6)
 
     LEFT_TEXTS = [title_t, sub_t, h1, b1, h2, h3, b3, h4, h5] + \
                  [t for pair in legend_pairs for t in pair]
-    BOTTOM_TEXTS = [note_title, hint_t, note_body, info]
+    BOTTOM_TEXTS = [note_title, hint_t, dis_t, info]
     ALL_TEXTS = LEFT_TEXTS + BOTTOM_TEXTS
     BASE_FS = {id(t): t.get_fontsize() for t in ALL_TEXTS}
 
-    def shrink(texts, max_frac):
-        fig.canvas.draw()
-        try:
-            r = fig.canvas.get_renderer()
-        except Exception:
-            return
-        limit = fig.canvas.get_width_height()[0] * max_frac
-        for t in texts:
-            s = t.get_fontsize()
-            while t.get_window_extent(renderer=r).width > limit and s > 5.0:
-                s -= 0.2
-                t.set_fontsize(s)
-
     def put(t, x, y, gap=0.008):
         t.set_position((x, y))
-        fig.canvas.draw()
         try:
             bb = t.get_window_extent(renderer=fig.canvas.get_renderer())
             h = bb.height / max(fig.canvas.get_width_height()[1], 1)
@@ -634,94 +764,179 @@ def main():
             h = t.get_fontsize() * 1.42 / 72.0 / FIG_H
         return y - h - gap
 
-    LEGEND_COLS = 5
+    LEGEND_COLS = 4
+    PAD = [0.0]                      # 底栏多出来的空白，摊到行距上，不留在最下面
 
-    def layout():
+    def layout(pad=0.0):
         y = TOP
-        y = put(title_t, LX, y, 0.008)
-        y = put(sub_t, LX, y, 0.020)
+        y = put(title_t, LX, y, 0.006)
+        y = put(sub_t, LX, y, 0.008)
 
-        y = put(h1, LX, y, 0.006)
-        y = put(b1, LX, y, 0.018)
+        y = put(h1, LX, y, 0.002)
+        y = put(b1, LX, y, 0.012)
 
-        y = put(h2, LX, y, 0.014)
-        y = put(h3, LX, y, 0.006)
-        y = put(b3, LX, y, 0.018)
-        y = put(h4, LX, y, 0.018)
+        y = put(h2, LX, y, 0.010)
+        y = put(h3, LX, y, 0.002)
+        y = put(b3, LX, y, 0.012)
+        y = put(h4, LX, y, 0.010)
 
-        y = put(h5, LX, y, 0.006)
+        y = put(h5, LX, y, 0.004)
 
         x0 = LX + 0.004
-        step = 0.082
+        step = 0.108
         rows = [legend_pairs[i:i + LEGEND_COLS] for i in range(0, len(legend_pairs), LEGEND_COLS)]
         for row in rows:
             for i, (sw, tx) in enumerate(row):
                 sw.set_position((x0 + i * step, y))
-                tx.set_position((x0 + i * step + 0.019, y))
-            y = put(row[-1][1], x0 + (len(row) - 1) * step + 0.019, y, 0.008)
+                tx.set_position((x0 + i * step + 0.026, y))
+            y = put(row[-1][1], x0 + (len(row) - 1) * step + 0.026, y, 0.002)
 
         rule_panel.set_y(y - 0.008)
         rule_panel.set_height(TOP + 0.018 - (y - 0.008))
 
-        yb = put(note_title, BX, BTOP, 0.010)
-        hint_t.set_position((0.430, BTOP))
-        yb = put(note_body, BX, yb, 0.008)
-        yb = put(info, BX, yb, 0.010)
+        yb = put(note_title, BX, BTOP, 0.008 + pad)
+        yb = put(hint_t, BX, yb, 0.012 + pad)           # 按键提示占两行，才不会在右边被切掉
+        yb = put(dis_t, BX, yb, 0.012 + pad)
+        yb = put(info, BX, yb, 0.012)
 
         measure['bottom'] = yb                      # 记下真实底边（不被 clamp 掩盖）
         note_panel.set_y(0.008)                     # 底栏固定，靠缩字号保证内容不越界
         note_panel.set_height(BTOP + 0.016 - 0.008)
 
     def relayout(event=None):
+        # 字号跟着窗口宽度等比走：窗口拉大，字跟着大；拉小，字跟着小。
+        # 以前字号是固定点数，窗口一最大化，面板变大、字没变，整屏就显得小两号。
+        k = fig.get_size_inches()[0] / FIG_W
+        k = min(max(k, 0.55), 3.2)
         for t in ALL_TEXTS:
-            t.set_fontsize(BASE_FS[id(t)])
-        shrink(LEFT_TEXTS, 0.418)
-        shrink(BOTTOM_TEXTS, 0.860)
+            t.set_fontsize(BASE_FS[id(t)] * k)
+        PAD[0] = 0.0
         layout()
 
-        for _ in range(8):
+        # 放不下时，整屏所有文字乘同一个系数往下缩——比例永远不变，不会出现这行大那行小
+        for _ in range(10):
+            fig.canvas.draw()
+            try:
+                r = fig.canvas.get_renderer()
+            except Exception:
+                return
+            wpx = fig.canvas.get_width_height()[0]
+            f = 1.0
+            for t in LEFT_TEXTS:
+                f = min(f, wpx * 0.452 / max(t.get_window_extent(renderer=r).width, 1.0))
+            for t in BOTTOM_TEXTS:
+                f = min(f, wpx * 0.905 / max(t.get_window_extent(renderer=r).width, 1.0))
+
             need_b = (BTOP + 0.016) - measure.get('bottom', 0.05)
             room_b = (BTOP + 0.016) - 0.020
             need_l = (TOP + 0.018) - rule_panel.get_y()
             room_l = (TOP + 0.018) - LEFT_FLOOR
-            done = True
-            if need_b > room_b and need_b > 0:
-                f = max(0.60, room_b / need_b) * 0.975
-                for t in BOTTOM_TEXTS:
-                    t.set_fontsize(max(5.0, t.get_fontsize() * f))
-                done = False
-            if need_l > room_l and need_l > 0:
-                f = max(0.55, room_l / need_l) * 0.98
-                for t in LEFT_TEXTS:
-                    t.set_fontsize(max(5.0, t.get_fontsize() * f))
-                done = False
-            if done:
+            if need_b > 0:
+                f = min(f, room_b / need_b)
+            if need_l > 0:
+                f = min(f, room_l / need_l)
+            if f >= 0.996:
                 break
+            f = max(f, 0.45)
+            for t in ALL_TEXTS:
+                t.set_fontsize(max(4.0, t.get_fontsize() * f))
             layout()
+
+        # 内容比面板矮时，把余量摊回行距，免得底下空出一大块
+        slack = measure.get('bottom', 0.02) - 0.030
+        if slack > 0:
+            PAD[0] = min(slack / 3.0, 0.030)
+            layout(PAD[0])
 
     fig.canvas.mpl_connect('resize_event', relayout)
     relayout()
 
     # ---- 状态与按键 ----
-    state = {'running': True, 'step': False, 'frame': 0, 'seed': SEED, 'toast': ''}
+    state = {'running': True, 'step': False, 'frame': 0, 'seed': SEED, 'toast': '',
+             'kind': 'quake', 'aim': None}
     speed = [0.05]
-    hold = {'world': world, 'fit': fit, 'green0': green0, 'rng': rng}
+    hold = {'world': world, 'fit': fit, 'green0': green0, 'rng': rng,
+            'fuel': np.zeros((H, W), np.int8),        # 着火格原来是什么（烧完才知道变废墟还是焦土）
+            'fire_age': np.zeros((H, W), np.int16),   # 每一处火已经烧了几步
+            'fire_src': (H // 2, W // 2)}             # 起火点，火不会烧出 FIRE_R 之外
+    hist = {'n': 0, 'hit': 0, 'fire': None}            # 灾情账本：发生几次、累计毁了多少格
 
     def refresh_stats():
         s = city_stats(hold['world'])
-        msg = '第 %d 步　住 %d　商 %d　工 %d　路 %d　人口约 %.1f 万　（地形 #%d）' % (
-            state['frame'], s['res'], s['com'], s['ind'], s['road'],
+        msg = '第 %d 步　住 %d　商 %d　工 %d　路 %d　废 %d　人口约 %.1f 万　（地形 #%d）' % (
+            state['frame'], s['res'], s['com'], s['ind'], s['road'], s['rubble'],
             s['pop'] / 10000.0, state['seed'] % 10000)
+        n_fire = int((hold['world'] == ONFIRE).sum())
+        if n_fire:
+            msg += '　烧 %d' % n_fire
         if state['toast']:
             msg = state['toast'] + '　　' + msg
         info.set_text(msg)
+
+    def set_aim(y, x):
+        """把瞄准点定在 (y,x)，虚线圆按当前灾害种类的半径画出来"""
+        state['aim'] = (int(y), int(x))
+        aim_circle.center = (x, y)
+        aim_circle.set_radius(DIS_R[state['kind']])
+        aim_circle.set_visible(True)
+
+    def do_strike():
+        """在瞄准点放一次当前种类的灾害"""
+        if state['aim'] is None:
+            state['toast'] = '先在图上点一下，定下灾害发生的位置'
+            return
+        cy, cx = state['aim']
+        w = hold['world']
+        n = strike(w, hold['fit'], cy, cx, state['kind'], hold['rng'],
+                   hold['fuel'], hold['fire_age'])
+        name = DIS_CN[state['kind']]
+        if n and state['kind'] == 'fire':
+            hold['fire_src'] = (cy, cx)           # 记下起火点，火只在这儿附近烧
+            hist['fire'] = {'cy': cy, 'cx': cx, 'n': int(n), 'step': state['frame']}
+            state['toast'] = '%s：(%d,%d) 点着 %d 格，火正在蔓延' % (name, cy, cx, n)
+        elif n:
+            state['toast'] = '%s：(%d,%d) 毁 %d 格' % (name, cy, cx, n)
+        else:
+            state['toast'] = '%s：(%d,%d) 这儿没什么可毁的' % (name, cy, cx)
+
+        if n and state['kind'] != 'fire':        # 火灾要等烧完才记账，见下面的 check_fire
+            hist['n'] += 1
+            hist['hit'] += n
+            dis_t.set_text('灾情：第 %d 步　%s　在 (%d,%d)　损毁 %d 格　｜　累计 %d 次 / %d 格' % (
+                state['frame'], name, cy, cx, n, hist['n'], hist['hit']))
+
+        img.set_data(w)
+        state['aim'] = None                       # 放完就收圈，避免连着误触
+        aim_circle.set_visible(False)
+        refresh_stats()
+        fig.canvas.draw_idle()
+
+    def check_fire(n_new):
+        """火灾要等它自己烧完才知道总共毁了多少格，所以账先挂起，熄灭那一刻才记"""
+        fp = hist['fire']
+        if fp is None:
+            return
+        fp['n'] += int(n_new)
+        if (hold['world'] == ONFIRE).any():
+            return
+        hist['fire'] = None
+        hist['n'] += 1
+        hist['hit'] += fp['n']
+        dis_t.set_text('灾情：第 %d 步　火灾　在 (%d,%d)　烧毁 %d 格　｜　累计 %d 次 / %d 格' % (
+            fp['step'], fp['cy'], fp['cx'], fp['n'], hist['n'], hist['hit']))
+        state['toast'] = '火已熄灭：共烧毁 %d 格' % fp['n']
 
     def reset_world(new_terrain=False, announce=True):
         if new_terrain:
             state['seed'] = int(np.random.default_rng().integers(1, 900000))
         w, f, g, r = build_world(state['seed'])
-        hold.update(world=w, fit=f, green0=g, rng=r)
+        hold.update(world=w, fit=f, green0=g, rng=r,
+                    fuel=np.zeros((H, W), np.int8),
+                    fire_age=np.zeros((H, W), np.int16),
+                    fire_src=(H // 2, W // 2))    # 换地形：火情也跟着清零
         state['frame'] = 0
+        state['aim'] = None                       # 换地形/重来：瞄准点作废
+        aim_circle.set_visible(False)
         state['toast'] = ('已换一片新地形' if new_terrain else '已重来') if announce else ''
         img.set_data(w)
         refresh_stats()
@@ -741,6 +956,27 @@ def main():
         elif k in ('=', '+'):
             speed[0] = max(0.005, speed[0] / 2)
             state['toast'] = '加速'
+        elif k in ('1', '2', '3'):
+            state['kind'] = {'1': 'quake', '2': 'flood', '3': 'fire'}[k]
+            if state['aim'] is not None:
+                set_aim(*state['aim'])            # 换种类时圆圈大小跟着变
+            state['toast'] = '已选 %s（半径 %d 格）：点地图定位置，按 f 放灾' % (
+                DIS_CN[state['kind']], DIS_R[state['kind']])
+        elif k in ('f', 'F', 'enter'):
+            do_strike()
+        elif k == 'escape':
+            state['aim'] = None
+            aim_circle.set_visible(False)
+            state['toast'] = '已取消瞄准'
+        elif k in ('q', 'Q'):
+            w = hold['world']
+            ys, xs = np.nonzero(np.isin(w, (RES, COM, IND)))      # 只在有房子的地方放
+            if len(ys):
+                i = int(hold['rng'].integers(len(ys)))
+                state['aim'] = (int(ys[i]), int(xs[i]))
+                do_strike()
+            else:
+                state['toast'] = '城里还没房子，放不了灾'
         elif k in ('r', 'R'):
             reset_world(False)             # 立刻执行，不靠主循环轮询
             print('已重来：同一片地形，城市清零')
@@ -752,6 +988,19 @@ def main():
 
     fig.canvas.mpl_connect('key_press_event', on_key)
 
+    def on_click(event):
+        """鼠标左键点地图：定下灾害发生的格子"""
+        if event.button != 1 or event.inaxes is not ax or event.xdata is None:
+            return
+        x = int(np.clip(round(event.xdata), 0, W - 1))
+        y = int(np.clip(round(event.ydata), 0, H - 1))
+        set_aim(y, x)
+        state['toast'] = '瞄准 (%d,%d)：%s，按 f 放灾' % (y, x, DIS_CN[state['kind']])
+        refresh_stats()
+        fig.canvas.draw_idle()
+
+    fig.canvas.mpl_connect('button_press_event', on_click)
+
     # ---- 可选：命令行导出截图   python city_growth.py --save a.png 800 [seed] ----
     if len(sys.argv) >= 3 and sys.argv[1] == '--save':
         path = sys.argv[2]
@@ -761,6 +1010,7 @@ def main():
             reset_world(False, announce=False)
         for _ in range(n):
             step(hold['world'], hold['fit'], hold['green0'], hold['rng'])
+            burn_step(hold['world'], hold['fuel'], hold['fire_age'], hold['fire_src'], hold['rng'])
             state['frame'] += 1
         img.set_data(hold['world'])
         refresh_stats()
@@ -772,6 +1022,9 @@ def main():
     while plt.fignum_exists(fig.number):
         if state['running'] or state['step']:
             step(hold['world'], hold['fit'], hold['green0'], hold['rng'])
+            n_new = burn_step(hold['world'], hold['fuel'], hold['fire_age'],
+                              hold['fire_src'], hold['rng'])
+            check_fire(n_new)
             img.set_data(hold['world'])
             state['step'] = False
             state['frame'] += 1
