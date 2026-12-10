@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#101820">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>城市生长模拟 · 手机版</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+  :root{
+    --bg:#101820; --panel:#0b141c; --line:#2f4a57;
+    --text:#dbe4ea; --sub:#8fa3b0; --accent:#7cc4e8;
+    --gold:#ffd479; --fire:#ff7a18; --danger:#ff9a6b;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;height:100%;}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;
+    display:flex; flex-direction:column; overflow:hidden;
+    user-select:none; -webkit-user-select:none;
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+
+  /* ---------- 顶栏 ---------- */
+  header{
+    flex:0 0 auto; display:flex; align-items:center; gap:8px;
+    padding:10px 14px 6px;
+  }
+  h1{font-size:17px; margin:0; font-weight:600; letter-spacing:.5px;}
+  h1 span{color:var(--sub); font-size:12px; font-weight:400; margin-left:6px;}
+  header .spacer{flex:1;}
+  .ghost{
+    background:transparent; border:1px solid var(--line); color:var(--sub);
+    font-size:12px; padding:6px 10px; border-radius:999px;
+  }
+  .ghost:active{background:#16232c;}
+
+  /* ---------- 地图 ---------- */
+  #stage{
+    flex:0 0 auto; position:relative; min-width:0; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    padding:6px 0 4px;
+  }
+  #map{
+    display:block; touch-action:none; border-radius:4px;
+    max-width:100%; max-height:100%; min-width:0;
+    image-rendering:pixelated; image-rendering:crisp-edges;
+  }
+  #hintFloat{
+    position:absolute; left:50%; bottom:10px; transform:translateX(-50%);
+    background:rgba(11,20,28,.88); border:1px solid var(--line);
+    color:var(--gold); font-size:12px; padding:5px 12px; border-radius:999px;
+    pointer-events:none; opacity:0; transition:opacity .25s; white-space:nowrap;
+  }
+  #hintFloat.on{opacity:1;}
+
+  /* ---------- 底部控制 ---------- */
+  footer{flex:1 1 auto; padding:2px 12px calc(10px + env(safe-area-inset-bottom));
+    display:flex; flex-direction:column; justify-content:space-evenly; gap:10px;}
+
+  .row{display:flex; gap:8px; align-items:stretch;}
+
+  .btn{
+    flex:1; border:1px solid var(--line); background:var(--panel); color:var(--text);
+    border-radius:10px; padding:10px 4px; font-size:14px; line-height:1.15;
+    font-family:inherit; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:2px; min-height:46px;
+  }
+  .btn small{font-size:10px; color:var(--sub); font-weight:400;}
+  .btn:active{background:#16232c;}
+  .btn.on{border-color:var(--gold); background:#1d2a33; color:var(--gold);}
+  .btn.on small{color:var(--gold); opacity:.75;}
+  .btn.strike{
+    flex:0 0 96px; border-color:var(--gold); color:#1a1206;
+    background:linear-gradient(180deg,#ffd479,#f0b64a); font-weight:700; font-size:15px;
+  }
+  .btn.strike:active{background:#e0a63a;}
+  .btn.strike:disabled{opacity:.35; color:#5a5240;
+    background:linear-gradient(180deg,#6f6449,#5c5340); border-color:#4a443a;}
+
+  .ctrl{
+    flex:1; border:1px solid var(--line); background:var(--panel); color:var(--sub);
+    border-radius:10px; padding:9px 2px; font-size:12px; font-family:inherit;
+    display:flex; flex-direction:column; align-items:center; gap:1px; min-height:44px;
+    justify-content:center;
+  }
+  .ctrl b{font-size:15px; color:var(--text); font-weight:500; line-height:1;}
+  .ctrl:active{background:#16232c;}
+
+  #legendBar{
+    display:flex; flex-wrap:wrap; gap:4px 12px; justify-content:center;
+    font-size:11px; color:var(--sub); line-height:1;
+  }
+  #legendBar span{display:inline-flex; align-items:center; gap:4px;}
+  #legendBar i{width:9px; height:9px; border-radius:2px; display:inline-block;}
+
+  /* ---------- 状态 ---------- */
+  #status{
+    font-size:12px; line-height:1.5; color:var(--sub);
+    display:flex; flex-wrap:wrap; gap:2px 10px; align-items:baseline;
+  }
+  #status b{color:var(--accent); font-weight:600; font-size:13px;}
+  #disaster{color:var(--danger); font-size:12px; line-height:1.4; min-height:16px;}
+
+  /* ---------- 图例 / 规则 抽屉 ---------- */
+  .sheet{
+    position:fixed; inset:0; background:rgba(6,11,15,.72);
+    display:flex; align-items:flex-end; z-index:20;
+    opacity:0; pointer-events:none; transition:opacity .2s;
+  }
+  .sheet.on{opacity:1; pointer-events:auto;}
+  .sheetBox{
+    width:100%; max-height:82vh; overflow-y:auto; -webkit-overflow-scrolling:touch;
+    background:var(--panel); border-top:1px solid var(--line);
+    border-radius:16px 16px 0 0; padding:16px 18px calc(20px + env(safe-area-inset-bottom));
+    transform:translateY(14px); transition:transform .22s;
+  }
+  .sheet.on .sheetBox{transform:translateY(0);}
+  .sheetBox h2{font-size:15px; margin:0 0 10px; color:var(--gold); font-weight:600;}
+  .sheetBox h3{font-size:13.5px; margin:16px 0 6px; color:var(--accent); font-weight:600;}
+  .sheetBox p{font-size:13px; line-height:1.65; color:var(--text); margin:4px 0;}
+  .sheetBox p.dim{color:var(--sub);}
+  .legend{display:grid; grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); gap:8px 6px; margin:8px 0 4px;}
+  .legend div{display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--text);}
+  .sw{width:12px; height:12px; border-radius:2px; flex:0 0 auto;}
+  .closeBtn{width:100%; margin-top:18px; padding:12px; border-radius:10px;
+    border:1px solid var(--line); background:#16232c; color:var(--text); font-size:14px; font-family:inherit;}
+
+  /* ---------- 横屏：地图和控制并排 ---------- */
+  @media (orientation: landscape) {
+    body{
+      display:grid;
+      grid-template-columns: 1fr 250px;
+      grid-template-rows: auto 1fr;
+      height:100%;
+    }
+    header{grid-column:1 / 3;}
+    #stage{grid-column:1; grid-row:2; height:auto !important; align-self:center;}
+    footer{
+      grid-column:2; grid-row:2;
+      justify-content:space-evenly; gap:6px;
+      padding:6px 10px calc(8px + env(safe-area-inset-bottom));
+      overflow-y:auto;
+    }
+    #legendBar{font-size:10px; gap:3px 8px;}
+    .btn{min-height:40px; padding:7px 3px; font-size:13px;}
+    .btn small{display:none;}
+    .ctrl{min-height:38px; padding:6px 1px; font-size:11px; white-space:nowrap;}
+    .ctrl b{font-size:13px;}
+    #status{font-size:11px;}
+    #disaster{font-size:11px;}
+  }
+
+  /* ---------- 载入 ---------- */
+  #loading{
+    position:fixed; inset:0; background:var(--bg); z-index:30;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+    color:var(--sub); font-size:13px; transition:opacity .3s;
+  }
+  #loading.off{opacity:0; pointer-events:none;}
+  .dot{width:34px;height:34px;border:2px solid var(--line);border-top-color:var(--gold);
+    border-radius:50%; animation:spin .8s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>城市生长模拟<span>手机版</span></h1>
+  <div class="spacer"></div>
+  <button class="ghost" id="btnLegend">图例</button>
+  <button class="ghost" id="btnRule">规则</button>
+</header>
+
+<div id="stage">
+  <canvas id="map"></canvas>
+  <div id="hintFloat"></div>
+</div>
+
+<footer>
+  <div id="legendBar"></div>
+
+  <div class="row">
+    <button class="btn" data-kind="quake">地震<small>半径 7 格</small></button>
+    <button class="btn" data-kind="flood">洪水<small>半径 10 格</small></button>
+    <button class="btn" data-kind="fire">火灾<small>半径 9 格</small></button>
+    <button class="btn strike" id="btnStrike">放灾</button>
+  </div>
+
+  <div class="row">
+    <button class="ctrl" id="btnPlay"><b>⏸</b>暂停</button>
+    <button class="ctrl" id="btnStep"><b>⏭</b>单步</button>
+    <button class="ctrl" id="btnReset"><b>↻</b>重来</button>
+    <button class="ctrl" id="btnNew"><b>🗺</b>换地形</button>
+    <button class="ctrl" id="btnSpeed"><b>1×</b>速度</button>
+  </div>
+
+  <div id="status"></div>
+  <div id="disaster"></div>
+</footer>
+
+<!-- 图例 -->
+<div class="sheet" id="sheetLegend">
+  <div class="sheetBox">
+    <h2>图例</h2>
+    <div class="legend" id="legendList"></div>
+    <h3>怎么玩</h3>
+    <p>① 手指点地图 → 出现黄色虚线圆圈，圈多大就波及多大</p>
+    <p>② 下面选「地震 / 洪水 / 火灾」，再点「放灾」</p>
+    <p>③ 想看清楚就按暂停，摆准了再放</p>
+    <p class="dim">毁掉的房子变暗褐色废墟，挡住重建；城市会从边缘一层层把废墟清掉，再在原地长回来。</p>
+    <button class="closeBtn" data-close>知道了</button>
+  </div>
+</div>
+
+<!-- 规则 -->
+<div class="sheet" id="sheetRule">
+  <div class="sheetBox">
+    <h2>这一版是怎么跑的</h2>
+
+    <h3>① 地形按自然规律长出来</h3>
+    <p>山形来自多层随机噪声，每次打开都不同；高处成山、湿处成林；水从高处顺最低点往下流，几条支流汇进主河道；田只开在近水平坦的河谷。</p>
+
+    <h3>② 绿地和空地都能建，建多了刹车</h3>
+    <p>周边有住宅、商业或道路就有人来建；但周边原本的绿地被吃光后，那里很难再批地；全城绿地少了 20% 以后，整座城一起减速。</p>
+
+    <h3>③ 三个区各找各的位置</h3>
+    <p>住宅自发扩张；商业抢地价最高的中心；工业要平地靠水、离中心远。</p>
+
+    <h3>④ 路随城市一起长</h3>
+    <p>开局一格路都没有。城区满 45 格才打通第一条街，之后所有支路都从已有路网往外接，路太多了会自动减速。太挤的地方增长也会刹车。</p>
+
+    <h3>⑤ 灾害由你手动放</h3>
+    <p>地震：圆且规整，震中全塌，连路一起断。</p>
+    <p>洪水：顺着低洼漫开，水不往坡上爬，边缘呈锯齿，道路会泡坏。</p>
+    <p>火灾：一格一格往外烧，越远火越弱；<b>空地和道路烧不着</b>，所以马路天然是防火带。</p>
+    <p class="dim">毁掉的房子变废墟，林田变焦土。废墟挡住建设，必须被周边城区清掉，城市才能重建。</p>
+
+    <button class="closeBtn" data-close>知道了</button>
+  </div>
+</div>
+
+<div id="loading">
+  <div class="dot"></div>
+  <div id="loadingText">正在长出城市…</div>
+</div>
+
+<script src="sim.js"></script>
+<script>
+(function () {
+  var S = window.SIM, W = S.W, H = S.H, N = S.N;
+
+  /* ---------- 状态 ---------- */
+  var st = null;                  // 世界状态
+  var running = true;
+  var kind = 'quake';
+  var aim = null;                 // {y, x}
+  var frame = 0;
+  var speed = 33;                 // 每步毫秒
+  var speedIdx = 1;
+  var SPEEDS = [{ ms: 100, label: '慢' }, { ms: 33, label: '1×' }, { ms: 9, label: '快' }];
+  var toast = '';
+  var toastAt = 0;
+  var hist = { n: 0, hit: 0 };
+  var fireSrc = null;
+  var firePending = 0;            // 火灾挂起记账：等火全灭才写入
+  var dirty = true;
+
+  var canvas = document.getElementById('map');
+  var ctx = canvas.getContext('2d');
+  var off = document.createElement('canvas');
+  off.width = W; off.height = H;
+  var offCtx = off.getContext('2d');
+  var offImg = offCtx.createImageData(W, H);
+
+  // 颜色预解析成 RGB
+  var RGB = S.COLORS.map(function (hex) {
+    return [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
+  });
+
+  /* ---------- 画布尺寸 ---------- */
+  var view = { offX: 0, offY: 0, cell: 1, w: 0, h: 0 };
+
+  function resize() {
+    var stage = document.getElementById('stage');
+    // 只按「屏宽」和「屏高上限」算格子大小，不看 stage 自身高度：
+    // 否则 canvas 撑开 stage、stage 又反过来限制 canvas，会来回抖动。
+    var land = window.innerWidth > window.innerHeight;
+    var maxW, maxH;
+    if (land) {
+      // 横屏：右侧固定 250px 控制面板，地图吃剩下的宽度；高度用屏高估算
+      // （不能读 stage.clientHeight——stage 高度又由地图决定，会来回抖）
+      maxW = Math.max(120, window.innerWidth - 250 - 16);
+      maxH = Math.max(120, window.innerHeight - 52);
+    } else {
+      // 竖屏：宽度铺满，高度留出下面控制区的空间
+      maxW = Math.max(80, window.innerWidth - 12);
+      maxH = Math.max(80, window.innerHeight * 0.55);
+    }
+
+    // 就近取整：内部像素尽量贴近可用空间，超出的一点点交给 CSS 的 max-width/max-height 等比缩回，
+    // 这样格子始终等宽，也不会把容器撑开。
+    // 竖屏就近取整（略超一点由 CSS 缩回，格子基本等宽）；横屏向下取整，避免高度溢出被裁
+    var fit = Math.min(maxW / W, maxH / H);
+    var cell = Math.max(2, land ? Math.floor(fit) : Math.round(fit));
+
+    canvas.width = W * cell;
+    canvas.height = H * cell;
+    canvas.style.width = (W * cell) + 'px';
+    canvas.style.height = (H * cell) + 'px';
+
+    if (!land) stage.style.height = (H * cell + 10) + 'px';
+    else stage.style.height = '';
+
+    view = { cell: cell, w: canvas.width, h: canvas.height };
+    dirty = true;
+  }
+
+  /* ---------- 渲染 ---------- */
+  function paintCells(world) {
+    var d = offImg.data, i, p, c;
+    for (i = 0; i < N; i++) {
+      c = RGB[world[i]] || RGB[1];
+      p = i << 2;
+      d[p] = c[0]; d[p + 1] = c[1]; d[p + 2] = c[2]; d[p + 3] = 255;
+    }
+    offCtx.putImageData(offImg, 0, 0);
+  }
+
+  function draw() {
+    ctx.fillStyle = '#0b141c';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    paintCells(st.world);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(off, 0, 0, W, H, 0, 0, canvas.width, canvas.height);
+
+    // 瞄准圈
+    if (aim) {
+      var r = S.DIS_R[kind] * view.cell;
+      var cx = (aim.x + 0.5) * view.cell;
+      var cy = (aim.y + 0.5) * view.cell;
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,212,121,0.10)'; ctx.fill();
+      ctx.setLineDash([6, 4]);
+      ctx.lineWidth = Math.max(1.5, view.cell * 0.35);
+      ctx.strokeStyle = '#ffd479'; ctx.stroke();
+      ctx.restore();
+
+      ctx.beginPath(); ctx.arc(cx, cy, Math.max(2, view.cell * 0.6), 0, Math.PI * 2);
+      ctx.fillStyle = '#ffd479'; ctx.fill();
+    }
+
+    // 地图外框
+    ctx.strokeStyle = '#26343c';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.5, 0.5, canvas.width - 1, canvas.height - 1);
+  }
+
+  /* ---------- 状态栏 ---------- */
+  function refresh() {
+    var s = S.stats(st);
+    document.getElementById('status').innerHTML =
+      '<b>第 ' + frame + ' 步</b>' +
+      '<span>住 ' + s.res + '　商 ' + s.com + '　工 ' + s.ind + '</span>' +
+      '<span>路 ' + s.road + '　废 ' + s.rubble + '</span>' +
+      '<span>人口约 ' + (s.pop / 10000).toFixed(1) + ' 万</span>';
+
+    var dEl = document.getElementById('disaster');
+    var txt = [];
+    if (toast) txt.push(toast);
+    if (s.fire > 0) txt.push('火在烧：' + s.fire + ' 格');
+    if (hist.n > 0) txt.push('累计 ' + hist.n + ' 次 / ' + hist.hit + ' 格');
+    dEl.textContent = txt.join('　｜　');
+  }
+
+  function say(msg) {
+    toast = msg; toastAt = performance.now();
+    var f = document.getElementById('hintFloat');
+    f.textContent = msg; f.classList.add('on');
+    setTimeout(function () { if (performance.now() - toastAt > 1200) f.classList.remove('on'); }, 1500);
+  }
+
+  /* ---------- 世界操作 ---------- */
+  function newWorld(seed, preSteps) {
+    st = S.buildWorld(seed);
+    frame = 0; aim = null; hist = { n: 0, hit: 0 }; fireSrc = null; firePending = 0;
+    for (var i = 0; i < (preSteps || 0); i++) S.step(st);
+    frame = preSteps || 0;
+    dirty = true;
+    refresh();
+  }
+
+  function oneStep() {
+    S.step(st);
+    if (fireSrc) {
+      var n = S.burnStep(st, fireSrc[0], fireSrc[1]);
+      if (n > 0) firePending += n;
+      var s = S.stats(st);
+      if (s.fire === 0) {                       // 火全灭：这时候才记账
+        if (firePending > 0) {
+          hist.n++; hist.hit += firePending;
+          say('火已熄灭：共烧毁 ' + firePending + ' 格');
+        }
+        fireSrc = null; firePending = 0;
+      }
+    }
+    frame++;
+    dirty = true;
+  }
+
+  function doStrike() {
+    if (!aim) { say('先点地图选个位置'); return; }
+    var before = S.stats(st);
+    var n = S.strike(st, aim.y, aim.x, kind);
+    var name = S.DIS_CN[kind];
+
+    if (kind === 'fire') {
+      if (n > 0) {
+        fireSrc = [aim.y, aim.x]; firePending = 0;
+        say(name + '：点着了 ' + n + ' 格，火正在蔓延');
+      } else {
+        say(name + '：这儿点不着（水面或空地上没有可燃物）');
+      }
+    } else if (n > 0) {
+      hist.n++; hist.hit += n;
+      say(name + '：毁 ' + n + ' 格');
+    } else {
+      say(name + '：这儿没什么可毁的');
+    }
+    aim = null;
+    dirty = true;
+    refresh();
+  }
+
+  /* ---------- 交互 ---------- */
+  function cellAt(clientX, clientY) {
+    var r = canvas.getBoundingClientRect();
+    var px = (clientX - r.left) * (canvas.width / r.width);
+    var py = (clientY - r.top) * (canvas.height / r.height);
+    var x = Math.floor(px / view.cell);
+    var y = Math.floor(py / view.cell);
+    if (x < 0 || x >= W || y < 0 || y >= H) return null;
+    return { y: y, x: x };
+  }
+
+  canvas.addEventListener('pointerdown', function (e) {
+    e.preventDefault();
+    var c = cellAt(e.clientX, e.clientY);
+    if (!c) return;
+    aim = c;
+    dirty = true;
+    var btn = document.getElementById('btnStrike');
+    btn.textContent = '放灾';
+    say('已瞄准 (' + c.x + ',' + c.y + ')，点「放灾」');
+  }, { passive: false });
+
+  document.querySelectorAll('[data-kind]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      kind = b.getAttribute('data-kind');
+      document.querySelectorAll('[data-kind]').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      dirty = true;
+      if (aim) say('已切换为' + S.DIS_CN[kind] + '，半径 ' + S.DIS_R[kind] + ' 格');
+    });
+  });
+
+  document.getElementById('btnStrike').addEventListener('click', doStrike);
+
+  document.getElementById('btnPlay').addEventListener('click', function () {
+    running = !running;
+    this.innerHTML = running ? '<b>⏸</b>暂停' : '<b>▶</b>继续';
+  });
+
+  document.getElementById('btnStep').addEventListener('click', function () {
+    if (running) { running = false; document.getElementById('btnPlay').innerHTML = '<b>▶</b>继续'; }
+    oneStep(); refresh();
+  });
+
+  document.getElementById('btnReset').addEventListener('click', function () {
+    newWorld(st.seed, 0);
+    say('已重来（同一片地形）');
+  });
+
+  document.getElementById('btnNew').addEventListener('click', function () {
+    newWorld(Math.floor(Math.random() * 899999) + 1, 350);
+    say('换了一片新地形');
+  });
+
+  document.getElementById('btnSpeed').addEventListener('click', function () {
+    speedIdx = (speedIdx + 1) % SPEEDS.length;
+    speed = SPEEDS[speedIdx].ms;
+    this.innerHTML = '<b>' + SPEEDS[speedIdx].label + '</b>速度';
+  });
+
+  // 抽屉
+  function openSheet(id) { document.getElementById(id).classList.add('on'); }
+  document.getElementById('btnLegend').addEventListener('click', function () { openSheet('sheetLegend'); });
+  document.getElementById('btnRule').addEventListener('click', function () { openSheet('sheetRule'); });
+  document.querySelectorAll('.sheet').forEach(function (sh) {
+    sh.addEventListener('click', function (e) {
+      if (e.target === sh) sh.classList.remove('on');
+    });
+  });
+  document.querySelectorAll('[data-close]').forEach(function (b) {
+    b.addEventListener('click', function () { b.closest('.sheet').classList.remove('on'); });
+  });
+
+  // 常驻图例条
+  (function buildLegendBar() {
+    var bar = document.getElementById('legendBar');
+    S.NAMES.forEach(function (name, i) {
+      var sp = document.createElement('span');
+      var ic = document.createElement('i');
+      ic.style.background = S.COLORS[i];
+      sp.appendChild(ic);
+      sp.appendChild(document.createTextNode(name));
+      bar.appendChild(sp);
+    });
+  })();
+
+  // 图例列表
+  (function buildLegend() {
+    var box = document.getElementById('legendList');
+    S.NAMES.forEach(function (name, i) {
+      var d = document.createElement('div');
+      var sq = document.createElement('span');
+      sq.className = 'sw';
+      sq.style.background = S.COLORS[i];
+      d.appendChild(sq);
+      d.appendChild(document.createTextNode(name));
+      box.appendChild(d);
+    });
+  })();
+
+  /* ---------- 主循环 ---------- */
+  var lastT = 0, acc = 0;
+  function loop(t) {
+    if (!lastT) lastT = t;
+    var dt = Math.min(t - lastT, 120);
+    lastT = t;
+
+    if (running && !document.querySelector('.sheet.on')) {
+      acc += dt;
+      var guard = 0;
+      while (acc >= speed && guard < 10) { oneStep(); acc -= speed; guard++; }
+      if (guard >= 10) acc = 0;
+      if (guard) { refresh(); }
+    } else {
+      acc = 0;
+    }
+
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------- 启动 ---------- */
+  window.addEventListener('resize', function () { resize(); });
+  window.addEventListener('orientationchange', function () {
+    setTimeout(function () { resize(); }, 220);
+  });
+
+  function boot() {
+    resize();
+    // 允许用网址固定地形：index.html?seed=11（方便把某一片地形分享给别人）
+    var mSeed = location.search.match(/[?&]seed=(\d+)/);
+    var seed = mSeed ? parseInt(mSeed[1], 10) : Math.floor(Math.random() * 899999) + 1;
+    st = S.buildWorld(seed);
+
+    // 预跑几百步，让用户一打开就看到一座城。分片执行，避免长时间卡住主线程。
+    var TARGET = 560, done = 0;
+    var label = document.getElementById('loadingText');
+
+    function warm() {
+      var t0 = performance.now();
+      while (done < TARGET && performance.now() - t0 < 22) { S.step(st); done++; }
+      if (done < TARGET) {
+        if (label) label.textContent = '正在长出城市… ' + Math.round(done / TARGET * 100) + '%';
+        setTimeout(warm, 0);
+        return;
+      }
+      finishBoot();
+    }
+
+    function finishBoot() {
+      frame = TARGET;
+      document.querySelector('[data-kind="quake"]').classList.add('on');
+      resize();
+      refresh();
+      document.getElementById('loading').classList.add('off');
+      setTimeout(function () {
+        document.getElementById('loading').style.display = 'none';
+      }, 350);
+      say('点地图选位置，再按「放灾」');
+
+    requestAnimationFrame(loop);
+    }
+
+    warm();
+  }
+
+  // 先让载入界面画出来，再做重活
+  window.onerror = function (msg, src, line) {
+    var el = document.getElementById('loading');
+    if (el) el.innerHTML = '<div style="color:#ff9a6b;padding:20px;font-size:13px;line-height:1.6">' +
+      '出错了：' + msg + '<br>行 ' + line + '</div>';
+    return false;
+  };
+  setTimeout(boot, 30);
+})();
+</script>
+</body>
+</html>
