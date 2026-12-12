@@ -1,0 +1,1875 @@
+{
+  "id": "mieshu",
+  "name": "灭蜀之战",
+  "year": 263,
+  "max_turn": 10,
+  "terrain": "阴平",
+  "weather": "阴",
+  "intro": "景元四年十月，钟会十二万攻剑阁，姜维五万守关，两军顶在一条山道上。你叫邓艾，六十六岁，从阴平另开一路——七百里无人烟，凿山通道，走完就没有回头路。你带三万人，粮只够二十天。前面是江油、涪城、绵竹、成都；后面是空的。",
+  "prologue": {
+    "kicker": "魏 景 元 四 年 · 公 元 二 六 三 年",
+    "lead": "司马昭决定灭蜀，三路出兵：钟会十二万走斜谷、骆谷入汉中，邓艾三万出狄道攻沓中缠住姜维，诸葛绪三万断姜维归路。姜维退守剑阁，钟会的十二万堵在关下，一个月攻不进去。这时候邓艾上书：从阴平道绕到剑阁背后，出江油，直取成都。阴平道七百里无人之地，自汉以来没人走过——走通了是奇功，走不通是三万人饿死在山里，连尸首也找不回来。",
+    "timeline": [
+      {
+        "when": "景元四年 · 八月",
+        "what": "司马昭三路伐蜀：钟会十二万入汉中，邓艾三万攻沓中，诸葛绪三万断归路。"
+      },
+      {
+        "when": "景元四年 · 十月",
+        "what": "邓艾自阴平道行无人之地七百余里，凿山通道，造作桥阁。山高谷深，粮运将匮，濒于危殆。"
+      },
+      {
+        "when": "景元四年 · 十月",
+        "what": "艾以毡自裹，推转而下。将士皆攀木缘崖，鱼贯而进。先登至江由，蜀守将马邈降。"
+      },
+      {
+        "when": "景元四年 · 十一月",
+        "what": "诸葛瞻督诸军至涪，不守，退保绵竹。邓艾遣子邓忠、师纂击之，不利，退还。艾怒，将斩之；忠、纂驰还更战，大破之，斩瞻。"
+      },
+      {
+        "when": "景元四年 · 十一月",
+        "what": "兵临成都。刘禅用谯周议，奉玺绶出降。北地王刘谌哭于昭烈之庙，先杀妻子，而后自杀。"
+      },
+      {
+        "when": "景元四年 · 十二月",
+        "what": "姜维在剑阁闻讯，降于钟会。蜀汉亡，凡四十三年。"
+      }
+    ],
+    "stake": "七百里无人地，三万人，二十天粮。走进去就没有退路——不是没有路，是路只够走一次。",
+    "order": "你执邓艾。魏军三万：本部二万四千，邓忠六千；钟会十二万在剑阁。蜀军：姜维五万守剑阁，诸葛瞻一万五千在绵竹，马邈五千在江油，成都守军一万二。"
+  },
+  "history": {
+    "title": "灭蜀始末",
+    "lead": "景元四年，魏国三路伐蜀。主力被姜维堵在剑阁，一个月不得进。六十六岁的邓艾从阴平道绕过去，七百里无人地，走到粮尽，裹着毡子从崖上滚下来，一路破江油、破绵竹，兵临成都。刘禅出降。这是三国里最后一场奇袭，也是唯一一场真正成功的奇袭：从出发到受降，四十天。",
+    "chapters": [
+      {
+        "when": "景元四年 · 八月",
+        "title": "三路",
+        "text": "司马昭的账算得很清楚：蜀国一共九万兵，姜维带走五万在沓中种麦，剑阁、汉中外强中干。钟会十二万走汉中，邓艾三万缠住姜维，诸葛绪三万断他归路。三路里有两路是牵制，真正的刀是钟会那一路。可钟会走到剑阁就没法走了：姜维退守险关，十二万人挤在一条栈道上，攻一次折一次。一个月过去，粮开始紧，钟会已经在想退兵。"
+      },
+      {
+        "when": "景元四年 · 十月",
+        "title": "七百里",
+        "text": "邓艾上书：从阴平道走，绕过剑阁，出江油，直插成都。这条路自汉朝以来没人走过——七百里，没有城，没有粮，没有路。他的兵三万，粮二十天。走进去以后，前面是蜀国的腹地，后面是空的；退不回来，也停不下来。司马昭准了。这个决定不需要勇气，需要的是算清楚：三万人的命换一个国，值。"
+      },
+      {
+        "when": "景元四年 · 十月",
+        "title": "摩天岭",
+        "text": "走到摩天岭，路断了。崖高数十丈，下面是深谷，绕不过去。邓艾用毡子把自己裹起来，从崖上滚下去。将士们攀着树、贴着崖壁，一个一个往下走。这一段史书写得很省：「艾以毡自裹，推转而下。将士皆攀木缘崖，鱼贯而进。」十九个字，走了三天。滚下去的人有的没起来。"
+      },
+      {
+        "when": "景元四年 · 十月",
+        "title": "江油",
+        "text": "江油守将马邈没想到会有人从这边来。他守的是后方，后方的意思是「不可能」。邓艾的兵出现在城下时，他开了门。这一座城给邓艾的不只是路，是粮——三万人走进来的时候，一天吃不到一顿。马邈的仓里有粮，有衣，有鞋。邓艾没杀他，还让他带路。"
+      },
+      {
+        "when": "景元四年 · 十一月",
+        "title": "绵竹",
+        "text": "诸葛瞻到了涪城，部下黄崇劝他据险，他不听，退到绵竹列阵。邓艾派儿子邓忠和师纂从两翼攻，两人打了一场，退回来，说：贼未可击。邓艾大怒，说：存亡之分，在此一举，何不可之有！要斩他们。两个人回头再战，这一次破了阵，斩诸葛瞻、黄崇。绵竹一破，成都门口就空了。"
+      },
+      {
+        "when": "景元四年 · 十一月",
+        "title": "成都",
+        "text": "成都还有兵，还有城，还有粮。刘禅召群臣议，谯周说：降。北地王刘谌说：若理穷力屈，祸败必及，便当父子君臣背城一战，同死社稷，以见先帝可也。刘禅不听。他让人把玺绶送到邓艾军前。刘谌到昭烈庙里哭了一场，先杀了妻子，然后自杀。那一天成都没有打仗。"
+      },
+      {
+        "when": "景元四年 · 十二月",
+        "title": "剑阁",
+        "text": "姜维还在剑阁。他守了一个月，钟会一步没能进关。然后成都的消息传来：皇帝降了。姜维手下的将士拔刀砍石，哭声震天。他降了钟会，心里想的还是复国——一年后他死在了成都的乱军里。蜀汉四十三年，从这一封降书算起，到邓艾被押上囚车，前后不过两个月。"
+      }
+    ]
+  },
+  "rules": {
+    "粮草权重": 2.4,
+    "关键点": "chengdu",
+    "地名注": "阴平在西北，邓艾入蜀的起点；摩天岭是阴平道上最难的一段；江油是入蜀第一座城，马邈守此；涪城在江油东南，有粮仓；绵竹是成都最后一道门户，诸葛瞻死战于此；成都是蜀汉国都；剑阁在北面，姜维与钟会相持处；汉中在东北，钟会来路；成都一失，蜀汉即亡——姜维在剑阁还有五万人，也救不回来",
+    "史实约束": "邓艾自阴平行无人之地七百里，以毡自裹推转而下；马邈降；破诸葛瞻于绵竹；刘禅出降；姜维降钟会",
+    "玩家势力": "wei",
+    "内讧概率": 0.0,
+    "天时": {
+      "固定": "阴",
+      "why": "十月阴平，山上常年有雾。这一仗的胜负在粮与路，不在天时——若是大雪封山，三万人连摩天岭都过不去，那是另一场战役了。"
+    },
+    "评级注": {
+      "S": "四十天。你走的不是路，是别人不敢算的那笔账：三万人换一个国。",
+      "A": "成都开了门。你比史书多走了几天，多折了几千人，可结果一样。",
+      "B": "你到了成都城下，可城没开。蜀国没有亡在这一年——你的兵先饿散了。",
+      "C": "你退回了阴平。三万人在山里走了一圈，什么也没换到。",
+      "D": "七百里无人地。你的兵饿死在山谷里，连名字都没有留下。"
+    },
+    "评分": {
+      "胜局": 48,
+      "循史": 12,
+      "决断": 10,
+      "兵员": 16,
+      "后勤": 14
+    },
+    "评分注": "这一场史书那条路本来就是通的（邓艾四十天灭了蜀），所以「循史」给到 12 分、「胜局」48：照史书走能拿高分，但只有又快又省的走法能上 90。",
+    "AI": {
+      "说明": "这一仗的对手不是人，是路和粮。姜维五万堵在剑阁，钟会十二万攻不进去——所以你的三万只能从背后进去。进去以后每一步都必须快：停下来等粮，就再也走不动；绕开坚城，成都就会合兵。蜀军的反应很慢（他们不信有人从阴平来），但慢不等于不来。",
+      "factions": {
+        "shu": {
+          "进取": 0.18,
+          "性情": 0.1,
+          "劫粮": 0.25
+        },
+        "wei": {
+          "进取": 0.65,
+          "性情": 0.25,
+          "劫粮": 0.35
+        },
+        "zhong": {
+          "进取": 0.1,
+          "性情": 0.06,
+          "劫粮": 0.0
+        }
+      },
+      "不取空城": [],
+      "守拙": [
+        {
+          "faction": "zhong",
+          "forbid": "攻城",
+          "至回合": 10,
+          "限攻": [
+            "jiange"
+          ],
+          "城坚不退": true,
+          "why": "钟会十二万堵在剑阁关下，一个月攻不进去——他的兵在关前排队，不在成都的街上"
+        },
+        {
+          "faction": "shu",
+          "forbid": "攻城",
+          "至回合": 10,
+          "城坚不退": true,
+          "why": "蜀军全线退守：姜维的五万在剑阁一步不出，诸葛瞻守在绵竹，谁也不敢把国都的兵调出去"
+        },
+        {
+          "faction": "wei",
+          "forbid": "攻城",
+          "至回合": 4,
+          "why": "邓艾孤军深入，先取江油、涪城就食，不肯顿兵于坚城之下。"
+        }
+      ]
+    },
+    "同盟": [
+      {
+        "id": "weijun",
+        "name": "魏军",
+        "members": [
+          "wei",
+          "zhong"
+        ]
+      }
+    ],
+    "亡国": {
+      "chengdu": "shu"
+    },
+    "可扮演": [
+      {
+        "faction": "wei",
+        "fate": "胜",
+        "stance": "攻",
+        "brief": "三万人从阴平小道走。七百里无人之地，走到成都，就是一个国。",
+        "难度": "难",
+        "难由": "七百里无人之地，没有粮道 —— 走到成都就是一个国，走不到就是全军饿死在山里"
+      },
+      {
+        "faction": "shu",
+        "fate": "败",
+        "stance": "守",
+        "brief": "剑阁有五万人，邓艾只有三万 —— 可邓艾走的不是剑阁。",
+        "难度": "难",
+        "难由": "主力全压在剑阁正面，邓艾却从阴平翻进了腹地 —— 成都空虚，援兵要一个月才到"
+      },
+      {
+        "faction": "zhong",
+        "fate": "胜",
+        "stance": "攻",
+        "brief": "十二万大军堵在剑阁，姜维五万人挡在前面。你进不去 —— 而邓艾已经翻过了阴平。",
+        "难度": "中",
+        "难由": "十二万堵在剑阁，姜维五万死守，粮运悬远已经议退 —— 你的胜机不在剑阁，在等邓艾翻过阴平"
+      }
+    ],
+    "镜像整备": 1,
+    "镜像整备注": "大军初至，前 1 旬在途未集 —— 先定方略，再言攻城"
+  },
+  "factions": {
+    "wei": {
+      "id": "wei",
+      "name": "魏",
+      "ruler": "曹奂",
+      "color": "#4a6b8a",
+      "morale_base": 74,
+      "traits": {
+        "兵精": 1.08,
+        "急袭": 1.12
+      }
+    },
+    "shu": {
+      "id": "shu",
+      "name": "蜀汉",
+      "ruler": "刘禅",
+      "color": "#a2594a",
+      "morale_base": 72,
+      "traits": {
+        "据险": 1.24,
+        "守城": 1.1
+      }
+    },
+    "zhong": {
+      "id": "zhong",
+      "name": "钟会军",
+      "ruler": "钟会",
+      "color": "#5a7a96",
+      "morale_base": 70,
+      "traits": {
+        "兵多": 1.1
+      }
+    }
+  },
+  "cities": {
+    "yinping": {
+      "id": "yinping",
+      "name": "阴平",
+      "faction_id": "wei",
+      "x": 3,
+      "y": 8,
+      "wall": 60,
+      "farmland": 1,
+      "population": 3000,
+      "store": 40,
+      "terrain": "关"
+    },
+    "motian": {
+      "id": "motian",
+      "name": "摩天岭",
+      "faction_id": "wei",
+      "x": 6,
+      "y": 10,
+      "wall": 40,
+      "farmland": 0,
+      "population": 200,
+      "store": 0,
+      "terrain": "关"
+    },
+    "jiangyou": {
+      "id": "jiangyou",
+      "name": "江油",
+      "faction_id": "shu",
+      "x": 9,
+      "y": 9,
+      "wall": 72,
+      "farmland": 2,
+      "population": 9000,
+      "store": 150,
+      "terrain": "关"
+    },
+    "fucheng": {
+      "id": "fucheng",
+      "name": "涪城",
+      "faction_id": "shu",
+      "x": 11,
+      "y": 8,
+      "wall": 76,
+      "farmland": 3,
+      "population": 15000,
+      "store": 220,
+      "terrain": "原"
+    },
+    "mianzhu": {
+      "id": "mianzhu",
+      "name": "绵竹",
+      "faction_id": "shu",
+      "x": 12,
+      "y": 11,
+      "wall": 78,
+      "farmland": 2,
+      "population": 11000,
+      "store": 130,
+      "terrain": "原"
+    },
+    "chengdu": {
+      "id": "chengdu",
+      "name": "成都",
+      "faction_id": "shu",
+      "x": 15,
+      "y": 13,
+      "wall": 92,
+      "farmland": 4,
+      "population": 70000,
+      "store": 480,
+      "terrain": "原"
+    },
+    "jiange": {
+      "id": "jiange",
+      "name": "剑阁",
+      "faction_id": "shu",
+      "x": 11,
+      "y": 2,
+      "wall": 95,
+      "farmland": 1,
+      "population": 4000,
+      "store": 90,
+      "terrain": "关"
+    },
+    "hanzhong": {
+      "id": "hanzhong",
+      "name": "汉中",
+      "faction_id": "wei",
+      "x": 14,
+      "y": 4,
+      "wall": 78,
+      "farmland": 2,
+      "population": 12000,
+      "store": 140,
+      "terrain": "原"
+    }
+  },
+  "armies": {
+    "deng_ai": {
+      "id": "deng_ai",
+      "name": "邓艾本部",
+      "faction_id": "wei",
+      "troops": 24000,
+      "morale": 78,
+      "food": 12,
+      "fatigue": 10,
+      "commander": "邓艾",
+      "command": 90,
+      "state": "防守",
+      "location": "yinping"
+    },
+    "deng_zhong": {
+      "id": "deng_zhong",
+      "name": "邓忠部",
+      "faction_id": "wei",
+      "troops": 6000,
+      "morale": 76,
+      "food": 12,
+      "fatigue": 10,
+      "commander": "邓忠",
+      "command": 74,
+      "state": "防守",
+      "location": "yinping"
+    },
+    "zhong_hui": {
+      "id": "zhong_hui",
+      "name": "钟会大军",
+      "faction_id": "zhong",
+      "troops": 120000,
+      "morale": 70,
+      "food": 30,
+      "fatigue": 0,
+      "commander": "钟会",
+      "command": 84,
+      "state": "防守",
+      "location": "hanzhong"
+    },
+    "jiang_wei": {
+      "id": "jiang_wei",
+      "name": "姜维部",
+      "faction_id": "shu",
+      "troops": 50000,
+      "morale": 80,
+      "food": 24,
+      "fatigue": 2,
+      "commander": "姜维",
+      "command": 92,
+      "state": "防守",
+      "location": "jiange"
+    },
+    "zhuge_zhan": {
+      "id": "zhuge_zhan",
+      "name": "诸葛瞻部",
+      "faction_id": "shu",
+      "troops": 15000,
+      "morale": 74,
+      "food": 20,
+      "fatigue": 0,
+      "commander": "诸葛瞻",
+      "command": 72,
+      "state": "防守",
+      "location": "mianzhu"
+    },
+    "ma_miao": {
+      "id": "ma_miao",
+      "name": "马邈部",
+      "faction_id": "shu",
+      "troops": 5000,
+      "morale": 58,
+      "food": 18,
+      "fatigue": 0,
+      "commander": "马邈",
+      "command": 60,
+      "state": "防守",
+      "location": "jiangyou"
+    },
+    "liu_shan": {
+      "id": "liu_shan",
+      "name": "成都守军",
+      "faction_id": "shu",
+      "troops": 12000,
+      "morale": 56,
+      "food": 30,
+      "fatigue": 0,
+      "commander": "刘禅",
+      "command": 52,
+      "state": "防守",
+      "location": "chengdu"
+    }
+  },
+  "supply": {
+    "wei": {
+      "stock": 260,
+      "capacity": 520,
+      "route": 0.62,
+      "hub": "yinping"
+    },
+    "shu": {
+      "stock": 1900,
+      "capacity": 3200,
+      "route": 0.95,
+      "hub": "chengdu"
+    },
+    "zhong": {
+      "stock": 1100,
+      "capacity": 1800,
+      "route": 0.9,
+      "hub": "hanzhong"
+    }
+  },
+  "script": {
+    "beats": [
+      {
+        "id": "dao",
+        "turn": 1,
+        "title": "道",
+        "text": "十月，你站在阴平道口。这条路往东南，进山就是七百里无人烟：没有城，没有村，没有水井，连砍柴的人都没有。你三万人，二十天粮。另一条路是回剑阁，跟钟会的十二万人一起挤在关下骂姜维——那条路很安全，也很没有用。",
+        "options": [
+          {
+            "id": "zou",
+            "label": "走。七百里无人地，四十天到成都",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "zouyinping"
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 5
+              }
+            ],
+            "reply": "你把三万人带进山。第一天还有路，第三天路只剩一条牛走的痕迹，第七天开始凿。凿山的人在前面，背粮的人在后面，一天走不到十五里。你把粮车上的粮分给每个人背着——车进不去，人得进去。从今天起，这三万人身上的粮，就是这一仗全部的本钱。"
+          },
+          {
+            "id": "hui",
+            "label": "退回去，与钟会合攻剑阁",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "huijian"
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -6
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 4
+              }
+            ],
+            "reply": "你退了。三万人回到剑阁关下，跟钟会的十二万挤在一起。关上有五万人，关下有十五万；打了半个月，关还是那个关。钟会说：要不退兵吧，粮不够了。你看着那条关，心里想的是另一条路——那条没人走的路。"
+          }
+        ]
+      },
+      {
+        "id": "ya",
+        "turn": 2,
+        "title": "崖",
+        "text": "第十二天，摩天岭。路到这里断了：崖高数十丈，直上直下，下面是一条深谷，绕不过去，也爬不上来。斥候回来说，崖那一边，能看见江油的烟。",
+        "options": [
+          {
+            "id": "guo",
+            "label": "以毡自裹，推转而下",
+            "historical": true,
+            "requires": {
+              "flag": "zouyinping",
+              "why": "你都没进山，这里哪来的崖"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "guozhang"
+              },
+              {
+                "type": "troops",
+                "army": "deng_ai",
+                "delta": -900
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 8
+              },
+              {
+                "type": "supply",
+                "faction": "wei",
+                "delta": -60
+              }
+            ],
+            "reply": "你六十六岁，用毡子把自己裹起来，让兵把你从崖上推下去。滚到一半撞在石头上，爬起来的时候肩膀脱了。将士们看着你从谷底站起来，一个一个跟着往下走：攀树、贴壁、踩着前一个人的肩。走了三天，摔死七百，走散两百。第三天下到谷底，你回头往上看，那道崖像一堵墙，把来路封了。"
+          },
+          {
+            "id": "zao",
+            "label": "扎营凿山，等栈道修通",
+            "historical": false,
+            "requires": {
+              "flag": "zouyinping",
+              "why": "你都没进山"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "zaodao"
+              },
+              {
+                "type": "supply",
+                "faction": "wei",
+                "delta": -170
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -10
+              },
+              {
+                "type": "troops",
+                "army": "deng_ai",
+                "delta": -3300
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 5
+              }
+            ],
+            "reply": "你下令凿。三千人轮班，凿了六天，凿出一条能过一个人的栈道——过不了车，过不了马，人扛着粮一队一队过。六天里吃掉一百七十石粮，那是二十天口粮的三分之一；冻死、坠崖、走不动的，三千三百人。这六天，江油那边的人也把门关上了。"
+          }
+        ]
+      },
+      {
+        "id": "you",
+        "turn": 3,
+        "title": "油",
+        "text": "江油城在谷口。城不大，墙也不高，可它是这一路上第一座有墙的城。守将叫马邈，兵五千。城头上的人看见你们从山谷里出来，很长时间没有动——他们大概在想，这些人是从哪儿来的。",
+        "options": [
+          {
+            "id": "quan",
+            "label": "遣使入城：我不是来打你的，我是来要路的",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "jiangyou"
+              },
+              {
+                "type": "city",
+                "city": "jiangyou",
+                "faction": "wei"
+              },
+              {
+                "type": "supply",
+                "faction": "wei",
+                "delta": 130
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 6
+              },
+              {
+                "type": "troops",
+                "army": "ma_miao",
+                "delta": -5000
+              }
+            ],
+            "reply": "使者进城，说了一句话：阴平道七百里我们都走过来了，你觉得这堵墙挡得住？马邈开了门。他没打，也没逃，站在城门口把印捧出来。你进城第一件事不是升帐，是让人开仓——三万人两天没吃干粮了。马邈的仓里有粮，有衣，有鞋。你没杀他，让他带路。",
+            "requires": {
+              "flag": "zouyinping",
+              "not_flag": "zaodao",
+              "why": "你在山上凿了六天，马邈的门早关了"
+            }
+          },
+          {
+            "id": "gong",
+            "label": "不劝。攻城，快",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "gongyou"
+              },
+              {
+                "type": "city",
+                "city": "jiangyou",
+                "faction": "wei"
+              },
+              {
+                "type": "troops",
+                "army": "deng_ai",
+                "delta": -4200
+              },
+              {
+                "type": "supply",
+                "faction": "wei",
+                "delta": 90
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -4
+              }
+            ],
+            "reply": "城上早有准备：你攻了一天。城不高，人也少，可攻城就是攻城：梯子架上去，滚木砸下来；门撞开的时候，城里已经点了几处火。马邈死在乱军里，仓烧掉一半。你拿下了一座空城，烧掉了本来能吃的粮。你站在火边看了很久，没有骂人。",
+            "requires": {
+              "flag": "zouyinping",
+              "why": "你都没进山"
+            }
+          }
+        ]
+      },
+      {
+        "id": "fu",
+        "turn": 4,
+        "title": "涪",
+        "text": "涪城空了。守军往绵竹撤，粮仓来不及搬——三万人站在一座有粮的城前面，这是这十二天里第一次。可绵竹那边已经在列阵，诸葛瞻的旗看得见。",
+        "options": [
+          {
+            "id": "jiu",
+            "label": "就食一日：让人吃饱，把粮袋装满",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "jiushi"
+              },
+              {
+                "type": "supply",
+                "faction": "wei",
+                "delta": 170
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 8
+              },
+              {
+                "type": "city",
+                "city": "fucheng",
+                "faction": "wei"
+              }
+            ],
+            "reply": "你下令停一天。一天，三万人吃两顿干的，把每个人的粮袋装满，把鞋换了，把伤兵留在涪城。有人问：不追了？你说：追。追之前得先让肚子里有东西——饿着肚子的人跑不过三十里。这一天没有打仗，可它是这四十天里最要紧的一天。",
+            "requires": {
+              "any_flags": [
+                "jiangyou",
+                "gongyou"
+              ],
+              "why": "江油还没拿下，涪城是敌人的"
+            }
+          },
+          {
+            "id": "ji",
+            "label": "不停。绵竹的阵还没立稳",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "jijin"
+              },
+              {
+                "type": "city",
+                "city": "fucheng",
+                "faction": "wei"
+              },
+              {
+                "type": "supply",
+                "faction": "wei",
+                "delta": 40
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 3
+              }
+            ],
+            "reply": "你没停。三万人从涪城边上走过去，只留下人搬了四十石粮。兵士一边走一边嚼生米，有人嚼着嚼着就睡了，后面的人推着他走。你知道这样不对，可你也知道：诸葛瞻的阵要是立稳了，这三万人就得在绵竹城下再站三天。三天，粮就没了。",
+            "requires": {
+              "any_flags": [
+                "jiangyou",
+                "gongyou"
+              ],
+              "why": "江油还没拿下"
+            }
+          }
+        ]
+      },
+      {
+        "id": "zhu",
+        "turn": 5,
+        "title": "竹",
+        "text": "绵竹。诸葛瞻把阵列在城外，背城而战——他知道守不住城，就在城外赌一把。阵是蜀军的老阵：前排刀盾，两翼骑兵，中军大旗。他的儿子诸葛尚在阵前。",
+        "options": [
+          {
+            "id": "zhan",
+            "label": "两翼夹击，一次打穿",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "zhuzhan"
+              },
+              {
+                "type": "troops",
+                "army": "deng_zhong",
+                "delta": -2600
+              },
+              {
+                "type": "troops",
+                "army": "zhuge_zhan",
+                "delta": -4000
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -6
+              },
+              {
+                "type": "morale",
+                "army": "zhuge_zhan",
+                "delta": 6
+              }
+            ],
+            "reply": "你让邓忠和师纂从左右两翼上。蜀军的阵很稳，两翼推上去又被顶回来，推到第三次，邓忠的人开始往后退。你站在后面看，看见的不是一场败仗，是一个六十六岁的人最后一笔本钱在往下掉——你把手里的令旗压下去：中军上。",
+            "requires": {
+              "any_flags": [
+                "jiangyou",
+                "gongyou"
+              ],
+              "why": "你还没走进蜀国的腹地"
+            }
+          },
+          {
+            "id": "wei",
+            "label": "围而不攻，等他粮尽",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "weizhu"
+              },
+              {
+                "type": "supply",
+                "faction": "wei",
+                "delta": -90
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -8
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 2
+              }
+            ],
+            "reply": "你围了三天。三天里你的粮车没动——因为你没有粮车，粮在每个人背上。第四天早上，你的斥候来说：诸葛瞻的营里在杀马。你听着这句话，明白自己围错了人：他城里有粮，你在野地里没有。围城的人先饿，这是兵书上也写着的事。",
+            "requires": {
+              "any_flags": [
+                "jiangyou",
+                "gongyou"
+              ],
+              "why": "你还没走进蜀国的腹地"
+            }
+          }
+        ]
+      },
+      {
+        "id": "zi",
+        "turn": 6,
+        "title": "子",
+        "text": "邓忠和师纂退回来了两个人，站在你面前，说：贼未可击。他们的甲上有血，眼睛里没有。中军也退下来了，阵还在，可阵里的人在看你的脸。",
+        "options": [
+          {
+            "id": "nu",
+            "label": "存亡之分，在此一举——回去再战",
+            "historical": true,
+            "requires": {
+              "flag": "zhuzhan",
+              "why": "今天还没打，怒什么"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "nuzhan"
+              },
+              {
+                "type": "troops",
+                "army": "zhuge_zhan",
+                "delta": -9000
+              },
+              {
+                "type": "city",
+                "city": "mianzhu",
+                "faction": "wei"
+              },
+              {
+                "type": "troops",
+                "army": "deng_zhong",
+                "delta": -1800
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 12
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": -22
+              }
+            ],
+            "reply": "你把两个人叫到马前，说了一句史书上记下来的话：存亡之分，在此一举，何不可之有。说完要斩。两个人没有求饶，转身就冲回去了——这一次不是去打阵，是去拼命。蜀军的阵动了，动了就破。诸葛瞻死在里面，他儿子诸葛尚也死了。绵竹破了。你站在战场上，手里的令旗还没放下，肩膀上的伤在流血。"
+          },
+          {
+            "id": "shou",
+            "label": "收兵，明日再战",
+            "historical": false,
+            "requires": {
+              "flag": "zhuzhan",
+              "why": "今天还没打"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "shouzi"
+              },
+              {
+                "type": "supply",
+                "faction": "wei",
+                "delta": -80
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -12
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 8
+              }
+            ],
+            "reply": "你收了兵。夜里营里很静，静得能听见有人在哭。第二天早上，绵竹城头的旗换了：诸葛瞻连夜退进城里，把四门堵死。你看着那座城，明白昨天那一下是唯一的机会——阵在野地里的时候，你打的是人；阵在城里的时候，你打的是墙。"
+          }
+        ]
+      },
+      {
+        "id": "du",
+        "turn": 7,
+        "title": "都",
+        "text": "成都城在平原上，城墙很高，城头上有人。你的人在城下列阵，列得很勉强——三天没吃饱的人列不出好阵。城里有兵一万二，有粮，有皇帝。你手里只有三万人和一句话。",
+        "options": [
+          {
+            "id": "quan",
+            "label": "遣使送信：我不是来杀人的",
+            "historical": true,
+            "requires": {
+              "flag": "nuzhan",
+              "why": "绵竹还在蜀军手里，你的信没人信"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "quanjiang"
+              },
+              {
+                "type": "morale",
+                "army": "liu_shan",
+                "delta": -18
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 4
+              }
+            ],
+            "reply": "你写信给刘禅，也写信给成都的每一个大臣：降者不杀，城不屠，宫中不动。信是从城墙缝里递进去的，递进去以后，城头安静了很久。你知道这封信不是给刘禅看的，是给成都城里那些怕死的人看的——一个国家的灭亡，往往不是被打穿的，是被算清楚的。"
+          },
+          {
+            "id": "gongcheng",
+            "label": "不等了。攻城",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "gongdu"
+              },
+              {
+                "type": "troops",
+                "army": "deng_ai",
+                "delta": -4500
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -10
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 6
+              }
+            ],
+            "reply": "你攻了。成都的墙比绵竹高两倍，城上的人比野地里多十倍。梯子架上去，滚油浇下来；撞车推到门洞，门洞里塞满了石头。攻到天黑，折了四千五，墙上一道缺口都没有。你退下来，站在城下看那座城，第一次觉得自己可能走不到里面去。"
+          }
+        ]
+      },
+      {
+        "id": "xiang",
+        "turn": 8,
+        "title": "降",
+        "text": "城里在议。有人主张降，有人主张打，有人主张往南中跑。刘禅坐在中间，没有说话。北地王刘谌在他面前磕头，磕出了血。",
+        "options": [
+          {
+            "id": "shou",
+            "label": "等。他会开门的",
+            "historical": true,
+            "requires": {
+              "flag": "quanjiang",
+              "not_flag": "gongdu",
+              "why": "城都被你打烂了，还谈什么受降"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "shouxiang"
+              },
+              {
+                "type": "city",
+                "city": "chengdu",
+                "faction": "wei"
+              },
+              {
+                "type": "troops",
+                "army": "liu_shan",
+                "delta": -12000
+              },
+              {
+                "type": "morale",
+                "army": "liu_shan",
+                "delta": -30
+              },
+              {
+                "type": "morale",
+                "army": "zhuge_zhan",
+                "delta": -30
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 6
+              }
+            ],
+            "reply": "第二天早上，成都的北门开了。出来的是一队人，捧着玺绶，走在前面的是张绍——张飞的孙子。刘禅自己没有出来，他在宫里。你进城的时候，街上有百姓在门口摆了几案，上面放着水和盐。这是蜀地的规矩：降者过门，主人奉水奉盐。蜀汉四十三年，到这一天为止。"
+          },
+          {
+            "id": "po",
+            "label": "刘禅不降。背城一战",
+            "historical": false,
+            "requires": {
+              "flag": "quanjiang",
+              "why": "还没到那一步"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "chengzhan"
+              },
+              {
+                "type": "troops",
+                "army": "liu_shan",
+                "delta": -6000
+              },
+              {
+                "type": "troops",
+                "army": "deng_ai",
+                "delta": -5000
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 18
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -14
+              }
+            ],
+            "reply": "刘谌带着自己的家兵出了南门。他不是来打你的，他是来死的——他先杀了妻子，再上阵，战到最后一个。成都没有降，成都打了一天。你拿下北门的时候，宫里已经着火。刘禅在火里被人拖出来，还活着。你赢了，可你走进的是一座烧了一半的城，和一个亡了国却没能体面收场的朝廷。这一仗史书上没有，因为它没有发生。"
+          }
+        ]
+      },
+      {
+        "id": "shou",
+        "turn": 9,
+        "title": "收",
+        "text": "成都的粮仓开着。三万人第一次在四十天里吃了饱饭。有人坐在粮堆上哭，有人睡着了叫不醒。你的肩膀还脱着，军医在给你接骨。",
+        "shiwai": true,
+        "options": [
+          {
+            "id": "cheng",
+            "label": "受降。蜀汉到这里为止",
+            "historical": true,
+            "requires": {
+              "flag": "shouxiang",
+              "why": "城没开，受什么降"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "cheng"
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 10
+              }
+            ],
+            "reply": "你在成都受降。刘禅被送到洛阳，封安乐公。有人问他：想蜀国吗？他说：此间乐，不思蜀。这句话后来被人笑了一千多年。你六十六岁，从阴平道进来，四十天走完了别人一辈子走不完的路。两年后你死在绵竹——不是战死，是被自己人押上囚车，死在路上。这条路，走进去的人都没有回头。"
+          },
+          {
+            "id": "luan",
+            "label": "受降之后，钟会来了",
+            "historical": false,
+            "requires": {
+              "flag": "shouxiang",
+              "why": "城没开"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "luan"
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -6
+              }
+            ],
+            "reply": "钟会的十二万从剑阁下来了。他进城的时候没有看你，看的是成都的宫室。姜维降了他，两个人关起门来说话，说了很久。你知道接下来会发生什么，也知道自己挡不住：一支军队打下了一个国，接下来要分的是这个国，而不是这个国的敌人。你只想回洛阳。"
+          }
+        ]
+      },
+      {
+        "id": "jiu",
+        "turn": 10,
+        "title": "尽",
+        "text": "第十天。粮袋底朝天。",
+        "shiwai": true,
+        "options": [
+          {
+            "id": "e",
+            "label": "三万人饿死在山谷里",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "esi"
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -40
+              },
+              {
+                "type": "state",
+                "army": "deng_ai",
+                "state": "溃散",
+                "why": "粮尽，士卒逃散，饿死在山谷里"
+              }
+            ],
+            "reply": "粮袋空了。先是马，然后是伤兵，然后是走不动的人。有人往回走，走到摩天岭下面坐着不动——那道崖他们上不去。三万人进来的，出去不到三千。史书上不会有这一页：没有人会为一场没走到成都的奇袭写传。"
+          },
+          {
+            "id": "tui",
+            "label": "退。回阴平，还来得及",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "tui"
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -10
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 10
+              }
+            ],
+            "reply": "你下令退。往回走比往前走更难：崖要爬上去，粮一天比一天少，蜀军在后面跟着，不追，只是跟着。回到阴平的时候，三万人剩一万七。钟会的十二万也退了——剑阁始终没有破。这一年蜀国没有亡。明年会不会亡，谁也不知道。"
+          }
+        ]
+      }
+    ],
+    "mirror": {
+      "shu": [
+        {
+          "id": "m_yinping",
+          "turn": 1,
+          "title": "阴平桥头",
+          "text": "姜维退保剑阁，汉中已失。诸将议：阴平桥头，可要分兵？",
+          "options": [
+            {
+              "id": "bu",
+              "label": "不以为意，专守剑阁",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": -4
+                },
+                {
+                  "type": "morale",
+                  "army": "deng_ai",
+                  "delta": 8
+                },
+                {
+                  "type": "flag",
+                  "name": "yinping_kong"
+                }
+              ],
+              "reply": "「贼不从阴平来。」这句话说了一个月。阴平的桥头，守兵不到百人 —— 而山那边，邓艾正在开山。"
+            },
+            {
+              "id": "fenbing",
+              "label": "分兵守阴平桥头",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "ma_miao",
+                  "delta": -2000
+                },
+                {
+                  "type": "supply",
+                  "faction": "shu",
+                  "delta": -90
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": 4
+                },
+                {
+                  "type": "morale",
+                  "army": "deng_ai",
+                  "delta": -10
+                },
+                {
+                  "type": "flag",
+                  "name": "yinping_shou"
+                }
+              ],
+              "reply": "两千人上了阴平桥头，滚木礌石堆在崖口。山里那支军队，从此每一步都要打。"
+            },
+            {
+              "id": "zhao",
+              "label": "召姜维弃剑阁，还保阴平",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "move",
+                  "army": "jiang_wei",
+                  "city": "yinping"
+                },
+                {
+                  "type": "city",
+                  "city": "jiange",
+                  "faction": "zhong"
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": 5
+                },
+                {
+                  "type": "morale",
+                  "faction": "zhong",
+                  "delta": 8
+                }
+              ],
+              "reply": "姜维的五万人从剑阁掉头南下。剑阁一空，钟会的十二万当天就进了关 —— 你堵住了一条小路，放进来一条大路。"
+            }
+          ]
+        },
+        {
+          "id": "m_jiangyou",
+          "turn": 3,
+          "title": "江油",
+          "text": "邓艾行无人之地七百里，至江油。守将马邈遣使告急。",
+          "options": [
+            {
+              "id": "jiang",
+              "label": "马邈不战而降",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "city",
+                  "city": "jiangyou",
+                  "faction": "wei"
+                },
+                {
+                  "type": "troops",
+                  "army": "ma_miao",
+                  "delta": -5000
+                },
+                {
+                  "type": "state",
+                  "army": "ma_miao",
+                  "state": "溃散",
+                  "why": "不战而降"
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": -10
+                },
+                {
+                  "type": "supply",
+                  "faction": "wei",
+                  "delta": 130
+                },
+                {
+                  "type": "morale",
+                  "army": "deng_ai",
+                  "delta": 26
+                }
+              ],
+              "reply": "江油开了门。邓艾的兵从山上下来，第一次吃上了一顿热饭。"
+            },
+            {
+              "id": "shou",
+              "label": "增兵江油，拒险而守",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "ma_miao",
+                  "delta": 3000
+                },
+                {
+                  "type": "supply",
+                  "faction": "shu",
+                  "delta": -100
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": 4
+                }
+              ],
+              "reply": "三千人上了江油的城墙。邓艾在山下看了看，这一仗没那么快。"
+            },
+            {
+              "id": "fu",
+              "label": "退守涪城，合兵以待",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "move",
+                  "army": "ma_miao",
+                  "city": "fucheng"
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": -2
+                }
+              ],
+              "reply": "江油让了，兵退到涪城。城是丢了一座，可人还在，路还长。"
+            }
+          ]
+        },
+        {
+          "id": "m_mianzhu",
+          "turn": 5,
+          "title": "绵竹",
+          "text": "诸葛瞻率诸军至绵竹。邓艾遣使劝降，瞻斩其使。",
+          "options": [
+            {
+              "id": "zhan",
+              "label": "出战，与邓艾决于绵竹",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "zhuge_zhan",
+                  "delta": -15000
+                },
+                {
+                  "type": "state",
+                  "army": "zhuge_zhan",
+                  "state": "溃散",
+                  "why": "绵竹失守，诸葛瞻父子死"
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": -18
+                },
+                {
+                  "type": "city",
+                  "city": "mianzhu",
+                  "faction": "wei"
+                },
+                {
+                  "type": "morale",
+                  "army": "deng_ai",
+                  "delta": 14
+                },
+                {
+                  "type": "supply",
+                  "faction": "wei",
+                  "delta": 60
+                }
+              ],
+              "reply": "诸葛瞻出城决战。邓艾的兵少，可都是从阴平走过来的 —— 绵竹破了，成都的门开着。"
+            },
+            {
+              "id": "shou",
+              "label": "据城坚守，不发一兵",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "supply",
+                  "faction": "shu",
+                  "delta": -150
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": 3
+                }
+              ],
+              "reply": "你闭城不出。邓艾的兵在城下骂了三天 —— 他的粮，比你的还少。"
+            },
+            {
+              "id": "tui",
+              "label": "退保成都，聚兵一处",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "move",
+                  "army": "zhuge_zhan",
+                  "city": "chengdu"
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": -6
+                }
+              ],
+              "reply": "绵竹让了。成都的兵多了一万五 —— 可城外的路，也全让开了。"
+            }
+          ]
+        },
+        {
+          "id": "m_du",
+          "turn": 7,
+          "title": "成都",
+          "text": "邓艾至成都城下。后主召群臣议，或请降，或请奔南中。",
+          "options": [
+            {
+              "id": "xiang",
+              "label": "开城出降",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "city",
+                  "city": "chengdu",
+                  "faction": "wei"
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": -20
+                },
+                {
+                  "type": "flag",
+                  "name": "xiang"
+                }
+              ],
+              "reply": "你开了城门。剑阁的五万人，从这一刻起成了一支没有国家的军队。"
+            },
+            {
+              "id": "shou",
+              "label": "闭城死守，待姜维回援",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "supply",
+                  "faction": "shu",
+                  "delta": -200
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": 4
+                }
+              ],
+              "reply": "城门关了。姜维的使者夜里出城 —— 只要他回来，这仗就还没完。"
+            },
+            {
+              "id": "zhao",
+              "label": "召姜维回师，弃剑阁",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": 6
+                },
+                {
+                  "type": "troops",
+                  "army": "jiang_wei",
+                  "delta": -3000
+                },
+                {
+                  "type": "flag",
+                  "name": "zhaojiang"
+                }
+              ],
+              "reply": "剑阁的兵往回走。邓艾在成都城下，第一次听说背后有动静。"
+            }
+          ]
+        }
+      ],
+      "zhong": [
+        {
+          "id": "m_yinping",
+          "turn": 2,
+          "title": "阴平",
+          "text": "邓艾请自阴平入，行无人之地七百里，直趋成都。诸将以为悬军无继。",
+          "options": [
+            {
+              "id": "xu",
+              "label": "许其行，我以大军牵姜维于剑阁",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "move",
+                  "army": "deng_ai",
+                  "city": "jiangyou"
+                },
+                {
+                  "type": "city",
+                  "city": "jiangyou",
+                  "faction": "wei"
+                },
+                {
+                  "type": "supply",
+                  "faction": "wei",
+                  "delta": 130
+                },
+                {
+                  "type": "morale",
+                  "army": "deng_ai",
+                  "delta": 24
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": -6
+                }
+              ],
+              "reply": "邓艾的兵从山上下来，江油的城门开着。你在剑阁关下又多攻了一天 —— 这一天，成都那边正在换主人。"
+            },
+            {
+              "id": "lan",
+              "label": "召还邓艾，全军并力于剑阁",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "zhong_hui",
+                  "delta": 24000
+                },
+                {
+                  "type": "move",
+                  "army": "deng_ai",
+                  "city": "hanzhong"
+                },
+                {
+                  "type": "morale",
+                  "faction": "zhong",
+                  "delta": 3
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": 4
+                }
+              ],
+              "reply": "三万孤军回到汉中，编进你的大营。十二万变十五万 —— 可阴平那条路，也从此空了。"
+            },
+            {
+              "id": "zhu",
+              "label": "分兵助邓艾，两路并进",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "deng_ai",
+                  "delta": 6000
+                },
+                {
+                  "type": "morale",
+                  "army": "deng_ai",
+                  "delta": 10
+                },
+                {
+                  "type": "morale",
+                  "faction": "wei",
+                  "delta": 4
+                },
+                {
+                  "type": "troops",
+                  "army": "zhong_hui",
+                  "delta": -8000
+                }
+              ],
+              "reply": "六千人从剑阁关下抽走，往西去了。邓艾走得更稳，可你在关前的兵，少了一成。"
+            }
+          ]
+        },
+        {
+          "id": "m_mianzhu",
+          "turn": 4,
+          "title": "绵竹",
+          "text": "邓艾破江油、涪城，至绵竹。诸葛瞻列阵以待。",
+          "options": [
+            {
+              "id": "po",
+              "label": "邓艾力战破之，瞻父子死",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "city",
+                  "city": "fucheng",
+                  "faction": "wei"
+                },
+                {
+                  "type": "move",
+                  "army": "deng_ai",
+                  "city": "mianzhu"
+                },
+                {
+                  "type": "city",
+                  "city": "mianzhu",
+                  "faction": "wei"
+                },
+                {
+                  "type": "troops",
+                  "army": "zhuge_zhan",
+                  "delta": -15000
+                },
+                {
+                  "type": "state",
+                  "army": "zhuge_zhan",
+                  "state": "溃散",
+                  "why": "绵竹失守，诸葛瞻父子死"
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": -18
+                },
+                {
+                  "type": "morale",
+                  "army": "deng_ai",
+                  "delta": 14
+                },
+                {
+                  "type": "supply",
+                  "faction": "wei",
+                  "delta": 60
+                }
+              ],
+              "reply": "绵竹破了。成都的北门大开 —— 而你还在剑阁关下，离那座城还有几百里。"
+            },
+            {
+              "id": "yuan",
+              "label": "分兵赴绵竹，替邓艾挡一阵",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "zhong_hui",
+                  "delta": -12000
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": 6
+                },
+                {
+                  "type": "morale",
+                  "faction": "wei",
+                  "delta": -4
+                },
+                {
+                  "type": "morale",
+                  "army": "zhuge_zhan",
+                  "delta": 8
+                }
+              ],
+              "reply": "一万人往南去了。绵竹城头多了一面旗 —— 成都缓了一口气，你的关，也松了一道。"
+            },
+            {
+              "id": "guan",
+              "label": "只令邓艾顿兵于绵竹，待我至",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "army": "deng_ai",
+                  "delta": -8
+                },
+                {
+                  "type": "supply",
+                  "faction": "wei",
+                  "delta": -80
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": 3
+                },
+                {
+                  "type": "flag",
+                  "name": "dunmianzhu"
+                }
+              ],
+              "reply": "军令送到绵竹：不许进。邓艾在城下按着兵不动 —— 成都多活几天，他的军心少一截。"
+            }
+          ]
+        },
+        {
+          "id": "m_jiange",
+          "turn": 3,
+          "title": "剑阁",
+          "text": "姜维列营守险，钟会攻之不下，粮道险远，议欲还。",
+          "options": [
+            {
+              "id": "gong",
+              "label": "强攻剑阁，不惜代价",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "zhong_hui",
+                  "delta": -12000
+                },
+                {
+                  "type": "morale",
+                  "faction": "zhong",
+                  "delta": -6
+                }
+              ],
+              "reply": "十二万人攻一座关，攻了一个月。关还在姜维手里。"
+            },
+            {
+              "id": "duan",
+              "label": "断其粮道，围而不攻",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "supply",
+                  "faction": "shu",
+                  "delta": -250
+                },
+                {
+                  "type": "route",
+                  "faction": "shu",
+                  "delta": -0.3
+                }
+              ],
+              "reply": "你绕到关后，断了金牛道。姜维的五万人，从今天起要数着米守关。"
+            },
+            {
+              "id": "rao",
+              "label": "分兵绕道，与邓艾会于江油",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "zhong",
+                  "delta": 2
+                },
+                {
+                  "type": "troops",
+                  "army": "deng_ai",
+                  "delta": 3000
+                }
+              ],
+              "reply": "你分出一支兵，走阴平道去接邓艾。剑阁还在，但成都的方向多了一支兵。"
+            }
+          ]
+        },
+        {
+          "id": "m_zhenggong",
+          "turn": 6,
+          "title": "争功",
+          "text": "邓艾已破绵竹，直趋成都。诸将说：邓艾若成功，将军之功居其下。",
+          "options": [
+            {
+              "id": "song",
+              "label": "上书言邓艾专断，请槛车征还",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "zhong",
+                  "delta": 4
+                },
+                {
+                  "type": "morale",
+                  "faction": "wei",
+                  "delta": -6
+                },
+                {
+                  "type": "move",
+                  "army": "deng_ai",
+                  "city": "chengdu"
+                },
+                {
+                  "type": "city",
+                  "city": "chengdu",
+                  "faction": "wei"
+                },
+                {
+                  "type": "troops",
+                  "army": "liu_shan",
+                  "delta": -12000
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": -30
+                },
+                {
+                  "type": "flag",
+                  "name": "zhenggong"
+                }
+              ],
+              "reply": "奏章送往洛阳。邓艾还在成都受降 —— 他不知道，身后的绳子已经系好了。"
+            },
+            {
+              "id": "he",
+              "label": "与邓艾合势，共取成都",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "deng_ai",
+                  "delta": 8000
+                },
+                {
+                  "type": "morale",
+                  "faction": "wei",
+                  "delta": 4
+                }
+              ],
+              "reply": "你分兵给他。两路合势 —— 成都的城下，第一次站满了魏军的旗。"
+            },
+            {
+              "id": "tui",
+              "label": "顿兵不进，观望成败",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "zhong",
+                  "delta": -4
+                },
+                {
+                  "type": "supply",
+                  "faction": "zhong",
+                  "delta": 100
+                }
+              ],
+              "reply": "你停在剑阁。邓艾成，你有功；邓艾败，你有粮。"
+            }
+          ]
+        },
+        {
+          "id": "m_shou",
+          "turn": 9,
+          "title": "收",
+          "text": "蜀已降。邓艾在成都承制拜官，钟会兵屯涪城。",
+          "options": [
+            {
+              "id": "shou",
+              "label": "收邓艾，专其功",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "deng_ai",
+                  "delta": -8000
+                },
+                {
+                  "type": "morale",
+                  "faction": "wei",
+                  "delta": -10
+                }
+              ],
+              "reply": "槛车从成都出发，邓艾坐在里面。灭蜀的首功，从此写在了你的名下。"
+            },
+            {
+              "id": "rang",
+              "label": "让功于邓艾，自还请罪",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "wei",
+                  "delta": 6
+                },
+                {
+                  "type": "morale",
+                  "faction": "zhong",
+                  "delta": -2
+                }
+              ],
+              "reply": "你把首功让了出去。洛阳的回信很客气 —— 客气得让人心里发凉。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

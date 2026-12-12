@@ -1,0 +1,1031 @@
+{
+  "id": "guandu",
+  "name": "官渡之战",
+  "year": 200,
+  "max_turn": 12,
+  "intro": "建安五年，袁绍尽起河北之众南下，曹操以寡敌众，凭粮道与一次夜袭扭转全局。",
+  "terrain": "平原",
+  "weather": "晴",
+  "prologue": {
+    "kicker": "汉 建 安 五 年 · 公 元 二 〇 〇 年",
+    "lead": "袁绍尽有河北，简精卒十万、骑万匹，南向以争天下。曹操所据不过兖、豫二州，兵不满四万，粮运不继。两军夹官渡而屯，深沟高垒，相持已数月——比的不是谁能打，是谁先断粮。",
+    "timeline": [
+      {
+        "when": "建安元年（196）",
+        "what": "曹操迎汉献帝都许，挟天子以令诸侯；袁绍悔之不及。"
+      },
+      {
+        "when": "建安四年（199）",
+        "what": "袁绍破公孙瓒，尽有冀、青、幽、并四州，遂有南征之志。"
+      },
+      {
+        "when": "建安五年正月",
+        "what": "刘备据徐州叛，曹操弃官渡而东征破之；袁绍以子疾，不肯袭许。"
+      },
+      {
+        "when": "建安五年四月",
+        "what": "颜良围白马。曹操用荀攸声东击西之计，斩颜良、文丑于阵。"
+      },
+      {
+        "when": "建安五年八月",
+        "what": "两军相持官渡。曹军粮少士疲，豫州诸郡多叛应袁绍。"
+      },
+      {
+        "when": "建安五年十月",
+        "what": "袁绍运谷数千乘至乌巢。此战胜负，只在这一处。"
+      }
+    ],
+    "stake": "袁绍兵多而粮道远，曹操兵精而粮少。若只以兵力相持，官渡撑不过这个冬天。",
+    "order": "你执曹操。中军屯官渡，粮自许都一旬一运；袁绍之众，四倍于你。"
+  },
+  "history": {
+    "title": "官渡始末",
+    "lead": "建安五年，曹操与袁绍相持于官渡近一年。这一战没有奇谋，只有粮车、耐心，和一次叛降。",
+    "chapters": [
+      {
+        "when": "建安四年 · 六月至十二月",
+        "title": "河北并吞",
+        "text": "袁绍破公孙瓒于易京，尽有冀、青、幽、并四州，简选精卒十万、骑万匹，将南攻许都。沮授劝他旷日持久、分兵袭扰，郭图、审配主张一战定局，袁绍用了后者。曹操诸将皆惧，曹操说：吾知绍之为人，志大而智小，色厉而胆薄，忌克而少威，兵多而分画不明，将骄而政令不一，土地虽广，粮食虽丰，适足以为吾奉也。"
+      },
+      {
+        "when": "建安五年 · 正月",
+        "title": "东征刘备",
+        "text": "董承等人的密谋泄露被诛。曹操要东征刘备，诸将怕袁绍抄后路，曹操说：刘备，人杰也，今不击，必有后患。田丰劝袁绍乘虚袭许，袁绍以幼子生病推辞，田丰举杖击地：遭难遇之机，而以婴儿之病失其会，惜哉。曹操击破刘备，刘备北奔袁绍。袁绍就此失去唯一一次不必打官渡的机会。"
+      },
+      {
+        "when": "建安五年 · 二月至四月",
+        "title": "白马解围",
+        "text": "袁绍进军黎阳，遣颜良攻东郡太守刘延于白马。四月，曹操北救，荀攸设声东击西：佯渡延津，诱袁绍分兵西应，再以轻兵急趋白马。颜良仓促迎战，关羽望见麾盖，策马刺良于万众之中，斩其首而还，绍军无人能当。白马之围遂解，曹操徙民西退。这是这一仗里曹军唯一一次正面斩将。"
+      },
+      {
+        "when": "建安五年 · 四月",
+        "title": "延津弃辎",
+        "text": "袁绍渡河来追，至延津南。曹操驻营南阪，令骑兵解鞍放马，辎重弃于道。诸将以为敌骑太多，不如还营，荀攸说：此所以饵敌，如何去之。文丑与刘备带五六千骑先后赶到，见辎重散地，争相抢夺。曹操说：可矣。纵兵击之，大破其军，斩文丑。两战之后，袁绍两员先锋尽折，曹军士气大振。"
+      },
+      {
+        "when": "建安五年 · 八月",
+        "title": "官渡相持",
+        "text": "袁绍连营而前，依沙堆为屯，东西数十里。曹操分营相当，合战不利，退回坚壁。袁绍起土山、筑高橹，向曹营射箭，营中人都要顶着盾牌走路；曹操造霹雳车，发石击破其楼；袁绍挖地道，曹操就在营内掘长堑相拒。相持百余日，曹操兵少粮尽，士卒疲乏，豫州诸郡多叛应袁绍。曹操想退保许都，荀彧写信说：先退者势屈。劝他守住待变。"
+      },
+      {
+        "when": "建安五年 · 九月至十月",
+        "title": "许攸夜奔",
+        "text": "袁绍运谷数千乘至，曹操遣徐晃、史涣截击，尽烧其车。十月，袁绍再派车运粮，使淳于琼带兵万余人护送，宿于乌巢，距绍营四十里。许攸的家人犯法，被审配收押，许攸怒而投曹。曹操听说他来，光着脚出迎，抚掌笑道：子远，卿来，吾事济矣。许攸说：袁氏辎重万余乘在乌巢，守备不严，以轻兵袭之，燔其积聚，不过三日，袁氏自败。"
+      },
+      {
+        "when": "建安五年 · 十月",
+        "title": "乌巢之火",
+        "text": "曹操留曹洪、荀攸守营，自率步骑五千夜行，打袁军旗号，衔枚缚马口，从小道出，人人抱一束柴。到乌巢便围屯放火，营中大乱。天亮后淳于琼见曹兵不多，出营列阵，曹操急击，琼退保营。袁绍听说曹操攻乌巢，对儿子袁谭说：就彼攻琼等，吾攻拔其营，彼固无所归矣。张郃说：曹公兵精，往必破琼；琼破则事去矣，宜急救之。郭图却坚持攻曹营。袁绍只派轻骑救乌巢，以重兵攻营，营不能下。曹操破淳于琼，尽烧其粮。"
+      },
+      {
+        "when": "建安五年 · 十月",
+        "title": "张郃来降",
+        "text": "张郃、高览攻曹营不下，又听说乌巢已破，遂率众来降。袁军全线崩溃，袁绍与袁谭单骑渡河，身边只剩八百骑。曹操尽收其辎重、图书、珍宝，坑杀降卒七万。袁绍自军败后发病，建安七年呕血而死。此后曹操用五年平河北：九年入邺，十年斩袁谭，十一年平高干，十二年北征乌桓于白狼山，辽东公孙康斩袁尚、袁熙来献。北方遂定。"
+      }
+    ],
+    "aftermath": "官渡之胜，不在勇，在粮；不在兵多，在令一。袁绍地广兵强而政令不一，曹操兵少粮乏而能听人言、敢行险着。许攸来奔之前，曹操已经在退兵的边缘；乌巢火起之后，十一万袁军三天之内散了。史书把这一战写成以少胜多的范例，但真正决定胜负的，是袁绍在正月没有袭许、在十月没有先救乌巢——两次都不是输在兵力上。"
+  },
+  "rules": {
+    "粮草权重": 1.8,
+    "关键点": "wuchao",
+    "地名注": "乌巢在官渡东北四十里，是袁绍屯粮之所",
+    "史实约束": "袁绍兵多而粮道远，曹操兵精而粮少，胜负系于粮",
+    "玩家势力": "wei",
+    "内讧势力": "yuan",
+    "内讧概率": 0.15,
+    "曹操兵精": 1.15,
+    "隐秘要地": {
+      "wuchao": {
+        "flag": "wuchao_raid",
+        "why": "乌巢只知在东北四十里，虚实不明。须先得许攸之降，方知其处与守备。"
+      }
+    },
+    "AI": {
+      "说明": "袁绍尽有河北之众，而多谋少决、众议不一。十万大军顿于阳武，只令颜良、文丑叩关，堆土山、掘地道，不肯以大军浪战。乌巢一炬之前，他从未强攻官渡。",
+      "factions": {
+        "yuan": {
+          "进取": 0.22,
+          "性情": 0.42,
+          "劫粮": 0.5
+        },
+        "wei": {
+          "进取": 0.3,
+          "性情": 0.25,
+          "劫粮": 0.7
+        }
+      },
+      "不取空城": [
+        "yuan"
+      ],
+      "守拙": [
+        {
+          "faction": "yuan",
+          "forbid": "攻城",
+          "至回合": 8,
+          "限攻": [
+            "guandu"
+          ],
+          "why": "袁绍多谋少决，众议不一：自八月至十月，顿兵官渡城下，只堆土山、掘地道，不肯以十万之众并力急攻。张郃请轻骑袭许都，他也没听。"
+        },
+        {
+          "faction": "wei",
+          "forbid": "攻城",
+          "至回合": 4,
+          "why": "曹操兵少粮尽，先求自守。他在等一个人的到来，不到时候不肯浪战。"
+        }
+      ]
+    },
+    "可扮演": [
+      {
+        "faction": "wei",
+        "fate": "胜",
+        "stance": "守",
+        "brief": "兵不满四万，仓里只剩二百五十石。你要做的是不让这四万人被十三万碾过去，然后等一个人来告诉你，对方的粮在哪里。",
+        "难度": "难",
+        "难由": "兵不满四万、仓里只剩二百五十石，南边刘表孙策都没附，许都收过降书 —— 输不起第二回"
+      },
+      {
+        "faction": "yuan",
+        "fate": "败",
+        "stance": "攻",
+        "brief": "你带十三万南下，对面只有三万五。可你的粮从邺城一路拉到这里，而颜良、文丑这样的上将，史书上是一个一个折在阵前的。",
+        "难度": "易",
+        "难由": "四州之地、十一万兵、河北稳而粮道通 —— 唯一的风险是你自己把兵分开"
+      }
+    ],
+    "镜像整备": 1,
+    "镜像整备注": "大军初至，前 1 旬在途未集 —— 先定方略，再言攻城"
+  },
+  "factions": {
+    "wei": {
+      "id": "wei",
+      "name": "曹操",
+      "ruler": "曹操",
+      "color": "#4a7ba7",
+      "morale_base": 65,
+      "traits": {
+        "兵精": 1.15,
+        "挟天子": 1.08,
+        "屯田": 1.1
+      }
+    },
+    "yuan": {
+      "id": "yuan",
+      "name": "袁绍",
+      "ruler": "袁绍",
+      "color": "#b03a2e",
+      "morale_base": 55,
+      "traits": {
+        "兵多": 1.2,
+        "令不一": 0.88
+      }
+    }
+  },
+  "cities": {
+    "xu": {
+      "id": "xu",
+      "name": "许都",
+      "faction_id": "wei",
+      "x": 7,
+      "y": 12,
+      "wall": 90,
+      "farmland": 3,
+      "population": 80000,
+      "store": 800
+    },
+    "guandu": {
+      "id": "guandu",
+      "name": "官渡",
+      "faction_id": "wei",
+      "x": 8,
+      "y": 8,
+      "wall": 70,
+      "farmland": 1,
+      "population": 20000,
+      "store": 300
+    },
+    "baima": {
+      "id": "baima",
+      "name": "白马",
+      "faction_id": "wei",
+      "x": 12,
+      "y": 5,
+      "wall": 45,
+      "farmland": 1,
+      "population": 15000,
+      "store": 100
+    },
+    "yanjin": {
+      "id": "yanjin",
+      "name": "延津",
+      "faction_id": "wei",
+      "x": 10,
+      "y": 7,
+      "wall": 30,
+      "farmland": 1,
+      "population": 6000,
+      "store": 50
+    },
+    "wuchao": {
+      "id": "wuchao",
+      "name": "乌巢",
+      "faction_id": "yuan",
+      "x": 11,
+      "y": 3,
+      "wall": 15,
+      "farmland": 2,
+      "population": 9000,
+      "store": 1200
+    },
+    "liyang": {
+      "id": "liyang",
+      "name": "黎阳",
+      "faction_id": "yuan",
+      "x": 4,
+      "y": 3,
+      "wall": 60,
+      "farmland": 2,
+      "population": 25000,
+      "store": 400
+    },
+    "ye": {
+      "id": "ye",
+      "name": "邺城",
+      "faction_id": "yuan",
+      "x": 2,
+      "y": 1,
+      "wall": 95,
+      "farmland": 5,
+      "population": 120000,
+      "store": 3000
+    }
+  },
+  "armies": {
+    "cao_main": {
+      "id": "cao_main",
+      "name": "曹操中军",
+      "faction_id": "wei",
+      "troops": 30000,
+      "morale": 75,
+      "food": 60,
+      "fatigue": 0,
+      "commander": "曹操",
+      "command": 90,
+      "state": "防守",
+      "location": "guandu"
+    },
+    "cao_qian": {
+      "id": "cao_qian",
+      "name": "于禁前部",
+      "faction_id": "wei",
+      "troops": 5000,
+      "morale": 70,
+      "food": 20,
+      "fatigue": 0,
+      "commander": "于禁",
+      "command": 78,
+      "state": "防守",
+      "location": "yanjin"
+    },
+    "yan_yanliang": {
+      "id": "yan_yanliang",
+      "name": "颜良前锋",
+      "faction_id": "yuan",
+      "troops": 15000,
+      "morale": 65,
+      "food": 30,
+      "fatigue": 10,
+      "commander": "颜良",
+      "command": 62,
+      "state": "发兵",
+      "location": ""
+    },
+    "yan_wenchou": {
+      "id": "yan_wenchou",
+      "name": "文丑骑队",
+      "faction_id": "yuan",
+      "troops": 6000,
+      "morale": 63,
+      "food": 20,
+      "fatigue": 0,
+      "commander": "文丑",
+      "command": 60,
+      "state": "待命",
+      "location": "liyang"
+    },
+    "yan_main": {
+      "id": "yan_main",
+      "name": "袁绍主力",
+      "faction_id": "yuan",
+      "troops": 100000,
+      "morale": 58,
+      "food": 60,
+      "fatigue": 0,
+      "commander": "袁绍",
+      "command": 52,
+      "state": "待命",
+      "location": "liyang"
+    },
+    "yan_chunyu": {
+      "id": "yan_chunyu",
+      "name": "淳于琼守粮",
+      "faction_id": "yuan",
+      "troops": 10000,
+      "morale": 50,
+      "food": 30,
+      "fatigue": 0,
+      "commander": "淳于琼",
+      "command": 45,
+      "state": "防守",
+      "location": "wuchao"
+    }
+  },
+  "supply": {
+    "wei": {
+      "stock": 250,
+      "capacity": 1200,
+      "route": 0.95,
+      "hub": "guandu"
+    },
+    "yuan": {
+      "stock": 2600,
+      "capacity": 6000,
+      "route": 1.0,
+      "hub": "wuchao"
+    }
+  },
+  "script": {
+    "note": "史实骨架 + 有限分叉。historical=true 的选项是史书上的选择。",
+    "beats": [
+      {
+        "id": "baima",
+        "turn": 1,
+        "title": "白马之围",
+        "text": "袁绍遣颜良围白马，东郡太守刘延告急。谋士荀攸献计：佯渡延津，轻兵袭白马。",
+        "options": [
+          {
+            "id": "feint",
+            "label": "声东击西，轻骑救白马",
+            "historical": true,
+            "effects": [
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 8
+              },
+              {
+                "type": "troops",
+                "army": "yan_yanliang",
+                "delta": -9000
+              },
+              {
+                "type": "state",
+                "army": "yan_yanliang",
+                "state": "溃散",
+                "why": "主将颜良阵亡"
+              },
+              {
+                "type": "morale",
+                "faction": "yuan",
+                "delta": -6
+              }
+            ],
+            "reply": "关羽于万军之中斩颜良，白马之围遂解。河北军为之夺气。"
+          },
+          {
+            "id": "abandon",
+            "label": "弃白马，收缩兵力固守官渡",
+            "historical": false,
+            "effects": [
+              {
+                "type": "city",
+                "city": "baima",
+                "faction": "yuan"
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -10
+              }
+            ],
+            "reply": "白马不战而下，东郡震动。史书未有此路，此为你另辟之途。"
+          }
+        ]
+      },
+      {
+        "id": "yanjin",
+        "turn": 2,
+        "title": "延津之战",
+        "text": "文丑率骑六千追至延津。曹操令弃辎重于道，诱其争抢。",
+        "options": [
+          {
+            "id": "bait",
+            "label": "弃辎重诱敌，待其乱而击",
+            "historical": true,
+            "effects": [
+              {
+                "type": "troops",
+                "army": "yan_wenchou",
+                "delta": -4500
+              },
+              {
+                "type": "morale",
+                "faction": "yuan",
+                "delta": -8
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 5
+              }
+            ],
+            "reply": "河北军争抢辎重阵形大乱，文丑死于乱军之中。两员上将，皆没于阵前。"
+          },
+          {
+            "id": "fight",
+            "label": "正面迎击，以硬碰硬",
+            "historical": false,
+            "effects": [
+              {
+                "type": "troops",
+                "army": "cao_qian",
+                "delta": -2200
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -6
+              }
+            ],
+            "reply": "兵力悬殊，前部伤亡惨重才勉强退敌。此非上策。"
+          }
+        ]
+      },
+      {
+        "id": "hold",
+        "turn": 4,
+        "title": "粮尽之议",
+        "text": "相持数月，曹军粮谷将尽。你写了封信给荀彧，想退守许都。荀彧回信：今军食虽少，未若楚汉在荥阳成皋间也。",
+        "options": [
+          {
+            "id": "persist",
+            "label": "坚持不退，扼守官渡",
+            "historical": true,
+            "effects": [
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 10
+              },
+              {
+                "type": "flag",
+                "name": "held_guandu"
+              }
+            ],
+            "reply": "你先据要津，扼其咽喉。袁绍虽强，进不得斗。"
+          },
+          {
+            "id": "retreat",
+            "label": "退守许都，保全实力",
+            "historical": false,
+            "effects": [
+              {
+                "type": "city",
+                "city": "guandu",
+                "faction": "yuan"
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -15
+              },
+              {
+                "type": "morale",
+                "faction": "yuan",
+                "delta": 10
+              }
+            ],
+            "reply": "官渡一弃，许都门户洞开。史实中曹操没有退——退了就没有官渡之战了。"
+          }
+        ]
+      },
+      {
+        "id": "xuyou",
+        "turn": 6,
+        "title": "许攸夜奔",
+        "text": "许攸因家眷被审配收押，怒而投曹。他带来了一个消息：袁绍的粮车，全在乌巢。",
+        "options": [
+          {
+            "id": "believe",
+            "label": "信之，亲率轻骑袭乌巢",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "wuchao_raid"
+              },
+              {
+                "type": "state",
+                "army": "cao_main",
+                "state": "发兵"
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 6
+              }
+            ],
+            "reply": "你留曹洪守营，自率步骑五千，打着袁军旗号，夜从小道疾行。"
+          },
+          {
+            "id": "doubt",
+            "label": "疑其诈降，按兵不动",
+            "historical": false,
+            "effects": [
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -5
+              },
+              {
+                "type": "supply",
+                "faction": "wei",
+                "delta": -150
+              }
+            ],
+            "reply": "你不敢赌。粮车仍在乌巢，你的粮却在一天天见底。"
+          }
+        ]
+      },
+      {
+        "id": "wuchao_night",
+        "turn": 7,
+        "title": "乌巢之夜",
+        "text": "夜至乌巢，四面纵火。淳于琼守军仓促应战，袁绍大营已望见火光。",
+        "options": [
+          {
+            "id": "burn",
+            "label": "纵火焚粮，全力击溃守军",
+            "historical": true,
+            "requires": {
+              "flag": "wuchao_raid",
+              "march": "cao_main",
+              "reach": {
+                "army": "cao_main",
+                "city": "wuchao"
+              },
+              "why": "须先听许攸之言定下袭乌巢之计，且中军处于发兵、能在一回合内开到乌巢"
+            },
+            "effects": [
+              {
+                "type": "supply",
+                "faction": "yuan",
+                "delta": -1200
+              },
+              {
+                "type": "route",
+                "faction": "yuan",
+                "delta": -0.4
+              },
+              {
+                "type": "store",
+                "city": "wuchao",
+                "delta": -1100
+              },
+              {
+                "type": "troops",
+                "army": "yan_chunyu",
+                "delta": -8500
+              },
+              {
+                "type": "city",
+                "city": "wuchao",
+                "faction": "wei"
+              },
+              {
+                "type": "morale",
+                "faction": "yuan",
+                "delta": -20
+              },
+              {
+                "type": "flag",
+                "name": "wuchao_burned"
+              }
+            ],
+            "reply": "一炬之火，尽焚河北粮秣。袁军自此时起，再无隔夜之粮。"
+          },
+          {
+            "id": "hesitate",
+            "label": "犹豫不决，分兵观望",
+            "historical": false,
+            "effects": [
+              {
+                "type": "troops",
+                "army": "cao_main",
+                "delta": -3000
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -8
+              }
+            ],
+            "reply": "袁绍援军已至，你腹背受敌，焚粮未成而先折兵。"
+          }
+        ]
+      },
+      {
+        "id": "zhanghe",
+        "turn": 8,
+        "title": "张郃来降",
+        "text": "郭图进谗，张郃、高览惧罪，焚攻具而降。曹洪疑不敢受。",
+        "options": [
+          {
+            "id": "accept",
+            "label": "受降，厚待二将",
+            "historical": true,
+            "requires": {
+              "flag": "wuchao_burned",
+              "why": "乌巢未焚，张郃无惧罪之理，不会来降"
+            },
+            "effects": [
+              {
+                "type": "troops",
+                "army": "cao_main",
+                "delta": 5000
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 8
+              },
+              {
+                "type": "morale",
+                "faction": "yuan",
+                "delta": -12
+              },
+              {
+                "type": "flag",
+                "name": "zhanghe_defected"
+              }
+            ],
+            "reply": "二将既降，袁军攻具尽焚。河北之众，从此军心尽失。"
+          },
+          {
+            "id": "reject",
+            "label": "疑而不受，驱之",
+            "historical": false,
+            "effects": [
+              {
+                "type": "morale",
+                "faction": "yuan",
+                "delta": 5
+              }
+            ],
+            "reply": "你错失两员大将，袁绍虽败，尚有余力。"
+          }
+        ]
+      }
+    ],
+    "mirror": {
+      "yuan": [
+        {
+          "id": "m_baima",
+          "turn": 1,
+          "title": "白马之围",
+          "text": "颜良已围白马，曹操必来救。沮授说：颜良性狭，虽骁勇，不可独任。",
+          "options": [
+            {
+              "id": "dujin",
+              "label": "令颜良独进，急攻白马",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "move",
+                  "army": "yan_yanliang",
+                  "city": "baima"
+                },
+                {
+                  "type": "troops",
+                  "army": "yan_yanliang",
+                  "delta": -9000
+                },
+                {
+                  "type": "state",
+                  "army": "yan_yanliang",
+                  "state": "溃散",
+                  "why": "主将颜良阵亡"
+                },
+                {
+                  "type": "morale",
+                  "faction": "yuan",
+                  "delta": -6
+                },
+                {
+                  "type": "morale",
+                  "faction": "wei",
+                  "delta": 8
+                }
+              ],
+              "reply": "关羽于万军之中斩颜良。你的第一员上将，没了。"
+            },
+            {
+              "id": "hebing",
+              "label": "召颜良还黎阳，与主力合势",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "move",
+                  "army": "yan_yanliang",
+                  "city": "liyang"
+                },
+                {
+                  "type": "morale",
+                  "faction": "yuan",
+                  "delta": 5
+                },
+                {
+                  "type": "morale",
+                  "faction": "wei",
+                  "delta": -2
+                }
+              ],
+              "reply": "颜良全军而还。曹操在白馬等了十日，不见一兵一卒过河 —— 他要的速战，你不给。"
+            },
+            {
+              "id": "duhe",
+              "label": "亲督大军渡河，以众凌寡",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "move",
+                  "army": "yan_yanliang",
+                  "city": "baima"
+                },
+                {
+                  "type": "supply",
+                  "faction": "yuan",
+                  "delta": -300
+                },
+                {
+                  "type": "morale",
+                  "faction": "yuan",
+                  "delta": 6
+                },
+                {
+                  "type": "morale",
+                  "faction": "wei",
+                  "delta": -6
+                },
+                {
+                  "type": "flag",
+                  "name": "yuan_duhe"
+                }
+              ],
+              "reply": "十三万人马渡河，旌旗蔽野。曹操弃白马，退守官渡 —— 但他退得很稳，没有乱。"
+            }
+          ]
+        },
+        {
+          "id": "m_xuyou",
+          "turn": 2,
+          "title": "许攸之策",
+          "text": "许攸来帐中，说：曹操兵少，许都空虚。分一支轻骑，昼夜兼行，可擒操也。帐下诸将都说此计太险。",
+          "options": [
+            {
+              "id": "bucong",
+              "label": "斥其贪贿，不用其计",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "yuan",
+                  "delta": -8
+                },
+                {
+                  "type": "flag",
+                  "name": "xuyou_pan"
+                }
+              ],
+              "reply": "许攸退出帐外，当夜就投了曹操。乌巢的虚实、守备的多少，就这样到了对面手里。"
+            },
+            {
+              "id": "xuji",
+              "label": "从之，遣轻骑袭许都",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "wei",
+                  "delta": -18
+                },
+                {
+                  "type": "supply",
+                  "faction": "wei",
+                  "delta": -120
+                },
+                {
+                  "type": "route",
+                  "faction": "wei",
+                  "delta": -0.1
+                },
+                {
+                  "type": "flag",
+                  "name": "xu_xi"
+                }
+              ],
+              "reply": "轻骑五百，夜行三百里。许都城头火起时，曹操的脸色第一次变了 —— 他的家小、他的粮，都在那里。"
+            },
+            {
+              "id": "huwochao",
+              "label": "不用其计，增兵乌巢",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "yan_chunyu",
+                  "delta": 10000
+                },
+                {
+                  "type": "supply",
+                  "faction": "yuan",
+                  "delta": -100
+                },
+                {
+                  "type": "flag",
+                  "name": "wuchao_guard"
+                }
+              ],
+              "reply": "乌巢加了一万人，营垒比从前厚了三重。淳于琼仍旧日日饮酒 —— 但这一次，酒醒之前没人能轻易进来。"
+            }
+          ]
+        },
+        {
+          "id": "m_wuchao",
+          "turn": 4,
+          "title": "乌巢火起",
+          "text": "曹操亲率五千步骑，打着袁军旗号，连夜走小路奔乌巢。天亮时，你的粮仓已经烧起来了。",
+          "options": [
+            {
+              "id": "jiuyuan",
+              "label": "遣轻骑救之，主力不动",
+              "historical": true,
+              "requires": {
+                "not_flag": "wuchao_guard",
+                "why": "乌巢已增兵一万，用不着你这样救"
+              },
+              "effects": [
+                {
+                  "type": "supply",
+                  "faction": "yuan",
+                  "delta": -1200
+                },
+                {
+                  "type": "route",
+                  "faction": "yuan",
+                  "delta": -0.22
+                },
+                {
+                  "type": "store",
+                  "city": "wuchao",
+                  "delta": -1100
+                },
+                {
+                  "type": "troops",
+                  "army": "yan_chunyu",
+                  "delta": -8500
+                },
+                {
+                  "type": "city",
+                  "city": "wuchao",
+                  "faction": "wei"
+                },
+                {
+                  "type": "morale",
+                  "faction": "yuan",
+                  "delta": -20
+                }
+              ],
+              "reply": "救兵到得晚了。淳于琼醉卧帐中，一万人散了八千五。乌巢的粮，烧了一天一夜。"
+            },
+            {
+              "id": "qinjiu",
+              "label": "亲率大军救乌巢",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "cao_main",
+                  "delta": -6000
+                },
+                {
+                  "type": "morale",
+                  "faction": "wei",
+                  "delta": -8
+                },
+                {
+                  "type": "troops",
+                  "army": "yan_chunyu",
+                  "delta": -3000
+                },
+                {
+                  "type": "morale",
+                  "faction": "yuan",
+                  "delta": -2
+                }
+              ],
+              "reply": "你亲自到了乌巢。火光还没烧透，曹操的兵就退了 —— 他五千人，赌的是你不敢来。"
+            },
+            {
+              "id": "jigong",
+              "label": "不回救，倾力急攻官渡",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "city",
+                  "city": "guandu",
+                  "faction": "yuan"
+                },
+                {
+                  "type": "supply",
+                  "faction": "yuan",
+                  "delta": -800
+                },
+                {
+                  "type": "morale",
+                  "faction": "wei",
+                  "delta": -14
+                },
+                {
+                  "type": "morale",
+                  "faction": "yuan",
+                  "delta": 4
+                }
+              ],
+              "reply": "他烧你的粮，你拿他的城。官渡破了 —— 可你的粮也没了。两军从此换了个位置挨饿。"
+            }
+          ]
+        },
+        {
+          "id": "m_zhanghe",
+          "turn": 6,
+          "title": "张郃之疑",
+          "text": "张郃、高览攻官渡不利，遣使请增兵。郭图说：二人素有异心。",
+          "options": [
+            {
+              "id": "yi",
+              "label": "疑其有异，遣使责问",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "yuan",
+                  "delta": -12
+                },
+                {
+                  "type": "troops",
+                  "army": "cao_main",
+                  "delta": 5000
+                },
+                {
+                  "type": "morale",
+                  "faction": "wei",
+                  "delta": 8
+                }
+              ],
+              "reply": "张郃、高览烧了攻具，率部降曹。你营里最能打的两员将，去了对面。"
+            },
+            {
+              "id": "yong",
+              "label": "用其计，增兵急攻官渡",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "cao_main",
+                  "delta": -8000
+                },
+                {
+                  "type": "city",
+                  "city": "guandu",
+                  "faction": "yuan"
+                },
+                {
+                  "type": "morale",
+                  "faction": "yuan",
+                  "delta": 10
+                },
+                {
+                  "type": "morale",
+                  "faction": "wei",
+                  "delta": -10
+                }
+              ],
+              "reply": "你把最后两万人压上去。官渡城头的旗换了颜色 —— 曹操带着残兵退向许都，身后是烧了一半的乌巢。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

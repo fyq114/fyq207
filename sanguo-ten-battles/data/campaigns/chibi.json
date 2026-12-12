@@ -1,0 +1,1201 @@
+{
+  "id": "chibi",
+  "name": "赤壁之战",
+  "year": 208,
+  "max_turn": 12,
+  "intro": "曹操既得荆州，水陆并进，号称八十万众。孙刘合五万人，据江而守——胜负不在兵多，在这一阵东南风。",
+  "terrain": "江湖",
+  "weather": "北风",
+  "prologue": {
+    "kicker": "汉 建 安 十 三 年 · 公 元 二 〇 八 年",
+    "lead": "曹操北征乌桓还，凿玄武池以练水军。七月南下，八月刘表卒、刘琮举州而降，荆州水军尽入其手。刘备败于当阳，走汉津，几无所归。曹操得江陵，获其粮械，遂率水陆之众顺江东下，号称八十万。而江东三世之业，能拿上江面的，只有三万人。",
+    "timeline": [
+      {
+        "when": "建安十二年（207）",
+        "what": "曹操北征乌桓，破之于白狼山，斩蹋顿，北方尽平。还师之后，凿玄武池练水军——他已经在准备下江了。"
+      },
+      {
+        "when": "建安十三年七月",
+        "what": "曹操率军南下，直指荆州。"
+      },
+      {
+        "when": "建安十三年八月",
+        "what": "刘表病卒，蔡瑁、张允立刘琮。曹军未至，刘琮举州而降，荆州水军与江陵粮械尽归曹操。"
+      },
+      {
+        "when": "建安十三年九月",
+        "what": "曹操以轻骑追刘备于当阳长坂，破之。刘备弃辎重，走汉津，与关羽会于沔水，得刘琦之众，退屯樊口。"
+      },
+      {
+        "when": "建安十三年十月",
+        "what": "鲁肃往见刘备于当阳，诸葛亮随鲁肃使吴。孙权拥兵柴桑，观成败，未有所决。"
+      },
+      {
+        "when": "建安十三年十一月",
+        "what": "周瑜、程普为左右督，将精兵三万，与刘备并力逆曹。两军遇于赤壁。"
+      }
+    ],
+    "stake": "曹操二十二万，大半是北人不习水战；江上能用的，只有刚降的荆州水军。孙刘五万，却长在船上。此战不以众寡论，以水与火论。",
+    "order": "你执孙权。周瑜将三万水军屯赤壁，刘备合刘琦之众屯樊口、夏口；曹操水陆二十二万，夹江而营于乌林。"
+  },
+  "history": {
+    "title": "赤壁始末",
+    "lead": "建安十三年冬，曹操以二十二万之众顺江而下，孙刘以五万人拒之。这一战不是硬碰硬——是把曹操的兵从马上、从岸上，拖到水里去。",
+    "chapters": [
+      {
+        "when": "建安十三年 · 七月至八月",
+        "title": "荆州易主",
+        "text": "曹操既平河北，还邺，凿玄武池以习水军。七月南征，八月刘表病卒，蔡瑁、张允拥立次子刘琮。傅巽说刘琮：若以刘备拒曹操，是自以卵击石；以荆州而降，尚不失为万户侯。刘琮遂举州降。曹操兵不血刃得襄阳，荆州水军、江陵粮械，尽入其手。此举最要命的地方不是土地，是船——曹操从此有了一支能下江的水师，虽然是刚投降的。"
+      },
+      {
+        "when": "建安十三年 · 九月",
+        "title": "长坂与汉津",
+        "text": "刘备自樊城南走，十余万百姓相随，日行十余里。至当阳长坂，曹操以精骑五千急追，一日一夜行三百里，及之于长坂。刘备弃妻子、弃辎重而走，仅与诸葛亮、张飞、赵云数十骑脱。张飞据水断桥，瞋目横矛，曹军无人敢近。刘备走汉津，与关羽水军会，又得刘琦万人，退屯樊口。此时他手里没有一寸自己的土地，唯一的本钱是：曹操要打江东，就得先过他这一关。"
+      },
+      {
+        "when": "建安十三年 · 十月",
+        "title": "鲁肃使荆州",
+        "text": "刘表死，鲁肃请往吊丧，实为探荆州虚实。他到当阳时刘备已败，遂与刘备会于长坂，劝其与孙权并力。刘备从之，遣诸葛亮随鲁肃使吴。诸葛亮见孙权，说：曹操之众远来疲敝，且北方之人不习水战；荆州之民附操者，逼兵势耳，非心服也。将军若能与刘备协规同力，破操必矣。孙权本已拥兵柴桑观望，至此才有了一个可以商量的对手。"
+      },
+      {
+        "when": "建安十三年 · 十月",
+        "title": "孙权斫案",
+        "text": "曹操遗孙权书：近者奉辞伐罪，旌麾南指，刘琮束手。今治水军八十万众，方与将军会猎于吴。张昭、顾雍皆曰：曹公豺虎也，挟天子以征四方，拒之不顺；且将军大势可以拒操者，长江也，今操得荆州，治水军，长江之险已与我共之，不如迎之。鲁肃独不言。孙权起更衣，鲁肃追于宇下，说：今肃可迎操耳，如将军不可也。周瑜自鄱阳还，为孙权画四患：北土未平，马超韩遂在关西，为操后患；舍鞍马仗舟楫，与中国争衡，本非所长；盛寒马无藁草；驱中国士众远涉江湖，不习水土，必生疾病。孙权拔刀斫前奏案：诸将吏敢复有言当迎操者，与此案同。"
+      },
+      {
+        "when": "建安十三年 · 十一月",
+        "title": "赤壁初战",
+        "text": "周瑜、程普为左右督，各领万人，与刘备并力逆曹，遇于赤壁。时曹军中已有疾疫，初一交战，曹军不利，引次江北，周瑜等在南岸。这一战规模不大，意义却不小：它证明了一件事——曹操的水军到了江上，是打不过孙吴的。于是曹操不再求战，把船舰首尾相连，结成一个水上营垒，想让北军也能在船上站稳。黄盖看出了这个营垒的致命处：它动不了。"
+      },
+      {
+        "when": "建安十三年 · 十一月",
+        "title": "黄盖诈降",
+        "text": "黄盖言于周瑜：今寇众我寡，难与持久。然观操军船舰首尾相接，可烧而走也。乃取蒙冲斗舰十艘，载燥荻枯柴，灌油其中，裹以帷幕，上建牙旗；后系走舸，各船预备。先书报曹操，诈称欲降。曹操得书，信之不疑——他太需要一场不战的胜利了。黄盖约以冬至前后举火，因为他知道这个季节的江上，会有一昼夜的东南风。"
+      },
+      {
+        "when": "建安十三年 · 十一月",
+        "title": "乌林之火",
+        "text": "时东南风急。黄盖以十舰最著前，中江举帆，余船以次俱进。曹军吏士皆延颈观望，指言盖降。去北军二里许，同时发火。火烈风猛，船往如箭，烧尽北船，延及岸上营落。顷之，烟炎张天，人马烧溺死者甚众。周瑜等率轻锐继其后，雷鼓大进。曹操引军从华容道步走，遇泥泞，道不通，天又大风，羸兵负草填之，骑乃得过，填者为人马所蹈藉，陷泥中，死者甚众。"
+      },
+      {
+        "when": "建安十三年 · 十二月至十四年",
+        "title": "南郡与三分",
+        "text": "曹操既脱，留曹仁守江陵，自还北方。周瑜、程普将数万人与曹仁隔江相拒，攻江陵岁余，为流矢所中，创甚。刘备表刘琦为荆州刺史，南征四郡，武陵、长沙、桂阳、零陵皆降。孙权以周瑜领南郡太守，程普领江夏太守；又以妹妻刘备，使居油口。荆州遂三分：曹操守襄阳以北，孙权据江夏、南郡，刘备取荆南四郡。三国鼎立的格局，是这一把火之后才真正开始的。"
+      }
+    ],
+    "aftermath": "赤壁之胜，不在兵多，在“不与曹操比兵”。曹操的兵是陆上的兵，船是刚降的船，人是水土不服的人；孙吴的兵是船上的兵，江是自家门口的江。周瑜、黄盖要做的，不是打赢二十二万人，而是让这二十二万人到水里来打。火攻只是把已经输定的局面一步走完——真正的胜负手，在曹操把船连起来的那一天就已经落了子。史书把这一战写成以少胜多的范例，但少之所以能胜，是因为选对了战场。"
+  },
+  "rules": {
+    "粮草权重": 1.6,
+    "关键点": "wulin",
+    "地名注": "乌林在长江北岸，曹操水陆大军皆屯于此；赤壁在南岸，两军夹江而峙",
+    "史实约束": "曹操兵多而不习水战，孙刘兵少而据江险；胜负系于一把火与一阵风",
+    "玩家势力": "sun",
+    "内讧势力": "cao",
+    "内讧概率": 0.1,
+    "同盟": [
+      {
+        "id": "sunliu",
+        "name": "孙刘联军",
+        "members": [
+          "sun",
+          "liu"
+        ]
+      }
+    ],
+    "季风": {
+      "常态": "北风",
+      "风向": "东南风",
+      "旗标": "wait_wind",
+      "窗口": [
+        {
+          "from": 6,
+          "to": 6,
+          "p": 0.3
+        },
+        {
+          "from": 7,
+          "to": 7,
+          "p": 0.45
+        },
+        {
+          "from": 8,
+          "to": 8,
+          "p": 0.65
+        }
+      ],
+      "等风加成": 0.3,
+      "最迟回合": 8,
+      "止风回合": 10
+    },
+    "隐秘要地": {
+      "wulin": {
+        "flag": "huanggai_feint",
+        "why": "乌林水寨连舟为阵，船舰首尾相接，岸边弩箭如雨。须先定黄盖诈降之策，火船才进得去。"
+      }
+    },
+    "AI": {
+      "说明": "曹操挟八十万众临江，意在待孙权自降，不欲渡江浪战；北军不习水战，又逢疫病，故连舟为阵，只求相持。孙刘兵少，刘备与孙权虽同盟而各怀算盘。",
+      "factions": {
+        "cao": {
+          "进取": 0.45,
+          "性情": 0.3,
+          "劫粮": 0.45
+        },
+        "liu": {
+          "进取": 0.4,
+          "性情": 0.4,
+          "劫粮": 0.3
+        },
+        "sun": {
+          "进取": 0.62,
+          "性情": 0.3,
+          "劫粮": 0.45
+        }
+      },
+      "守拙": [
+        {
+          "faction": "cao",
+          "forbid": "攻城",
+          "至回合": 8,
+          "限攻": [
+            "chibi"
+          ],
+          "why": "曹操挟八十万众临江，意在待孙权自降，不与孙刘浪战于水上；北军又不习水战，故连舟为阵，只求相持。"
+        }
+      ]
+    },
+    "可扮演": [
+      {
+        "faction": "sun",
+        "fate": "胜",
+        "stance": "守",
+        "brief": "你手里五万人，对面二十万。江水是你的城墙，火是你的兵 —— 但这把火要等一个人、等一阵风。",
+        "难度": "难",
+        "难由": "五万对二十万，帐下多半人主张迎降 —— 先得说服自己人，才谈得上打外面那位"
+      },
+      {
+        "faction": "cao",
+        "fate": "败",
+        "stance": "攻",
+        "brief": "二十万，其中七万是刚降的荆州水军。船一晃，北兵就吐；营里已经开始咳。你要在疫病烧起来之前，把这场仗打完。",
+        "难度": "中",
+        "难由": "二十万对五万，纸面压倒；可新降的荆州水军不可靠、疫病已在营里、北兵上船就吐"
+      },
+      {
+        "faction": "liu",
+        "fate": "胜",
+        "stance": "援",
+        "brief": "你只剩两万人，屯在樊口。这一仗的主角不是你 —— 可打完之后，谁的地盘往谁那边挪，才是你要盯的事。",
+        "难度": "难",
+        "难由": "两万人，背后只有夏口，没有第二块地方可退 —— 联盟败了，先死的是你"
+      }
+    ],
+    "镜像整备": 1,
+    "镜像整备注": "大军初至，前 1 旬在途未集 —— 先定方略，再言攻城"
+  },
+  "factions": {
+    "cao": {
+      "id": "cao",
+      "name": "曹操",
+      "ruler": "曹操",
+      "color": "#4a7ba7",
+      "morale_base": 60,
+      "traits": {
+        "兵多": 1.25,
+        "水战": 0.9,
+        "挟天子": 1.05
+      }
+    },
+    "sun": {
+      "id": "sun",
+      "name": "孙权",
+      "ruler": "孙权",
+      "color": "#b03a2e",
+      "morale_base": 72,
+      "traits": {
+        "兵精": 1.1,
+        "水战": 1.2
+      }
+    },
+    "liu": {
+      "id": "liu",
+      "name": "刘备",
+      "ruler": "刘备",
+      "color": "#4f8a5b",
+      "morale_base": 68,
+      "traits": {
+        "水战": 1.05
+      }
+    }
+  },
+  "cities": {
+    "xu": {
+      "id": "xu",
+      "name": "许都",
+      "faction_id": "cao",
+      "x": 1,
+      "y": 1,
+      "wall": 90,
+      "farmland": 4,
+      "population": 150000,
+      "store": 900
+    },
+    "jiangling": {
+      "id": "jiangling",
+      "name": "江陵",
+      "faction_id": "cao",
+      "x": 3,
+      "y": 7,
+      "wall": 80,
+      "farmland": 4,
+      "population": 90000,
+      "store": 1600
+    },
+    "wulin": {
+      "id": "wulin",
+      "name": "乌林",
+      "faction_id": "cao",
+      "x": 8,
+      "y": 3,
+      "wall": 40,
+      "farmland": 1,
+      "population": 8000,
+      "store": 500,
+      "water": true
+    },
+    "hefei": {
+      "id": "hefei",
+      "name": "合肥",
+      "faction_id": "cao",
+      "x": 13,
+      "y": 3,
+      "wall": 75,
+      "farmland": 3,
+      "population": 60000,
+      "store": 600
+    },
+    "chibi": {
+      "id": "chibi",
+      "name": "赤壁",
+      "faction_id": "sun",
+      "x": 9,
+      "y": 8,
+      "wall": 35,
+      "farmland": 1,
+      "population": 12000,
+      "store": 200,
+      "water": true
+    },
+    "chaisang": {
+      "id": "chaisang",
+      "name": "柴桑",
+      "faction_id": "sun",
+      "x": 12,
+      "y": 11,
+      "wall": 60,
+      "farmland": 3,
+      "population": 80000,
+      "store": 500
+    },
+    "xiahou": {
+      "id": "xiahou",
+      "name": "夏口",
+      "faction_id": "liu",
+      "x": 5,
+      "y": 11,
+      "wall": 50,
+      "farmland": 2,
+      "population": 40000,
+      "store": 300
+    },
+    "fankou": {
+      "id": "fankou",
+      "name": "樊口",
+      "faction_id": "liu",
+      "x": 7,
+      "y": 12,
+      "wall": 25,
+      "farmland": 1,
+      "population": 15000,
+      "store": 120,
+      "water": true
+    }
+  },
+  "armies": {
+    "cao_main": {
+      "id": "cao_main",
+      "name": "曹操中军",
+      "faction_id": "cao",
+      "troops": 130000,
+      "morale": 62,
+      "food": 70,
+      "fatigue": 5,
+      "commander": "曹操",
+      "command": 88,
+      "state": "待命",
+      "location": "wulin"
+    },
+    "cao_navy": {
+      "id": "cao_navy",
+      "name": "荆州水军",
+      "faction_id": "cao",
+      "troops": 70000,
+      "morale": 48,
+      "food": 50,
+      "fatigue": 10,
+      "commander": "蔡瑁",
+      "command": 49,
+      "state": "防守",
+      "location": "wulin"
+    },
+    "cao_ren": {
+      "id": "cao_ren",
+      "name": "曹仁守江陵",
+      "faction_id": "cao",
+      "troops": 20000,
+      "morale": 65,
+      "food": 60,
+      "fatigue": 0,
+      "commander": "曹仁",
+      "command": 80,
+      "state": "防守",
+      "location": "jiangling"
+    },
+    "sun_main": {
+      "id": "sun_main",
+      "name": "周瑜水军",
+      "faction_id": "sun",
+      "troops": 30000,
+      "morale": 78,
+      "food": 50,
+      "fatigue": 0,
+      "commander": "周瑜",
+      "command": 92,
+      "state": "防守",
+      "location": "chibi"
+    },
+    "liu_main": {
+      "id": "liu_main",
+      "name": "刘备军",
+      "faction_id": "liu",
+      "troops": 10000,
+      "morale": 70,
+      "food": 30,
+      "fatigue": 15,
+      "commander": "刘备",
+      "command": 82,
+      "state": "防守",
+      "location": "fankou"
+    },
+    "liu_qi": {
+      "id": "liu_qi",
+      "name": "刘琦江夏兵",
+      "faction_id": "liu",
+      "troops": 10000,
+      "morale": 62,
+      "food": 30,
+      "fatigue": 0,
+      "commander": "刘琦",
+      "command": 58,
+      "state": "防守",
+      "location": "xiahou"
+    }
+  },
+  "supply": {
+    "cao": {
+      "stock": 3200,
+      "capacity": 9000,
+      "route": 0.9,
+      "hub": "jiangling"
+    },
+    "sun": {
+      "stock": 240,
+      "capacity": 1500,
+      "route": 0.95,
+      "hub": "chaisang"
+    },
+    "liu": {
+      "stock": 180,
+      "capacity": 900,
+      "route": 0.92,
+      "hub": "xiahou"
+    }
+  },
+  "script": {
+    "note": "史实骨架 + 有限分叉。historical=true 的选项是史书上的选择。火攻要旗标与风向两样齐全，缺一样就点不亮。",
+    "beats": [
+      {
+        "id": "jingzhou",
+        "turn": 1,
+        "title": "荆州之变",
+        "text": "八月刘表卒，蔡瑁、张允立刘琮。曹军未至，刘琮举州而降，荆州水军尽归曹操。刘备南走，至当阳长坂为曹军轻骑所破，弃妻子而走汉津，退屯樊口，几无所归。",
+        "options": [
+          {
+            "id": "ally",
+            "label": "与刘备并力，共拒曹操",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "lianjun"
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": 8
+              },
+              {
+                "type": "morale",
+                "faction": "sun",
+                "delta": 4
+              }
+            ],
+            "reply": "鲁肃往见刘备，诸葛亮随肃使吴。孙刘之好遂定——两家加起来，才够在江上摆开五万人。"
+          },
+          {
+            "id": "alone",
+            "label": "坐守江东，任刘备自去",
+            "historical": false,
+            "effects": [
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": -10
+              },
+              {
+                "type": "morale",
+                "faction": "sun",
+                "delta": -4
+              }
+            ],
+            "reply": "刘备若垮，曹操便不必分兵，可以与你一家在江上单独相见。"
+          }
+        ]
+      },
+      {
+        "id": "jueji",
+        "turn": 2,
+        "title": "孙权决计",
+        "text": "曹操遗孙权书：近者奉辞伐罪，旌麾南指，刘琮束手。今治水军八十万众，方与将军会猎于吴。张昭、顾雍皆劝迎之，鲁肃独不言。孙权起更衣，鲁肃追于宇下。",
+        "options": [
+          {
+            "id": "fight",
+            "label": "拔刀斫案，决计抗曹",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "zhuzhan"
+              },
+              {
+                "type": "morale",
+                "faction": "sun",
+                "delta": 10
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -3
+              }
+            ],
+            "reply": "权拔刀斫前奏案曰：诸将吏敢复有言当迎操者，与此案同。"
+          },
+          {
+            "id": "surrender",
+            "label": "遣使奉书，举众迎降",
+            "historical": false,
+            "effects": [
+              {
+                "type": "morale",
+                "faction": "sun",
+                "delta": -18
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": 8
+              },
+              {
+                "type": "supply",
+                "faction": "cao",
+                "delta": 200
+              }
+            ],
+            "reply": "此路一开，便没有赤壁这一战了。史书上的孙权，选的是前一条。"
+          }
+        ]
+      },
+      {
+        "id": "qingbing",
+        "turn": 3,
+        "title": "请兵三万",
+        "text": "周瑜自鄱阳还，谓孙权曰：瑜请得精兵三万人，进住夏口，保为将军破之。权曰：五万兵难卒合，已选三万人，船粮战具俱办。",
+        "options": [
+          {
+            "id": "three",
+            "label": "以三万精兵逆江而上",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "jingbing"
+              },
+              {
+                "type": "morale",
+                "faction": "sun",
+                "delta": 6
+              }
+            ],
+            "reply": "三万之众，逆江而进。周瑜说：操自送死，而可迎之邪。"
+          },
+          {
+            "id": "five",
+            "label": "再征五万，稳中求胜",
+            "historical": false,
+            "effects": [
+              {
+                "type": "troops",
+                "army": "sun_main",
+                "delta": 8000
+              },
+              {
+                "type": "supply",
+                "faction": "sun",
+                "delta": -80
+              },
+              {
+                "type": "morale",
+                "faction": "sun",
+                "delta": 2
+              }
+            ],
+            "reply": "兵多八千，粮少八十石。江上运粮比陆上更难——多一个人，就多一张嘴。"
+          }
+        ]
+      },
+      {
+        "id": "chuzhan",
+        "turn": 4,
+        "title": "赤壁初战",
+        "text": "两军遇于赤壁。时曹军中已有疾疫，初一交战，曹军不利，引次江北，周瑜等在南岸。",
+        "options": [
+          {
+            "id": "strike",
+            "label": "乘其疫病，急击挫锋",
+            "historical": true,
+            "effects": [
+              {
+                "type": "troops",
+                "army": "cao_main",
+                "delta": -8000
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -5
+              },
+              {
+                "type": "morale",
+                "faction": "sun",
+                "delta": 6
+              }
+            ],
+            "reply": "曹军新至，疫疠横行，一战而退屯江北。江上的第一仗，你赢了。"
+          },
+          {
+            "id": "hold",
+            "label": "固守南岸，待其自疲",
+            "historical": false,
+            "effects": [
+              {
+                "type": "morale",
+                "faction": "sun",
+                "delta": -3
+              },
+              {
+                "type": "troops",
+                "army": "cao_main",
+                "delta": -3000
+              }
+            ],
+            "reply": "你不出战，疫病也在替你做工，只是慢一些。"
+          }
+        ]
+      },
+      {
+        "id": "huanggai",
+        "turn": 5,
+        "title": "黄盖献策",
+        "text": "黄盖言于周瑜：今寇众我寡，难与持久。然观操军船舰首尾相接，可烧而走也。乃取蒙冲斗舰十艘，载燥荻枯柴，灌油其中，裹以帷幕，上建牙旗，先书报曹公，诈称欲降。",
+        "options": [
+          {
+            "id": "feint",
+            "label": "使黄盖诈降，约期举火",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "huanggai_feint"
+              },
+              {
+                "type": "morale",
+                "faction": "sun",
+                "delta": 6
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -4
+              }
+            ],
+            "reply": "降书既发，曹操信之不疑——他太需要一场不战的胜利了。火船自此可以进乌林水寨。"
+          },
+          {
+            "id": "front",
+            "label": "不用诈降，正面决战",
+            "historical": false,
+            "effects": [
+              {
+                "type": "morale",
+                "faction": "sun",
+                "delta": -8
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": 5
+              }
+            ],
+            "reply": "以五万之众当二十二万，还要从正面打过去——这不是勇，是不算。"
+          }
+        ]
+      },
+      {
+        "id": "houfeng",
+        "turn": 6,
+        "title": "决战之期",
+        "text": "冬至将至，江上连日北风。老卒言：此间冬至前后，必起东南风，只一昼夜。黄盖的火船已备，只等这一阵风。",
+        "options": [
+          {
+            "id": "wait",
+            "label": "再候数日，待东南风起",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "wait_wind"
+              },
+              {
+                "type": "supply",
+                "faction": "sun",
+                "delta": -50
+              },
+              {
+                "type": "morale",
+                "faction": "sun",
+                "delta": -2
+              }
+            ],
+            "reply": "多等一旬，粮少五十石；但火船若逆风，烧的是自己。这一旬，等的是天时。"
+          },
+          {
+            "id": "now",
+            "label": "不待风，即刻进兵",
+            "historical": false,
+            "effects": [
+              {
+                "type": "morale",
+                "faction": "sun",
+                "delta": -4
+              },
+              {
+                "type": "troops",
+                "army": "sun_main",
+                "delta": -2000
+              }
+            ],
+            "reply": "前锋逆风而进，被曹军水寨的弩箭压了回来。"
+          }
+        ]
+      },
+      {
+        "id": "wulin_fire",
+        "turn": 8,
+        "title": "乌林火起",
+        "text": "黄盖十舰已至中江，燥荻枯柴、油与帷幕俱备，后系走舸。曹军吏士皆延颈观望，指言盖降。江上风向未定——去北军二里许，只等这一声令下。",
+        "options": [
+          {
+            "id": "burn",
+            "label": "乘风纵火，直冲曹军水寨",
+            "historical": true,
+            "requires": {
+              "flag": "huanggai_feint",
+              "weather": [
+                "东南风"
+              ],
+              "why": "火船要顺风才进得去水寨：须先定黄盖诈降之策，且江上须起东南风"
+            },
+            "effects": [
+              {
+                "type": "troops",
+                "army": "cao_navy",
+                "delta": -66000
+              },
+              {
+                "type": "state",
+                "army": "cao_navy",
+                "state": "溃散",
+                "why": "连舟俱焚，水军尽没"
+              },
+              {
+                "type": "troops",
+                "army": "cao_main",
+                "delta": -52000
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -30
+              },
+              {
+                "type": "supply",
+                "faction": "cao",
+                "delta": -900
+              },
+              {
+                "type": "route",
+                "faction": "cao",
+                "delta": -0.55
+              },
+              {
+                "type": "store",
+                "city": "wulin",
+                "delta": -400
+              },
+              {
+                "type": "city",
+                "city": "wulin",
+                "faction": "sun"
+              },
+              {
+                "type": "morale",
+                "faction": "sun",
+                "delta": 12
+              },
+              {
+                "type": "flag",
+                "name": "wulin_fire"
+              }
+            ],
+            "reply": "火烈风猛，船往如箭，烧尽北船，延及岸上营落。顷之，烟炎张天，人马烧溺死者甚众。"
+          },
+          {
+            "id": "force",
+            "label": "风未起，强行举火",
+            "historical": false,
+            "requires": {
+              "weather": [
+                "北风"
+              ],
+              "why": "此刻江上不是北风 —— 火船顺风而下，不必再硬烧这一把"
+            },
+            "effects": [
+              {
+                "type": "troops",
+                "army": "sun_main",
+                "delta": -9000
+              },
+              {
+                "type": "morale",
+                "faction": "sun",
+                "delta": -14
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": 6
+              }
+            ],
+            "reply": "火船逆风倒卷，反烧南岸营栅。此谓不待天时。"
+          }
+        ]
+      },
+      {
+        "id": "huarong",
+        "turn": 9,
+        "title": "华容追击",
+        "text": "曹操引军从华容道步走，遇泥泞，道不通，天又大风，羸兵负草填之，骑乃得过，填者为人马所蹈藉，陷泥中，死者甚众。",
+        "options": [
+          {
+            "id": "chase",
+            "label": "水陆并进，追至南郡",
+            "historical": true,
+            "effects": [
+              {
+                "type": "troops",
+                "army": "cao_main",
+                "delta": -18000
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -10
+              },
+              {
+                "type": "morale",
+                "faction": "sun",
+                "delta": 4
+              }
+            ],
+            "reply": "刘备、周瑜水陆并进，追至南郡。操遂还北方，留曹仁守江陵。"
+          },
+          {
+            "id": "stop",
+            "label": "收兵不追，保全江东",
+            "historical": false,
+            "effects": [
+              {
+                "type": "morale",
+                "faction": "sun",
+                "delta": 2
+              },
+              {
+                "type": "supply",
+                "faction": "sun",
+                "delta": 30
+              }
+            ],
+            "reply": "曹操得以从容北还。江陵仍在曹仁之手，荆州的账，要再算几年。"
+          }
+        ]
+      }
+    ],
+    "mirror": {
+      "cao": [
+        {
+          "id": "m_jingzhou",
+          "turn": 1,
+          "title": "荆州水军",
+          "text": "蔡瑁、张允率荆州降军七万，请统水军。帐下有人说：此二人久在江东，与周瑜有旧。",
+          "options": [
+            {
+              "id": "cai",
+              "label": "以蔡瑁、张允统荆州水军",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": 4
+                },
+                {
+                  "type": "morale",
+                  "faction": "sun",
+                  "delta": -3
+                },
+                {
+                  "type": "flag",
+                  "name": "caishui"
+                }
+              ],
+              "reply": "二将练水军于江上，阵列渐整。周瑜在江南看着，只说了一句：此二人久居江东，谙习水战，须先除之。"
+            },
+            {
+              "id": "zi",
+              "label": "自领水军，不以舟师委降将",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": -4
+                },
+                {
+                  "type": "troops",
+                  "army": "cao_navy",
+                  "delta": -3000
+                },
+                {
+                  "type": "flag",
+                  "name": "zishui"
+                }
+              ],
+              "reply": "北人不习水，船一摇就吐。你站在船头吐了三天 —— 但至少这支船队，每一道命令都听你的。"
+            },
+            {
+              "id": "bu",
+              "label": "弃舟登陆，以步骑压境",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "route",
+                  "faction": "cao",
+                  "delta": -0.1
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": 3
+                },
+                {
+                  "type": "flag",
+                  "name": "lubu"
+                }
+              ],
+              "reply": "二十万人上了岸，江边一排排空船。周瑜的水军忽然没了对手 —— 可你的粮，要从岸上运。"
+            }
+          ]
+        },
+        {
+          "id": "m_chuzhan",
+          "turn": 2,
+          "title": "初战不利",
+          "text": "两军初战，曹军小却。军中已起疫病，士卒多病。有人劝：连舟以安军心。",
+          "options": [
+            {
+              "id": "lianzhou",
+              "label": "连舟以安军心，待疫止再战",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "cao_main",
+                  "delta": -8000
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": -5
+                },
+                {
+                  "type": "flag",
+                  "name": "lianzhou"
+                }
+              ],
+              "reply": "船连着船，人在上面走如平地。军心是稳了 —— 周瑜在江南看着那片连成一片的灯火，等的就是这个。"
+            },
+            {
+              "id": "qiang",
+              "label": "顶着疫病强攻南岸",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "cao_main",
+                  "delta": -15000
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": -10
+                },
+                {
+                  "type": "morale",
+                  "faction": "sun",
+                  "delta": 6
+                }
+              ],
+              "reply": "病卒被驱上船，还没接战就倒了一半。周瑜没有追 —— 他知道，你会再来。"
+            },
+            {
+              "id": "beitun",
+              "label": "退守江北，待疫止再战",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "supply",
+                  "faction": "cao",
+                  "delta": -200
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": -2
+                },
+                {
+                  "type": "flag",
+                  "name": "beitun"
+                }
+              ],
+              "reply": "二十万人退到江北过冬。疫病会过去 —— 但粮不会自己长出来，而周瑜的水军，还在江上。"
+            }
+          ]
+        },
+        {
+          "id": "m_huanggai",
+          "turn": 4,
+          "title": "黄盖诈降",
+          "text": "黄盖遣人送书，说江东老将，愿以部曲来降，约期举火为号。",
+          "options": [
+            {
+              "id": "xin",
+              "label": "信其降，约期受之",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": -3
+                },
+                {
+                  "type": "flag",
+                  "name": "zhongji"
+                }
+              ],
+              "reply": "降书写得很恳切，连黄盖的印都盖了。你把接应的船都调开，腾出一片水面等他来。"
+            },
+            {
+              "id": "cha",
+              "label": "察其诈，拘其来使",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": 4
+                },
+                {
+                  "type": "morale",
+                  "faction": "sun",
+                  "delta": -8
+                },
+                {
+                  "type": "troops",
+                  "army": "sun_main",
+                  "delta": -1000
+                }
+              ],
+              "reply": "来使被押下去。江南安静了三天 —— 那种安静，是计谋被看破之后的安静。"
+            },
+            {
+              "id": "fensan",
+              "label": "受其降，而分其船、散其众",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "sun",
+                  "delta": -4
+                },
+                {
+                  "type": "flag",
+                  "name": "fensan"
+                }
+              ],
+              "reply": "降可以受，船要分开，人要打散。黄盖来了 —— 可他带来的船，一艘也挨不着你的大营。"
+            }
+          ]
+        },
+        {
+          "id": "m_wulin",
+          "turn": 6,
+          "title": "乌林火起",
+          "text": "东南风起。江上一排火船，顺风而来。",
+          "options": [
+            {
+              "id": "bulian",
+              "label": "连舟不解，待风自止",
+              "historical": true,
+              "requires": {
+                "flag": "lianzhou",
+                "why": "船未连舟，火船撞进来也烧不成一片"
+              },
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "cao_navy",
+                  "delta": -66000
+                },
+                {
+                  "type": "state",
+                  "army": "cao_navy",
+                  "state": "溃散",
+                  "why": "连舟俱焚，水军尽没"
+                },
+                {
+                  "type": "troops",
+                  "army": "cao_main",
+                  "delta": -52000
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": -30
+                },
+                {
+                  "type": "supply",
+                  "faction": "cao",
+                  "delta": -900
+                },
+                {
+                  "type": "route",
+                  "faction": "cao",
+                  "delta": -0.3
+                }
+              ],
+              "reply": "火从第一艘船烧到最后一艘，只用了半个时辰。二十万人，是被一条铁索串在一起烧的。"
+            },
+            {
+              "id": "jie",
+              "label": "急解连舟，散泊各岸",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "cao_navy",
+                  "delta": -12000
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": -6
+                },
+                {
+                  "type": "troops",
+                  "army": "sun_main",
+                  "delta": -3000
+                }
+              ],
+              "reply": "火船撞进来的时候，你的船已经散开了。烧了三百艘 —— 剩下的，还在水上。"
+            },
+            {
+              "id": "lu",
+              "label": "弃船走陆，自华容道退",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "cao_navy",
+                  "delta": -30000
+                },
+                {
+                  "type": "state",
+                  "army": "cao_navy",
+                  "state": "溃散",
+                  "why": "弃舟登陆，水军散去"
+                },
+                {
+                  "type": "troops",
+                  "army": "cao_main",
+                  "delta": -18000
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": -12
+                },
+                {
+                  "type": "supply",
+                  "faction": "cao",
+                  "delta": -400
+                }
+              ],
+              "reply": "船不要了，人往陆上走。华容的泥没过膝盖，但至少没有火。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

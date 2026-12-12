@@ -1,0 +1,18 @@
+# 只提交源码与素材，不提交运行产物
+
+__pycache__/
+*.pyc
+
+# 个人存档与设置（每个人自己玩出来的，不该进仓库）
+data/saves/
+data/progress.json
+data/settings.json
+
+# 自检生成的验收截图
+assets/*.png
+
+# 开发期调试用的浏览器缓存目录
+assets/_*/
+
+# 一次性调试探针（浏览器抓包用），与游戏无关
+tools/_cdp_*.py

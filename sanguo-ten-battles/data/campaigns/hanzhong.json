@@ -1,0 +1,1235 @@
+{
+  "id": "hanzhong",
+  "name": "汉中之战",
+  "year": 219,
+  "max_turn": 12,
+  "intro": "刘备南渡沔水，营于定军山；曹操自长安出斜谷，十五万众压汉中。汉中的粮要从八百里秦岭运来——这一仗比的不是谁更能打，是谁先把饭吃光。",
+  "terrain": "汉中",
+  "weather": "晴",
+  "prologue": {
+    "kicker": "汉 建 安 二 十 四 年 · 公 元 二 一 九 年",
+    "lead": "建安二十年，曹操征张鲁，汉中入其手。四年后刘备来取。曹操十五万众自长安出斜谷，粮车翻秦岭而至，一石粮运到汉中要费三石；刘备十万人在自家门口，粮从成都、葭萌顺流北上。两军夹沔水而峙，谁也没法一口吃掉谁——所以这一仗，先断的是粮。",
+    "timeline": [
+      {
+        "when": "建安二十年（215）",
+        "what": "曹操西征张鲁，张鲁出降，汉中归曹。蜀中一日数惊，刘备方在荆州，闻之几欲还救。"
+      },
+      {
+        "when": "建安二十年 · 秋",
+        "what": "曹操不因汉中之势图蜀，留夏侯渊、张郃屯守，身遽北还。临行徙汉中民数万户以实长安、三辅——他带走的是人，留下的是一座空仓。"
+      },
+      {
+        "when": "建安二十二年（217）",
+        "what": "法正说刘备：曹操一举而降张鲁，定汉中，不因此势以图巴蜀，而留夏侯渊、张郃屯守，身遽北还，此非其智不逮而力不足也，必将内有忧逼故耳。今策渊、郃才略，不胜国之将帅，举众往讨，则必可克。"
+      },
+      {
+        "when": "建安二十三年（218）",
+        "what": "刘备进兵汉中，屯于阳平关，与夏侯渊、张郃相拒。益州震动，男子当战，女子当运，蜀中为之疲敝——主军的粮也不是白来的，只是比客军近。"
+      },
+      {
+        "when": "建安二十四年 · 正月",
+        "what": "刘备自阳平南渡沔水，缘山稍前，于定军山势作营。夏侯渊来争。定军山不高，但它俯着阳平关的粮道。"
+      },
+      {
+        "when": "建安二十四年 · 三月",
+        "what": "曹操自长安出斜谷，军遮要以临汉中。刘备曰：曹公虽来，无能为也，我必有汉川矣。乃敛众拒险，终不交锋。"
+      }
+    ],
+    "stake": "汉中是益州的门。曹得汉中，则蜀中无一日安；刘得汉中，则成都可以高枕。可这一仗谁都打不动谁——十五万人吃不下的山，十万人也守不满，胜负拖到最后，系在秦岭那条粮道上。",
+    "order": "你执刘备。汉中十万：你与本部五万五，黄忠二万，赵云万五，马超一万。夏侯渊三万守阳平，张郃二万五屯马鸣阁，徐晃万五在下辨，曹操中军八万自长安来。"
+  },
+  "history": {
+    "title": "汉中始末",
+    "lead": "建安二十四年，刘备取汉中，自称汉中王。这一仗打了将近两年，阵前只赢过一次，赢的那一次就定了全局。",
+    "chapters": [
+      {
+        "when": "建安二十年 · 秋",
+        "title": "得地不得民",
+        "text": "曹操征张鲁，张鲁封府库而降。汉中入曹，蜀中震恐。可曹操没有乘势入蜀——他说：人苦不知足，既得陇，复望蜀乎。留夏侯渊、张郃屯守，自己带兵北还。临行，他把汉中民数万户迁到长安、三辅。这一手比留兵更狠：汉中从此是一座有城无人的空仓，谁占汉中，谁的粮就得从外面运。四年后刘备来攻，攻的正是这座空仓。"
+      },
+      {
+        "when": "建安二十二年 · 冬",
+        "title": "法正之谋",
+        "text": "法正说刘备取汉中，理由不是地利，是人事：夏侯渊、张郃的才略，当不住刘备麾下的将帅。他算得很准——曹操北还，是因为后方有忧，不是因为他不想守汉中。刘备听了。这一句劝，把益州的门户和曹操的一块心病，一起押了上去。"
+      },
+      {
+        "when": "建安二十三年 · 春",
+        "title": "男子当战",
+        "text": "刘备进兵汉中，屯阳平关，与夏侯渊、张郃相拒。益州震动，诸葛亮在成都发兵不止，杨洪说：汉中则益州咽喉，存亡之机会，若无汉中则无蜀矣。于是男子当战，女子当运——十万人吃在前线，粮从成都、葭萌一程一程往北倒。主军的粮也不便宜，只是比客军近八百里。"
+      },
+      {
+        "when": "建安二十三年 · 冬",
+        "title": "偏师受挫",
+        "text": "刘备遣吴兰、雷铜入武都，欲绝曹军归路，为曹洪、曹休所破，吴兰死。这条偏师走得远、回不来，等于把兵送去给别人打。阳平关正面仍攻不动：南北二山对峙，仰攻者无不败。一年下来，刘备损了兵，一寸地也没多。"
+      },
+      {
+        "when": "建安二十四年 · 正月",
+        "title": "南渡沔水",
+        "text": "刘备不再打关，改走山。自阳平南渡沔水，缘山稍前，于定军山势作营。这一步绕开了阳平关的正面，把营盘扎到了夏侯渊的侧后——定军山不高，可它俯着阳平关的粮道。夏侯渊不能不管，于是率兵来争。攻守之势，在这里掉了个头。"
+      },
+      {
+        "when": "建安二十四年 · 正月",
+        "title": "定军山",
+        "text": "刘备夜烧曹军鹿角。夏侯渊使张郃守东围，自将轻兵护南围。刘备攻张郃，张郃不利；夏侯渊分所将兵半助张郃。法正曰：可击矣。刘备命黄忠乘高鼓噪攻之——金鼓振天，欢声动谷，一战斩夏侯渊及益州刺史赵颙。曹军失帅，三军夺气。这一刀不是砍在阵前的，是砍在调度上的：夏侯渊把兵分给了张郃，自己身边就空了。"
+      },
+      {
+        "when": "建安二十四年 · 三月",
+        "title": "曹公虽来",
+        "text": "曹操自长安出斜谷，军遮要以临汉中。刘备敛众拒险，终不交锋——他不再打，只守着山。曹军运粮北山下，黄忠往取，过期不还；赵云将数十骑出营视之，遇曹操大军，且斗且却。还营，更大开门，偃旗息鼓。曹操疑有伏，引去；赵云擂鼓震天，以劲弩射之，曹军惊骇，自相蹂践，堕汉水死者甚多。刘备明日自来视之，曰：子龙一身都是胆也。"
+      },
+      {
+        "when": "建安二十四年 · 五月",
+        "title": "鸡肋",
+        "text": "曹操与刘备相守积月，欲战不得，欲退不忍。出教唯曰「鸡肋」而已，外曹莫能晓。杨修曰：夫鸡肋，食之则无所得，弃之则如可惜，公归计决矣。曹操遂还长安。刘备遂有汉中，遣刘封、孟达取上庸，进位上汉中王。曹操闻之，曰：吾固知玄德不办有此，必为人所教也。"
+      }
+    ],
+    "aftermath": "汉中之战，刘备阵前只赢过一次——定军山那一战。其余十几个月，他都在守山、运粮、不出战。曹操十五万人不是被打退的，是被秦岭那条粮道磨退的：一石粮运到汉中要费三石，守一个月就是三万石。这一仗真正的教训是：客军守不住的地方，主军才拿得下；山再险，也险不过八百里运粮路。"
+  },
+  "rules": {
+    "粮草权重": 1.9,
+    "关键点": "dingjun",
+    "地名注": "阳平关在沔水之北，南北二山对峙；定军山在沔水之南，俯着阳平的粮道；南郑是汉中的治所，曹操的粮仓在那儿",
+    "史实约束": "刘备南渡沔水据定军山，黄忠斩夏侯渊；曹操自长安来，刘备敛众拒险终不交锋，曹军粮尽乃退",
+    "玩家势力": "liu",
+    "内讧势力": "cao",
+    "内讧概率": 0.06,
+    "隐秘要地": {
+      "yangping": {
+        "flag": "jujun",
+        "why": "阳平关南北二山对峙，仰攻者无不败。须先据定军山，自高而下，这关才打得动。"
+      }
+    },
+    "AI": {
+      "说明": "曹操自长安来，十五万众压汉中，志在逼刘备退出汉中；然秦岭运粮艰难，利在速战，不利久持。刘备据险不战，曹操求战不得，只能耗。",
+      "factions": {
+        "cao": {
+          "进取": 0.45,
+          "性情": 0.25,
+          "劫粮": 0.3
+        },
+        "liu": {
+          "进取": 0.58,
+          "性情": 0.3,
+          "劫粮": 0.45
+        }
+      },
+      "守拙": [
+        {
+          "faction": "cao",
+          "forbid": "攻城",
+          "至回合": 12,
+          "限攻": [
+            "mianyang",
+            "jiameng"
+          ],
+          "why": "曹操军遮要以临汉中，意在逼刘备自退，不与交锋。秦岭运粮一石费三石，他要的是刘备先撑不住，不是自己先去攻山。"
+        },
+        {
+          "faction": "liu",
+          "forbid": "攻城",
+          "至回合": 6,
+          "why": "刘备先争定军山、阳平诸险，逐点推进，不肯越过诸险直扑南郑。"
+        }
+      ]
+    },
+    "可扮演": [
+      {
+        "faction": "liu",
+        "fate": "胜",
+        "stance": "攻",
+        "brief": "你带五万五千人进汉中。曹操有八万在后方，可他的粮要从长安翻山来 —— 这一仗比的不是兵，是谁先饿。",
+        "难度": "难",
+        "难由": "益州全力才凑出这支兵，粮要从成都翻山运到定军山（男子当运、女子当运）—— 时间不在你这边"
+      },
+      {
+        "faction": "cao",
+        "fate": "败",
+        "stance": "守",
+        "brief": "汉中在你手里，可守它的兵分在三处。夏侯渊在阳平，张郃在马鸣阁，徐晃在下辨 —— 刘备等的就是你把他们分开。",
+        "难度": "中",
+        "难由": "兵多、守的是阳平天险，可粮从长安翻秦岭一天一天在亏 —— 鸡肋就是这个意思"
+      }
+    ],
+    "镜像整备": 1,
+    "镜像整备注": "大军初至，前 1 旬在途未集 —— 先定方略，再言攻城"
+  },
+  "factions": {
+    "liu": {
+      "id": "liu",
+      "name": "刘备",
+      "ruler": "刘备",
+      "color": "#4f8a5b",
+      "morale_base": 68,
+      "traits": {
+        "兵精": 1.06,
+        "据险": 1.18
+      }
+    },
+    "cao": {
+      "id": "cao",
+      "name": "曹操",
+      "ruler": "曹操",
+      "color": "#4a7ba7",
+      "morale_base": 68,
+      "traits": {
+        "兵多": 1.18,
+        "据险": 1.06
+      }
+    }
+  },
+  "cities": {
+    "chengdu": {
+      "id": "chengdu",
+      "name": "成都",
+      "faction_id": "liu",
+      "x": 1,
+      "y": 12,
+      "wall": 90,
+      "farmland": 4,
+      "population": 120000,
+      "store": 1500
+    },
+    "jiameng": {
+      "id": "jiameng",
+      "name": "葭萌",
+      "faction_id": "liu",
+      "x": 2,
+      "y": 6,
+      "wall": 70,
+      "farmland": 2,
+      "population": 30000,
+      "store": 300
+    },
+    "mianyang": {
+      "id": "mianyang",
+      "name": "沔阳",
+      "faction_id": "liu",
+      "x": 6,
+      "y": 10,
+      "wall": 50,
+      "farmland": 2,
+      "population": 20000,
+      "store": 120
+    },
+    "dingjun": {
+      "id": "dingjun",
+      "name": "定军山",
+      "faction_id": "cao",
+      "x": 9,
+      "y": 7,
+      "wall": 55,
+      "farmland": 0,
+      "terrain": "关",
+      "population": 3000,
+      "store": 0
+    },
+    "yangping": {
+      "id": "yangping",
+      "name": "阳平关",
+      "faction_id": "cao",
+      "x": 4,
+      "y": 3,
+      "wall": 85,
+      "farmland": 0,
+      "terrain": "关",
+      "population": 5000,
+      "store": 120
+    },
+    "nanzheng": {
+      "id": "nanzheng",
+      "name": "南郑",
+      "faction_id": "cao",
+      "x": 11,
+      "y": 2,
+      "wall": 90,
+      "farmland": 3,
+      "population": 60000,
+      "store": 400
+    },
+    "maming": {
+      "id": "maming",
+      "name": "马鸣阁",
+      "faction_id": "cao",
+      "x": 13,
+      "y": 7,
+      "wall": 75,
+      "farmland": 0,
+      "terrain": "关",
+      "population": 4000,
+      "store": 60
+    },
+    "xiabian": {
+      "id": "xiabian",
+      "name": "下辨",
+      "faction_id": "cao",
+      "x": 10,
+      "y": 11,
+      "wall": 60,
+      "farmland": 1,
+      "population": 15000,
+      "store": 90
+    }
+  },
+  "armies": {
+    "liu_main": {
+      "id": "liu_main",
+      "name": "刘备中军",
+      "faction_id": "liu",
+      "troops": 55000,
+      "morale": 68,
+      "food": 35,
+      "fatigue": 0,
+      "commander": "刘备",
+      "command": 82,
+      "state": "防守",
+      "location": "mianyang"
+    },
+    "huang_zhong": {
+      "id": "huang_zhong",
+      "name": "黄忠部",
+      "faction_id": "liu",
+      "troops": 20000,
+      "morale": 84,
+      "food": 30,
+      "fatigue": 0,
+      "commander": "黄忠",
+      "command": 90,
+      "state": "防守",
+      "location": "mianyang"
+    },
+    "zhao_yun": {
+      "id": "zhao_yun",
+      "name": "赵云部",
+      "faction_id": "liu",
+      "troops": 15000,
+      "morale": 86,
+      "food": 30,
+      "fatigue": 0,
+      "commander": "赵云",
+      "command": 91,
+      "state": "防守",
+      "location": "jiameng"
+    },
+    "ma_chao": {
+      "id": "ma_chao",
+      "name": "马超部",
+      "faction_id": "liu",
+      "troops": 10000,
+      "morale": 72,
+      "food": 25,
+      "fatigue": 0,
+      "commander": "马超",
+      "command": 88,
+      "state": "防守",
+      "location": "jiameng"
+    },
+    "xiahou_yuan": {
+      "id": "xiahou_yuan",
+      "name": "夏侯渊部",
+      "faction_id": "cao",
+      "troops": 30000,
+      "morale": 72,
+      "food": 30,
+      "fatigue": 0,
+      "commander": "夏侯渊",
+      "command": 84,
+      "state": "防守",
+      "location": "yangping"
+    },
+    "zhang_he": {
+      "id": "zhang_he",
+      "name": "张郃部",
+      "faction_id": "cao",
+      "troops": 25000,
+      "morale": 76,
+      "food": 30,
+      "fatigue": 0,
+      "commander": "张郃",
+      "command": 86,
+      "state": "防守",
+      "location": "maming"
+    },
+    "xu_huang": {
+      "id": "xu_huang",
+      "name": "徐晃部",
+      "faction_id": "cao",
+      "troops": 15000,
+      "morale": 74,
+      "food": 25,
+      "fatigue": 0,
+      "commander": "徐晃",
+      "command": 86,
+      "state": "防守",
+      "location": "xiabian"
+    },
+    "cao_main": {
+      "id": "cao_main",
+      "name": "曹操中军",
+      "faction_id": "cao",
+      "troops": 80000,
+      "morale": 70,
+      "food": 40,
+      "fatigue": 0,
+      "commander": "曹操",
+      "command": 88,
+      "state": "防守",
+      "location": "nanzheng"
+    }
+  },
+  "supply": {
+    "liu": {
+      "stock": 1200,
+      "capacity": 3000,
+      "route": 0.95,
+      "hub": "chengdu"
+    },
+    "cao": {
+      "stock": 2400,
+      "capacity": 5000,
+      "route": 0.9,
+      "hub": "nanzheng"
+    }
+  },
+  "script": {
+    "note": "史实骨架 + 有限分叉。historical=true 的选项是史书上的选择。",
+    "beats": [
+      {
+        "id": "jinbing",
+        "turn": 1,
+        "title": "进兵汉中",
+        "text": "法正说：曹操一举而降张鲁，定汉中，不因此势以图巴蜀，而留夏侯渊、张郃屯守，身遽北还——此非其智不逮而力不足也，必将内有忧逼故耳。今策渊、郃才略，不胜国之将帅，举众往讨，则必可克。成都的粮仓已经打开，诸葛亮在算这一仗要吃多少。",
+        "options": [
+          {
+            "id": "jinbing",
+            "label": "从法正之谋，举众往讨",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "jinbing"
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": 6
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -3
+              }
+            ],
+            "reply": "备从之。益州震动，男子当战，女子当运——主军的粮也不是白来的，只是比客军近八百里。"
+          },
+          {
+            "id": "shouyi",
+            "label": "按兵不动，先固益州",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "shouyi"
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": -10
+              },
+              {
+                "type": "supply",
+                "faction": "cao",
+                "delta": 200
+              }
+            ],
+            "reply": "汉中久不入版图，益州门户终是缺一块。曹操多得一旬转运，山那边的粮车又上来一批。"
+          }
+        ]
+      },
+      {
+        "id": "piangshi",
+        "turn": 2,
+        "title": "偏师",
+        "text": "阳平关正面攻不动：南北二山对峙，仰攻者无不败。诸将请遣一支偏师入武都，绕到曹军背后断其归路。这条路远，走出去就回不来。",
+        "options": [
+          {
+            "id": "wudou",
+            "label": "遣吴兰、雷铜入武都，绝其归路",
+            "historical": true,
+            "requires": {
+              "flag": "jinbing",
+              "why": "未进兵汉中，偏师无所依"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "wudou"
+              },
+              {
+                "type": "troops",
+                "army": "ma_chao",
+                "delta": -3000
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": -6
+              }
+            ],
+            "reply": "吴兰、雷铜为曹洪、曹休所破，吴兰死。偏师走得远、回不来，等于把兵送去给别人打。"
+          },
+          {
+            "id": "dunbing",
+            "label": "不分兵，专意阳平",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "dunbing"
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": 2
+              }
+            ],
+            "reply": "兵不分则力专。只是阳平关还在那里，山还是那两座山。"
+          }
+        ]
+      },
+      {
+        "id": "nandu",
+        "turn": 3,
+        "title": "南渡沔水",
+        "text": "打了一年，阳平关一寸未动。法正指着地图南边：定军山不高，可它俯着阳平的粮道。夏侯渊不能不管。",
+        "options": [
+          {
+            "id": "nandu",
+            "label": "自阳平南渡沔水，于定军山势作营",
+            "historical": true,
+            "requires": {
+              "flag": "jinbing",
+              "why": "未进兵汉中，无从南渡"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "nandu"
+              },
+              {
+                "type": "flag",
+                "name": "jujun"
+              },
+              {
+                "type": "city",
+                "city": "dingjun",
+                "faction": "liu"
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": 10
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -5
+              }
+            ],
+            "reply": "缘山稍前，营于定军山。这一步绕开了关的正面，把营盘扎到了夏侯渊的侧后——攻守之势，在这里掉了个头。"
+          },
+          {
+            "id": "qiujian",
+            "label": "分兵取马鸣阁，先断其粮道",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "qiujian"
+              },
+              {
+                "type": "troops",
+                "army": "xu_huang",
+                "delta": -4000
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -6
+              },
+              {
+                "type": "route",
+                "faction": "cao",
+                "delta": -0.08
+              }
+            ],
+            "reply": "马鸣阁道险，徐晃据之，折了四千人只撕开一道口子。粮道紧了一分，可关还在别人手里。"
+          }
+        ]
+      },
+      {
+        "id": "zhengshan",
+        "turn": 4,
+        "title": "夏侯渊来争",
+        "text": "夏侯渊不能不管。他自阳平率兵来争定军山，旗鼓相望。山上扎营的人，第一次看见敌人从下面往上爬。",
+        "options": [
+          {
+            "id": "zhengshan",
+            "label": "据山不动，待其仰攻",
+            "historical": true,
+            "requires": {
+              "flag": "nandu",
+              "why": "未据定军山，无山可据"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "zhengshan"
+              },
+              {
+                "type": "troops",
+                "army": "xiahou_yuan",
+                "delta": -3000
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -4
+              }
+            ],
+            "reply": "仰攻者无不败。夏侯渊攻了一旬，丢下三千人，退回山下扎营——他不肯走，因为粮道在这座山脚下。"
+          },
+          {
+            "id": "bizhan",
+            "label": "闭营不出，任其挑战",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "bizhan"
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": -8
+              },
+              {
+                "type": "troops",
+                "army": "liu_main",
+                "delta": -1500
+              }
+            ],
+            "reply": "营门不开，士气却在往下掉。山下的人骂了一个月，山上的人听见了。"
+          }
+        ]
+      },
+      {
+        "id": "lujiao",
+        "turn": 5,
+        "title": "鹿角",
+        "text": "夏侯渊在山下立围，外围遍插鹿角。法正说：张郃守东围，夏侯渊守南围——打东围，他必分兵去救；他一分兵，南围就空了。",
+        "options": [
+          {
+            "id": "lujiao",
+            "label": "夜烧鹿角，分军攻张郃东围",
+            "historical": true,
+            "requires": {
+              "flag": "zhengshan",
+              "why": "未曾与夏侯渊接战，尚不知其围垒虚实"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "lujiao"
+              },
+              {
+                "type": "troops",
+                "army": "zhang_he",
+                "delta": -4000
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -6
+              }
+            ],
+            "reply": "张郃东围不利，遣使告急。夏侯渊分所将兵半助张郃——他把兵分出去了，自己身边就空了。"
+          },
+          {
+            "id": "qiangong",
+            "label": "全军强攻阳平关",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "qiangong"
+              },
+              {
+                "type": "troops",
+                "army": "liu_main",
+                "delta": -8000
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": -12
+              }
+            ],
+            "reply": "仰攻阳平，死伤枕藉，关上的旗一动没动。这是用十万人去撞两座山。"
+          }
+        ]
+      },
+      {
+        "id": "dingjun",
+        "turn": 6,
+        "title": "定军山",
+        "text": "夏侯渊把一半兵分给了张郃。法正望着山下的南围，说了三个字：可击矣。",
+        "options": [
+          {
+            "id": "huangzhong",
+            "label": "命黄忠乘高鼓噪而下，直取南围",
+            "historical": true,
+            "requires": {
+              "flag": "lujiao",
+              "why": "夏侯渊尚未分兵，南围不空，此时下山是硬碰"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "zhanyuan"
+              },
+              {
+                "type": "troops",
+                "army": "xiahou_yuan",
+                "delta": -27000
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -22
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": 14
+              },
+              {
+                "type": "flag",
+                "name": "sheng"
+              }
+            ],
+            "reply": "金鼓振天，欢声动谷，一战斩夏侯渊及益州刺史赵颙。曹军失帅，三军夺气——这一刀不是砍在阵前的，是砍在调度上的。"
+          },
+          {
+            "id": "qubei",
+            "label": "遣黄忠、赵云往取北山之粮",
+            "historical": false,
+            "effects": [
+              {
+                "type": "troops",
+                "army": "liu_main",
+                "delta": -4000
+              },
+              {
+                "type": "flag",
+                "name": "qubei"
+              },
+              {
+                "type": "flag",
+                "name": "duizhi"
+              },
+              {
+                "type": "route",
+                "faction": "cao",
+                "delta": -0.3
+              },
+              {
+                "type": "supply",
+                "faction": "cao",
+                "delta": -800
+              },
+              {
+                "type": "store",
+                "city": "nanzheng",
+                "delta": -400
+              },
+              {
+                "type": "troops",
+                "army": "zhao_yun",
+                "delta": -5000
+              },
+              {
+                "type": "flag",
+                "name": "sheng"
+              },
+              {
+                "type": "supply",
+                "faction": "liu",
+                "delta": -300
+              }
+            ],
+            "reply": "曹军的粮屯在北山下。烧了一夜，米烧成炭——十五万人明天吃什么，是曹操自己的事。只是黄忠被围了一日，赵云数十骑冲进去接他，五千人没能全回来。",
+            "requires": {
+              "flag": "nandu",
+              "why": "未据定军山，出营取粮的路远而无险可依，去了就是送"
+            }
+          },
+          {
+            "id": "xuji",
+            "label": "对峙不攻，待其粮尽",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "xuji"
+              },
+              {
+                "type": "flag",
+                "name": "duizhi"
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": 4
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": -8
+              }
+            ],
+            "reply": "山上的人等，山下的人也等。可山下的人等的是援兵，山上的人等的是对方先饿。"
+          }
+        ]
+      },
+      {
+        "id": "caogong",
+        "turn": 7,
+        "title": "曹公虽来",
+        "text": "曹操自长安出斜谷，军遮要以临汉中。十五万众的旗盖出现在山下。诸将问：打不打。",
+        "options": [
+          {
+            "id": "jianbi",
+            "label": "敛众拒险，终不交锋",
+            "historical": true,
+            "requires": {
+              "flag": "sheng",
+              "why": "未曾占得上风，此时敛众只是退，不是拒险"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "jianbi"
+              },
+              {
+                "type": "flag",
+                "name": "duizhi"
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": 10
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -10
+              }
+            ],
+            "reply": "备曰：曹公虽来，无能为也，我必有汉川矣。乃敛众拒险，终不交锋——他不打，只守着山。"
+          },
+          {
+            "id": "yingzhan",
+            "label": "下山与曹操决战",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "yingzhan"
+              },
+              {
+                "type": "troops",
+                "army": "liu_main",
+                "delta": -14000
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": -14
+              }
+            ],
+            "reply": "以十万当十五万，还是在山下仰攻。曹操要的就是这一战。"
+          }
+        ]
+      },
+      {
+        "id": "kongying",
+        "turn": 8,
+        "title": "空营计",
+        "text": "曹军运粮于北山下，黄忠往取，过期不还。赵云将数十骑出营视之，正遇曹操大军。",
+        "options": [
+          {
+            "id": "kongying",
+            "label": "开门偃旗，擂鼓以劲弩射之",
+            "historical": true,
+            "requires": {
+              "flag": "jianbi",
+              "why": "营中未曾敛众拒险，此时大开营门，就是真的一座空营"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "kongying"
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -14
+              },
+              {
+                "type": "troops",
+                "army": "cao_main",
+                "delta": -6000
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": 8
+              },
+              {
+                "type": "route",
+                "faction": "cao",
+                "delta": -0.05
+              }
+            ],
+            "reply": "更大开门，偃旗息鼓。曹操疑有伏，引去；赵云擂鼓震天，以劲弩射之，曹军惊骇，自相蹂践，堕汉水死者甚多。刘备明日自来视之，曰：子龙一身都是胆也。"
+          },
+          {
+            "id": "chuzhan",
+            "label": "出营迎战，护黄忠回营",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "chuzhan"
+              },
+              {
+                "type": "troops",
+                "army": "zhao_yun",
+                "delta": -5000
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": -10
+              }
+            ],
+            "reply": "数十骑冲十五万，救得回黄忠，救不回那五千人。"
+          }
+        ]
+      },
+      {
+        "id": "jilei",
+        "turn": 9,
+        "title": "鸡肋",
+        "text": "相守积月，曹操欲战不得，欲退不忍。军中忽传一令，只有两个字：鸡肋。",
+        "options": [
+          {
+            "id": "tuibing",
+            "label": "按兵不动，任其自退",
+            "historical": true,
+            "requires": {
+              "flag": "kongying",
+              "why": "未曾挫其锐气，曹操不会退"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "tuibing"
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -26
+              },
+              {
+                "type": "troops",
+                "army": "cao_main",
+                "delta": -10000
+              }
+            ],
+            "reply": "杨修曰：夫鸡肋，食之则无所得，弃之则如可惜，公归计决矣。曹操遂还长安。刘备遂有汉中。"
+          },
+          {
+            "id": "zhui",
+            "label": "趁其退兵，全军追击",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "zhui"
+              },
+              {
+                "type": "troops",
+                "army": "cao_main",
+                "delta": -6000
+              },
+              {
+                "type": "troops",
+                "army": "liu_main",
+                "delta": -3000
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": 4
+              }
+            ],
+            "reply": "追到一半就收兵了。曹操退兵不是溃退，后队还整整齐齐——追的人反倒折了三千。"
+          }
+        ]
+      }
+    ],
+    "mirror": {
+      "cao": [
+        {
+          "id": "m_nandu",
+          "turn": 2,
+          "title": "南渡沔水",
+          "text": "刘备南渡沔水，营于定军山。夏侯渊请分兵守山。",
+          "options": [
+            {
+              "id": "fenbing",
+              "label": "令夏侯渊分兵守定军山",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": -4
+                },
+                {
+                  "type": "flag",
+                  "name": "fenbing"
+                }
+              ],
+              "reply": "渊分兵一半去守定军山，鹿角立在外围。刘备的兵在山上看着，不动 —— 他在等你的兵分完。"
+            },
+            {
+              "id": "hebing",
+              "label": "召夏侯渊还阳平，诸军合势",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": 5
+                },
+                {
+                  "type": "flag",
+                  "name": "hebing"
+                }
+              ],
+              "reply": "你把夏侯渊叫回阳平关。定军山空了 —— 刘备占了一座空山，可他找不到可以各个击破的那一半。"
+            },
+            {
+              "id": "che",
+              "label": "移汉中军民北撤，弃定军山",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "city",
+                  "city": "dingjun",
+                  "faction": "liu"
+                },
+                {
+                  "type": "supply",
+                  "faction": "cao",
+                  "delta": 100
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": -2
+                }
+              ],
+              "reply": "定军山让了，百姓往北走。阳平关的墙更厚，可汉中的门，也就开了一半。"
+            }
+          ]
+        },
+        {
+          "id": "m_dingjun",
+          "turn": 5,
+          "title": "定军山",
+          "text": "黄忠鼓噪而下，直取夏侯渊营。",
+          "options": [
+            {
+              "id": "yuan",
+              "label": "夏侯渊自守鹿角，分兵救张郃",
+              "historical": true,
+              "requires": {
+                "flag": "fenbing",
+                "why": "渊未分兵守山，此时不在定军山"
+              },
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "xiahou_yuan",
+                  "delta": -24000
+                },
+                {
+                  "type": "state",
+                  "army": "xiahou_yuan",
+                  "state": "溃散",
+                  "why": "夏侯渊阵亡"
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": -20
+                },
+                {
+                  "type": "city",
+                  "city": "dingjun",
+                  "faction": "liu"
+                }
+              ],
+              "reply": "夏侯渊带四百人去补鹿角。黄忠从高处冲下来 —— 汉中的守将，当场没了。"
+            },
+            {
+              "id": "zhanghe",
+              "label": "令张郃先登，夏侯渊居后",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "zhang_he",
+                  "delta": -5000
+                },
+                {
+                  "type": "troops",
+                  "army": "liu_main",
+                  "delta": -4000
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": 2
+                }
+              ],
+              "reply": "张郃顶在前面。定军山没丢，张郃折了五千 —— 可夏侯渊还活着，这一仗就还有得打。"
+            },
+            {
+              "id": "ye",
+              "label": "夜袭刘备营",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "liu_main",
+                  "delta": -8000
+                },
+                {
+                  "type": "troops",
+                  "army": "huang_zhong",
+                  "delta": -3000
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": 6
+                },
+                {
+                  "type": "morale",
+                  "faction": "liu",
+                  "delta": -6
+                }
+              ],
+              "reply": "夜里劫营，火光烧了半个山头。刘备退了三里 —— 他第一次发现，这座山不是他一个人的。"
+            }
+          ]
+        },
+        {
+          "id": "m_jilei",
+          "turn": 8,
+          "title": "鸡肋",
+          "text": "军中口令是「鸡肋」。杨修说：食之无肉，弃之有味，公欲还矣。",
+          "options": [
+            {
+              "id": "tui",
+              "label": "弃汉中，还军长安",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "city",
+                  "city": "nanzheng",
+                  "faction": "liu"
+                },
+                {
+                  "type": "troops",
+                  "army": "cao_main",
+                  "delta": -5000
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": -10
+                }
+              ],
+              "reply": "你退了。汉中留给了刘备 —— 他等这一天，等了两年。"
+            },
+            {
+              "id": "shou",
+              "label": "坚守汉中，不退",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "supply",
+                  "faction": "cao",
+                  "delta": -400
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": 4
+                },
+                {
+                  "type": "flag",
+                  "name": "shouhanzhong"
+                }
+              ],
+              "reply": "你留下了。汉中的粮道从长安翻山而来，一天比一天长 —— 但城还在你手里。"
+            },
+            {
+              "id": "fan",
+              "label": "反攻，趁刘备立足未稳",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "liu_main",
+                  "delta": -10000
+                },
+                {
+                  "type": "morale",
+                  "faction": "liu",
+                  "delta": -8
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": 5
+                },
+                {
+                  "type": "supply",
+                  "faction": "cao",
+                  "delta": -200
+                }
+              ],
+              "reply": "你回头咬了一口。刘备退到沔阳 —— 汉中的归属，又要重新写一遍。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

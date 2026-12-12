@@ -1,0 +1,1193 @@
+{
+  "id": "yiling",
+  "name": "夷陵之战",
+  "year": 222,
+  "max_turn": 9,
+  "intro": "刘备举倾国之众东下，为关羽报仇，也为夺回荆州。陆逊只有五万人，一退再退，退到夷陵就不再退了。八万人缘山截岭，连营四十余屯；五万人守在峡口，四个月不出一战。诸将骂他畏敌，他只说：时候未到。",
+  "terrain": "荆楚",
+  "weather": "晴",
+  "prologue": {
+    "kicker": "汉 章 武 二 年 · 公 元 二 二 二 年",
+    "lead": "章武元年七月，刘备在成都称帝刚满三个月，就起兵东征。名义是替关羽报仇，实情是要把荆州拿回来——没有荆州，隆中对那条两路北伐的路就断了一条。孙权两次遣使求和，他都不许。这一仗从春天打到夏天，两边隔着一条峡江对峙了四个月。最后动手的不是兵多的那一方，是等了四个月的那一方。",
+    "timeline": [
+      {
+        "when": "章武元年 · 七月",
+        "what": "刘备以报仇为名东征孙权。张飞自阆中率万人会江州，临发，为帐下张达、范彊所杀，首级送吴。"
+      },
+      {
+        "when": "章武元年 · 八月",
+        "what": "孙权遣使请和，刘备不许。权乃称吴王，改元黄武，以陆逊为大都督、假节，督朱然、潘璋、韩当、徐盛等五万人拒之。"
+      },
+      {
+        "when": "章武二年 · 正月",
+        "what": "刘备自秭归东进。吴班、陈式以水军屯夷陵，分据大江两岸。吴军诸将请迎击，陆逊不许，退守夷陵。"
+      },
+      {
+        "when": "章武二年 · 二月",
+        "what": "刘备缘山截岭，于夷道猇亭驻营，连营数十屯，自建平至夷陵七百余里。遣侍中马良入武陵，抚纳五溪蛮夷，蛮王沙摩柯率众来助。"
+      },
+      {
+        "when": "章武二年 · 五月",
+        "what": "蜀军挑战，吴将皆欲战。陆逊按剑不许：刘备天下知名，曹操所惮，今在境界，此强对也。刘备乃伏兵八千于谷中，使吴班以数千人于平地立营诱之，吴将又欲击，逊曰：此必有谲，不可从。"
+      },
+      {
+        "when": "章武二年 · 闰六月",
+        "what": "陆逊敕诸军各持一把茅，以火攻拔之。一尔势成，通率诸军同时俱攻，斩张南、冯习及胡王沙摩柯等，破其四十余营。刘备夜遁，驿人自担烧铙铠断后，仅得入白帝城。"
+      }
+    ],
+    "stake": "五万人守在峡口，背后是江陵；八万人从山上下来，山下是六月。等，是这一仗唯一的打法——等不住，就没了。",
+    "order": "你执陆逊。吴军五万：你与本部二万六千，朱然、韩当、潘璋各八千。刘备八万：中军五万七千连营于猇亭，吴班水军八千屯马鞍山，黄权江北军一万在秭归，沙摩柯五溪蛮五千在武陵。"
+  },
+  "history": {
+    "title": "夷陵始末",
+    "lead": "章武二年闰六月，陆逊一把火烧了刘备四十余营。这一仗之后，蜀汉再没有能力东出三峡，三国的边界从此定在峡口。这场仗最反常识的地方是：赢的那一方，前面四个月一步都没打。",
+    "chapters": [
+      {
+        "when": "章武元年 · 七月",
+        "title": "称帝三月",
+        "text": "刘备在成都即皇帝位，国号汉，改元章武。三个月后他就起兵东征。群臣多以为不可：赵云说国贼是曹操不是孙权，先灭魏则吴自服；秦宓说天时不利，下狱。刘备都没听。这一年他六十一岁，关羽死了两年，荆州丢了两年。他手下的兵是老班底，将是一路从荆南带到益州的旧人——替关羽报仇这个名义，能把这些人再拧成一股。要拿回荆州，也得趁这些人还在。"
+      },
+      {
+        "when": "章武元年 · 七月",
+        "title": "阆中",
+        "text": "张飞自阆中率万人来会，临发，为帐下都督张达、范彊所杀。两人带着他的首级顺流下吴。刘备听到消息，只说了四个字：噫，飞死矣。他早就说过张飞「爱敬君子而不恤小人」「刑杀既过差，又日鞭挝健儿」，早晚要出事。现在出事的是他的两只手：一只在临沮断了，一只在阆中断了。东征还没开始，先折了两员万人敌。"
+      },
+      {
+        "when": "章武二年 · 正月",
+        "title": "峡口",
+        "text": "刘备从秭归东进，吴班、陈式的水军分屯大江两岸。吴军诸将都说：刘备治水军，又据险要，不如迎头打回去。陆逊不算这套账。他算的是峡江：三峡七百里，江面窄的地方两船不能并行，大军在里面展不开，谁的船多谁吃亏。他一路往后退，退到夷陵，把峡口整段让出来。让出去的是路，换来的是刘备的兵从船上下来，散在山里。"
+      },
+      {
+        "when": "章武二年 · 二月",
+        "title": "连营",
+        "text": "刘备在夷道猇亭驻营，缘山截岭，连营数十屯，自建平到夷陵七百余里。后世读史的人都说这是蠢：七百里连营，怎么救应？可当时不是这么想的。六月将至，山里酷热，帐子支在空地上能热死人；兵要水，也要树荫，所以营只能顺着山、贴着林子一座座排开。四十余营不是一字长蛇阵，是四十几个各自能活下来的营。它唯一的弱点，是每一座都是木栅、茅顶，而且相邻。"
+      },
+      {
+        "when": "章武二年 · 五月",
+        "title": "按剑",
+        "text": "蜀军日日挑战。吴将韩当、潘璋、徐盛都是宿将，不服陆逊：一个书生，凭什么按着五万人不动？陆逊按剑说：刘备天下知名，曹操所惮，今在境界，此强对也。诸君并荷国恩，当相辑睦，共翦此虏。刘备又伏兵八千于谷中，让吴班带数千人在平地立营，旗帜散乱，士卒坐地——吴将又请战，陆逊说：此必有谲。后来伏兵自己撤了，诸将才服了一半。"
+      },
+      {
+        "when": "章武二年 · 闰六月",
+        "title": "火",
+        "text": "陆逊上疏孙权：臣初嫌其水陆俱进，今反舍船就步，处处结营，察其布置，必无他变。诸将皆以为不可攻，逊曰：刘备更事多，其军始集，思虑精专，未可干也。今住已久，不得我便，兵疲意沮，计不复生，犄角此寇，正在今日。乃敕各持一把茅，以火攻拔之。一尔势成，通率诸军同时俱攻，破其四十余营。"
+      },
+      {
+        "when": "章武二年 · 闰六月",
+        "title": "马鞍山",
+        "text": "刘备登马鞍山，陈兵自绕。陆逊督促诸军四面蹙之，土崩瓦解，死者万数。刘备夜遁，驿人自担烧铙铠断后——把驿站里朝廷的仪仗堆起来烧了堵路，这东西烧了不心疼。他逃到石门，追兵仍在后头，最后是靠着这堆火才脱身。"
+      },
+      {
+        "when": "章武二年 · 闰六月",
+        "title": "永安",
+        "text": "刘备退入白帝城，改鱼复为永安。蜀军的舟船器械、水步军资，一时略尽，尸骸漂流，塞江而下。吴将徐盛、潘璋都上表说：刘备必可擒，请复攻之。孙权问陆逊，陆逊说：曹丕正在北方大集兵，表面上说是助我讨刘备，实际上是来掏我的底。于是他收兵回防。永安城里只有两千兵，可城后的山道上，赵云的旗已经出现了。"
+      }
+    ],
+    "aftermath": "这一仗之后，蜀汉的兵力和将才一起断了一层：马良死于五溪，冯习、张南、沙摩柯战死，黄权的归路被断，率众降魏。刘备在白帝城住了半年，第二年四月病逝，临终把后事托给诸葛亮。孙吴拿回了荆州，可从此也打不出峡口。三国的边界此后四十年没变过——它是在夷陵这天定下来的，定在一场没人愿意打、又不得不等下去的仗里。"
+  },
+  "rules": {
+    "粮草权重": 1.5,
+    "关键点": "xiaoting",
+    "地名注": "夷陵在峡口之东，江面自此开阔；猇亭在夷陵之东，刘备连营四十余屯于此；马鞍山临江，蜀军水军泊其下；秭归、白帝城在峡中，是蜀军的后方与归路；江陵、公安在江南，是吴军的根基",
+    "史实约束": "陆逊退守夷陵不战，诸将不服；火攻破蜀军四十余营，刘备夜遁入白帝，黄权降魏",
+    "玩家势力": "wu",
+    "内讧势力": "shu",
+    "内讧概率": 0.1,
+    "天时": {
+      "固定": "晴",
+      "why": "章武二年自正月至闰六月，江上不雨。这一仗的火不是借来的东风，是四十天晒出来的干柴——天气一改，后面那个决断就成了没根的话。"
+    },
+    "隐秘要地": {
+      "xiaoting": {
+        "flag": "huo",
+        "why": "四十余营缘山而列，木栅连木栅，茅顶接茅顶。不举火，五万人仰攻八万人的山营，攻不动。"
+      }
+    },
+    "评级注": {
+      "S": "四个月不出战，只为那一天的风。这一仗你赢得不像打仗，像等一场雨停。",
+      "A": "你换了打法，也赢了。只是史书那一页写的不是这个写法。",
+      "B": "赢是赢了，可折的兵比史书多，收的果比史书少。",
+      "C": "惨胜。蜀军退了，吴军也伤得不轻 —— 这一仗本该更省。",
+      "D": "五万人守着峡口，守成了这个样子。不是兵不够，是时候没等到。"
+    },
+    "AI": {
+      "说明": "刘备连营求战，利在速决；陆逊据险不出，利在持久。蜀军是客军，粮从峡中来；吴军是主军，粮在江陵。所以这一仗从一开始就不是谁能打，是谁能耗。",
+      "factions": {
+        "shu": {
+          "进取": 0.55,
+          "性情": 0.2,
+          "劫粮": 0.0
+        },
+        "wu": {
+          "进取": 0.55,
+          "性情": 0.25,
+          "劫粮": 0.5
+        }
+      },
+      "守拙": [
+        {
+          "faction": "shu",
+          "forbid": "攻城",
+          "至回合": 9,
+          "限攻": [
+            "yiling"
+          ],
+          "城坚不退": true,
+          "why": "刘备缘山截岭，连营四十余屯，是要吴军出来打他。他一次也没有并力攻过夷陵 —— 八万人仰攻一座据险的城，赢了也是死一半。他等的是吴军出城。"
+        }
+      ]
+    },
+    "可扮演": [
+      {
+        "faction": "wu",
+        "fate": "胜",
+        "stance": "守",
+        "brief": "五万人守峡口。你不必赢，只要他不进来 —— 然后等一个夏天。",
+        "难度": "易",
+        "难由": "峡口只有那么宽，水军在你这边，补给走江东本境 —— 以逸待劳，等一个夏天就行"
+      },
+      {
+        "faction": "shu",
+        "fate": "败",
+        "stance": "攻",
+        "brief": "七万人为关羽报仇。可峡口只有那么宽，你的兵越多，营垒就拉得越长 —— 陆逊等的就是那条长线。",
+        "难度": "难",
+        "难由": "七万孤军深入七百里，营垒沿山一线拉开，江面不在你手里，暑热和补给都在对面"
+      }
+    ],
+    "镜像整备": 1,
+    "镜像整备注": "大军初至，前 1 旬在途未集 —— 先定方略，再言攻城"
+  },
+  "factions": {
+    "wu": {
+      "id": "wu",
+      "name": "孙权",
+      "ruler": "孙权",
+      "color": "#c08a3e",
+      "morale_base": 72,
+      "traits": {
+        "水战": 1.25,
+        "据险": 1.12
+      }
+    },
+    "shu": {
+      "id": "shu",
+      "name": "刘备",
+      "ruler": "刘备",
+      "color": "#8a4f4f",
+      "morale_base": 70,
+      "traits": {
+        "兵多": 1.15,
+        "据险": 1.1
+      }
+    }
+  },
+  "cities": {
+    "baidi": {
+      "id": "baidi",
+      "name": "白帝城",
+      "faction_id": "shu",
+      "x": 1,
+      "y": 3,
+      "wall": 80,
+      "farmland": 1,
+      "population": 9000,
+      "store": 300
+    },
+    "zigui": {
+      "id": "zigui",
+      "name": "秭归",
+      "faction_id": "shu",
+      "x": 3,
+      "y": 6,
+      "wall": 55,
+      "farmland": 2,
+      "population": 15000,
+      "store": 180
+    },
+    "yiling": {
+      "id": "yiling",
+      "name": "夷陵",
+      "faction_id": "wu",
+      "x": 6,
+      "y": 8,
+      "wall": 78,
+      "farmland": 2,
+      "population": 22000,
+      "store": 260,
+      "terrain": "水"
+    },
+    "xiaoting": {
+      "id": "xiaoting",
+      "name": "猇亭",
+      "faction_id": "shu",
+      "x": 10,
+      "y": 6,
+      "wall": 40,
+      "farmland": 1,
+      "population": 8000,
+      "store": 120,
+      "terrain": "关"
+    },
+    "maxi": {
+      "id": "maxi",
+      "name": "马鞍山",
+      "faction_id": "shu",
+      "x": 12,
+      "y": 3,
+      "wall": 30,
+      "farmland": 0,
+      "population": 3000,
+      "store": 60,
+      "terrain": "关"
+    },
+    "gongan": {
+      "id": "gongan",
+      "name": "公安",
+      "faction_id": "wu",
+      "x": 14,
+      "y": 10,
+      "wall": 60,
+      "farmland": 2,
+      "population": 25000,
+      "store": 300
+    },
+    "jiangling": {
+      "id": "jiangling",
+      "name": "江陵",
+      "faction_id": "wu",
+      "x": 13,
+      "y": 13,
+      "wall": 85,
+      "farmland": 3,
+      "population": 60000,
+      "store": 700
+    },
+    "wuling": {
+      "id": "wuling",
+      "name": "武陵",
+      "faction_id": "shu",
+      "x": 9,
+      "y": 13,
+      "wall": 35,
+      "farmland": 2,
+      "population": 12000,
+      "store": 100
+    }
+  },
+  "armies": {
+    "lu_xun": {
+      "id": "lu_xun",
+      "name": "陆逊中军",
+      "faction_id": "wu",
+      "troops": 26000,
+      "morale": 76,
+      "food": 30,
+      "fatigue": 0,
+      "commander": "陆逊",
+      "command": 90,
+      "state": "防守",
+      "location": "yiling"
+    },
+    "zhu_ran": {
+      "id": "zhu_ran",
+      "name": "朱然部",
+      "faction_id": "wu",
+      "troops": 8000,
+      "morale": 72,
+      "food": 30,
+      "fatigue": 0,
+      "commander": "朱然",
+      "command": 82,
+      "state": "防守",
+      "location": "yiling"
+    },
+    "han_dang": {
+      "id": "han_dang",
+      "name": "韩当部",
+      "faction_id": "wu",
+      "troops": 8000,
+      "morale": 70,
+      "food": 30,
+      "fatigue": 0,
+      "commander": "韩当",
+      "command": 80,
+      "state": "防守",
+      "location": "yiling"
+    },
+    "pan_zhang": {
+      "id": "pan_zhang",
+      "name": "潘璋部",
+      "faction_id": "wu",
+      "troops": 8000,
+      "morale": 70,
+      "food": 30,
+      "fatigue": 0,
+      "commander": "潘璋",
+      "command": 78,
+      "state": "防守",
+      "location": "gongan"
+    },
+    "liu_main": {
+      "id": "liu_main",
+      "name": "刘备中军",
+      "faction_id": "shu",
+      "troops": 57000,
+      "morale": 74,
+      "food": 26,
+      "fatigue": 6,
+      "commander": "刘备",
+      "command": 80,
+      "state": "防守",
+      "location": "xiaoting"
+    },
+    "wu_ban": {
+      "id": "wu_ban",
+      "name": "吴班水军",
+      "faction_id": "shu",
+      "troops": 8000,
+      "morale": 70,
+      "food": 26,
+      "fatigue": 6,
+      "commander": "吴班",
+      "command": 72,
+      "state": "防守",
+      "location": "maxi"
+    },
+    "huang_quan": {
+      "id": "huang_quan",
+      "name": "黄权江北军",
+      "faction_id": "shu",
+      "troops": 10000,
+      "morale": 68,
+      "food": 26,
+      "fatigue": 6,
+      "commander": "黄权",
+      "command": 76,
+      "state": "防守",
+      "location": "zigui"
+    },
+    "sha_moke": {
+      "id": "sha_moke",
+      "name": "沙摩柯五溪蛮",
+      "faction_id": "shu",
+      "troops": 5000,
+      "morale": 62,
+      "food": 24,
+      "fatigue": 8,
+      "commander": "沙摩柯",
+      "command": 64,
+      "state": "防守",
+      "location": "wuling"
+    }
+  },
+  "supply": {
+    "wu": {
+      "stock": 700,
+      "capacity": 1600,
+      "route": 0.94,
+      "hub": "jiangling"
+    },
+    "shu": {
+      "stock": 900,
+      "capacity": 2400,
+      "route": 0.9,
+      "hub": "zigui"
+    }
+  },
+  "script": {
+    "beats": [
+      {
+        "id": "dongjin",
+        "turn": 1,
+        "title": "峡口",
+        "text": "章武二年正月。你从秭归的江面上退下来，刘备的前锋已经出了峡，吴班、陈式的水军分屯大江两岸。诸将请据巫峡之险迎头击之——峡里的江面只有那么宽，两家的船挤在一处，谁的水手多谁赢，这话听着不错。可打赢了也只是把前锋推回去；打输了，峡口就没了。",
+        "options": [
+          {
+            "id": "tui",
+            "label": "舍舟就陆，退守夷陵，把峡口让给他",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "yiling"
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": 2
+              }
+            ],
+            "reply": "你把船靠了岸，兵都上了山。峡口让出去，刘备的大军就散在七百里山道上——他的船再多，也运不上山。退不是怯，是把他的长处换掉。"
+          },
+          {
+            "id": "yingji",
+            "label": "前出巫峡，乘其半渡而击之",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "zaozhan"
+              },
+              {
+                "type": "troops",
+                "army": "lu_xun",
+                "delta": -4000
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -6
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 4
+              }
+            ],
+            "reply": "半渡而击，是兵法上的好话。可峡里半渡的是他，窄的是江——你的船转不过身。折了四千人退回来，诸将不再说话，眼神也变了。"
+          }
+        ]
+      },
+      {
+        "id": "zhujiang",
+        "turn": 2,
+        "title": "诸将请战",
+        "text": "韩当、潘璋、徐盛，都是跟着孙策打过仗的人。帐中他们说：都督畏敌如虎。你三十九岁，是吴王的侄女婿，在他们眼里终究是个书生。按剑的人是你，可剑拔出来，指向谁都不对。",
+        "options": [
+          {
+            "id": "zhi",
+            "label": "按剑而立：仆虽书生，受命主上",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "junxin"
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -3
+              }
+            ],
+            "reply": "「诸君并荷国恩，当相辑睦，共翦此虏。」你的话说得很慢。帐里没人再说话——可那种不说话，不是服。"
+          },
+          {
+            "id": "zhan",
+            "label": "从众出战，以塞诸将之口",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "maozhan"
+              },
+              {
+                "type": "troops",
+                "army": "lu_xun",
+                "delta": -6000
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -10
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 6
+              }
+            ],
+            "reply": "刘备退了三里，把营扎得更靠里。你折了六千人，换来诸将一句「都督果敢」。这六个字，明天还得拿六千人去换。"
+          },
+          {
+            "id": "biao",
+            "label": "上表吴王，请以诏书压之",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "junxin"
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -1
+              },
+              {
+                "type": "supply",
+                "faction": "wu",
+                "delta": -40
+              }
+            ],
+            "reply": "诏书回得快，来回也用了十二天。这十二天里，刘备把营又往前挪了一截——他挪一截，你就少一截。"
+          }
+        ]
+      },
+      {
+        "id": "tanying",
+        "turn": 3,
+        "title": "探营",
+        "text": "你带数十骑上北岸高处。四十余营，从建平一直排到夷陵，缘山而列，营与营相接。营边的树还是绿的。七百里连营，不是他不懂兵——山里的六月，只有树荫底下支得住帐，只有林子近处有水。他的长处是兵多，他的短处是这些兵都住在柴堆上。",
+        "options": [
+          {
+            "id": "cha",
+            "label": "亲行其营，记下林木与栅口",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "guanzhen"
+              }
+            ],
+            "reply": "你看了整整一日，回来只说了一句：可烧。诸将没听懂，你也没解释——说了他们也不信，一座山怎么会烧得起来。"
+          },
+          {
+            "id": "shou",
+            "label": "据图遥度，不必亲往",
+            "historical": false,
+            "effects": [],
+            "reply": "图上只有营，没有树。你不知道哪一段的栅连着林子，哪一段的营是空的。图上什么都有，就是没有火能烧的东西。"
+          }
+        ]
+      },
+      {
+        "id": "youbing",
+        "turn": 4,
+        "title": "平地立营",
+        "text": "吴班带数千人在平地立营：旗帜歪着，兵坐在营外，马没卸鞍。诸将说此必诈——可他们嘴上说诈，人已经上马了。你看着那片平地。左边的谷里，八千伏兵安静得像没有。",
+        "options": [
+          {
+            "id": "shipo",
+            "label": "按兵不动：谷里有八千人在等",
+            "historical": true,
+            "requires": {
+              "flag": "guanzhen",
+              "why": "未曾亲观其营，看不出这是诱兵"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "shipo"
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -2
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": -2
+              }
+            ],
+            "reply": "吴班等了整日，收兵去了。谷里的伏兵也撤了，撤得干干净净——诸将这才信了半分。可他们的脸很难看：宁可打一场败仗，也不愿意这样站着。"
+          },
+          {
+            "id": "ji",
+            "label": "击之，趁其未整",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "zhongfu"
+              },
+              {
+                "type": "troops",
+                "army": "lu_xun",
+                "delta": -5000
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -8
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 6
+              }
+            ],
+            "reply": "伏兵起的时候，你的前锋已经进了谷口。折五千人退回来。刘备在山上看完了全程，看完之后，他把营又往前挪了一里。"
+          },
+          {
+            "id": "bu",
+            "label": "不理会，收兵回营",
+            "historical": false,
+            "effects": [],
+            "reply": "你是对的，可你没说为什么。诸将只会记得：都督又不打。"
+          }
+        ]
+      },
+      {
+        "id": "kushu",
+        "turn": 5,
+        "title": "酷暑",
+        "text": "六月。江上四十日不雨，石头发烫，甲叶子烫手。蜀军把营往前挪，挪进林子：树下凉，取水近。四十余营一线排开，木栅连木栅，一营起火，连着的都是柴。可这话现在说出去，没人会信——连你自己都不愿意先信。",
+        "options": [
+          {
+            "id": "dai",
+            "label": "待其变：兵疲意沮，计不复生",
+            "historical": true,
+            "requires": {
+              "flag": "shipo",
+              "why": "将士尚欲一战，此时说「再等」，帐里先乱"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "bipu"
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": -10
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -3
+              }
+            ],
+            "reply": "「刘备更事多，其军始集，思虑精专，未可干也。今住已久，不得我便，兵疲意沮，计不复生。」这话你先对自己说了一遍，才敢对诸将说。"
+          },
+          {
+            "id": "ji",
+            "label": "乘其移营，击其半渡",
+            "historical": false,
+            "effects": [
+              {
+                "type": "troops",
+                "army": "liu_main",
+                "delta": -6000
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 2
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -4
+              }
+            ],
+            "reply": "你打掉他两个营。他缩回去，把剩下的营靠得更紧，林子也不进了——他让人把树砍了。你赢了两座空营，输掉了那片林子。"
+          },
+          {
+            "id": "che",
+            "label": "退还江陵休整，避暑",
+            "historical": false,
+            "effects": [
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": 5
+              },
+              {
+                "type": "route",
+                "faction": "wu",
+                "delta": -0.06
+              }
+            ],
+            "reply": "兵是歇了。可你一退，刘备的游兵就摸到了夷陵城下——他不用打，只要站到那里，这一片的粮就归他收了。"
+          }
+        ]
+      },
+      {
+        "id": "huo",
+        "turn": 6,
+        "title": "火",
+        "text": "闰六月。午后起了风，从东南来——不是东风，是山里午后常起的那种风，一阵一阵，把江上的水汽往西推。四十余营，木栅连着木栅，营边的草晒了四十天。诸将都看着你，等你说话。",
+        "options": [
+          {
+            "id": "huo",
+            "label": "各持一把茅，举火。一营起火，四十营皆燃",
+            "historical": true,
+            "requires": {
+              "flag": "bipu",
+              "why": "蜀军尚未疲，此时举火，烧的是空营"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "huo"
+              },
+              {
+                "type": "city",
+                "city": "xiaoting",
+                "faction": "wu"
+              },
+              {
+                "type": "troops",
+                "army": "liu_main",
+                "delta": -24000
+              },
+              {
+                "type": "troops",
+                "army": "sha_moke",
+                "delta": -5000
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": -32
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": 18
+              }
+            ],
+            "reply": "火从西头起。风是往西的，可它烧的是整条山脊：一营接一营，木栅烧断了，帐子飞起来，人往江里跳。四十余营，一夜之间。沙摩柯死在营里，他的蛮兵没人收尸。"
+          },
+          {
+            "id": "shui",
+            "label": "水军绕出峡口，断其秭归之道",
+            "historical": false,
+            "requires": {
+              "flag": "junxin",
+              "why": "诸将未服，分不出船来"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "duanliang"
+              },
+              {
+                "type": "route",
+                "faction": "shu",
+                "delta": -0.42
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": -10
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": 4
+              },
+              {
+                "type": "troops",
+                "army": "wu_ban",
+                "delta": -2000
+              }
+            ],
+            "reply": "你的船趁夜过了他的营，直上秭归。八万人的米，从成都运到峡里，走的就是这条道。你没有烧他的营，你烧的是他明天吃什么。"
+          },
+          {
+            "id": "jue",
+            "label": "倾军决战，一鼓破之",
+            "historical": false,
+            "effects": [
+              {
+                "type": "troops",
+                "army": "lu_xun",
+                "delta": -12000
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -14
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 8
+              }
+            ],
+            "reply": "五万人仰攻八万人的连营。第一天推到栅下，第二天推不动，第三天退。你还是那个书生都督，只是这回没人再说什么了。"
+          }
+        ]
+      },
+      {
+        "id": "mashan",
+        "turn": 7,
+        "title": "马鞍山",
+        "text": "刘备登了马鞍山，把亲兵绕山列阵。山不高，可四面都是他的兵，一层一层往上看不见头。你的诸将这回不用请战了——他们在等你说话。",
+        "options": [
+          {
+            "id": "wei",
+            "label": "四面蹙之，不使一人下山",
+            "historical": true,
+            "requires": {
+              "flag": "huo",
+              "why": "营未破，他的阵还是整的"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "wei"
+              },
+              {
+                "type": "city",
+                "city": "maxi",
+                "faction": "wu"
+              },
+              {
+                "type": "troops",
+                "army": "liu_main",
+                "delta": -14000
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": -18
+              }
+            ],
+            "reply": "四面同时上。他的兵从山上往下滚，滚到一半被自己的栅拦住。张南、冯习死在阵里，土崩瓦解，死者万数。"
+          },
+          {
+            "id": "duan",
+            "label": "蜀军粮尽自退，尾而击之",
+            "historical": false,
+            "requires": {
+              "flag": "duanliang",
+              "why": "粮道未断，他不会退"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "wei"
+              },
+              {
+                "type": "troops",
+                "army": "liu_main",
+                "delta": -12000
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": -14
+              }
+            ],
+            "reply": "第七天，他的营开始往后挪。你一压，就散了——不是被打散的，是饿散的。八万人往西走，路上没有一粒米。"
+          },
+          {
+            "id": "zong",
+            "label": "纵之一面，不使困兽犹斗",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "huan"
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 12
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -6
+              },
+              {
+                "type": "troops",
+                "army": "lu_xun",
+                "delta": -5000
+              }
+            ],
+            "reply": "你留了北面一条路。他的兵从那里走，走得整整齐齐，连旗都没乱——只有后队回头咬了一口，折你五千人。四万人回去了，不是俘虏，不是降兵，是四万个明年还会再来的人。"
+          }
+        ]
+      },
+      {
+        "id": "yedun",
+        "turn": 8,
+        "title": "夜遁",
+        "text": "夜里有火光在山上移动，一队一队往西。刘备走了。他把驿站里的铙铠堆起来烧，堵住路——那些东西是朝廷的仪仗，烧了不心疼。石门那道关口，现在烧得通红。",
+        "options": [
+          {
+            "id": "zhui",
+            "label": "追。尸骸漂流，塞江而下",
+            "historical": true,
+            "requires": {
+              "flag": "wei",
+              "why": "未曾蹙之，他的殿后还是整的"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "zhui"
+              },
+              {
+                "type": "troops",
+                "army": "liu_main",
+                "delta": -9000
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": -12
+              },
+              {
+                "type": "troops",
+                "army": "wu_ban",
+                "delta": -6000
+              }
+            ],
+            "reply": "追到石门，他的殿后还在，回头死战了一场。舟船器械、水步军资，一时略尽；尸骸漂流，塞江而下。吴班的水军烧在了江上，八千人剩了两千。 江北的黄权听见大营烧了，烧了船往北走——他不是降吴，是降魏。归路断了，回不去成都，只能往北。"
+          },
+          {
+            "id": "huan",
+            "label": "收兵。让他走",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "huan"
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 8
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -2
+              },
+              {
+                "type": "troops",
+                "army": "liu_main",
+                "delta": 4000
+              }
+            ],
+            "reply": "你收了兵。散在山里的蜀兵陆续归队，刘备在永安点了一遍，还有四万余人。徐盛、潘璋上表说刘备必可擒，你说曹丕正在北方大集兵。可你心里知道：放走的这四万人，是这一仗唯一没算完的账。"
+          }
+        ]
+      }
+    ],
+    "mirror": {
+      "shu": [
+        {
+          "id": "m_zhujiang",
+          "turn": 3,
+          "title": "诸将请战",
+          "text": "诸将皆请急战。陆逊闭营不出，诸将以为怯。",
+          "options": [
+            {
+              "id": "nu",
+              "label": "怒而进兵，直取夷陵",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": -4
+                },
+                {
+                  "type": "troops",
+                  "army": "liu_main",
+                  "delta": -6000
+                },
+                {
+                  "type": "flag",
+                  "name": "maojin"
+                }
+              ],
+              "reply": "七万人沿江而下。陆逊还是不出 —— 他退了一段，把峡口让得更窄。"
+            },
+            {
+              "id": "huan",
+              "label": "分兵守峡口，主力休整",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": 4
+                },
+                {
+                  "type": "supply",
+                  "faction": "shu",
+                  "delta": 100
+                }
+              ],
+              "reply": "你把前锋收回来，让兵歇一旬。诸将不服 —— 可你记得，关羽就是急死的。"
+            },
+            {
+              "id": "shuilu",
+              "label": "水陆并进，两岸夹击",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "lu_xun",
+                  "delta": -3000
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": 3
+                },
+                {
+                  "type": "flag",
+                  "name": "shuilu"
+                }
+              ],
+              "reply": "水军上岸，步骑沿江。陆逊第一次退了十里 —— 但也第一次看清了你的船。"
+            }
+          ]
+        },
+        {
+          "id": "m_kushu",
+          "turn": 5,
+          "title": "酷暑",
+          "text": "六月，江边暑热，士卒多病。诸将请移营林间。",
+          "options": [
+            {
+              "id": "yilin",
+              "label": "移营林间避暑，连营七百里",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": -2
+                },
+                {
+                  "type": "flag",
+                  "name": "lianying"
+                }
+              ],
+              "reply": "营寨从猇亭一直排到马鞍山，七百里。兵是凉快了 —— 可每一座营，都挨着一片林子。"
+            },
+            {
+              "id": "tui",
+              "label": "退守秭归，待秋再战",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "liu_main",
+                  "delta": -2000
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": -4
+                },
+                {
+                  "type": "supply",
+                  "faction": "shu",
+                  "delta": 150
+                },
+                {
+                  "type": "flag",
+                  "name": "tuibing"
+                }
+              ],
+              "reply": "你退到秭归。暑热过去了，可陆逊也把防线修好了 —— 这一仗要打到明年。"
+            },
+            {
+              "id": "xiangge",
+              "label": "轮换休整，营垒相隔",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": 5
+                },
+                {
+                  "type": "flag",
+                  "name": "xiangge"
+                }
+              ],
+              "reply": "营与营之间空出三十步，火就算烧起来，也连不成片。诸将说这样守不住 —— 可你也从来没打算只守。"
+            }
+          ]
+        },
+        {
+          "id": "m_huo",
+          "turn": 6,
+          "title": "火",
+          "text": "夜半，江南岸火起，风助火势，直扑连营。",
+          "options": [
+            {
+              "id": "lian",
+              "label": "连营火起，各营不能相救",
+              "historical": true,
+              "requires": {
+                "flag": "lianying",
+                "why": "营垒相隔，火连不成片"
+              },
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "liu_main",
+                  "delta": -38000
+                },
+                {
+                  "type": "state",
+                  "army": "liu_main",
+                  "state": "溃散",
+                  "why": "连营俱焚，大军溃散"
+                },
+                {
+                  "type": "troops",
+                  "army": "wu_ban",
+                  "delta": -8000
+                },
+                {
+                  "type": "troops",
+                  "army": "sha_moke",
+                  "delta": -5000
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": -30
+                }
+              ],
+              "reply": "火从第一座营烧到第七百里。七万人，是被自己的营寨困住的。"
+            },
+            {
+              "id": "jiu",
+              "label": "分营救火，且战且退",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "liu_main",
+                  "delta": -12000
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": -10
+                }
+              ],
+              "reply": "你亲自督兵救火。烧了三十座营，退到马鞍山 —— 七万人还剩五万，可这一仗已经输了半边。"
+            },
+            {
+              "id": "yu",
+              "label": "预置水军，火起则退",
+              "historical": false,
+              "requires": {
+                "flag": "xiangge",
+                "why": "营垒未隔，退无可退"
+              },
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "liu_main",
+                  "delta": -5000
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": -3
+                }
+              ],
+              "reply": "火起的时候，船已经停在江边。两万人上了船 —— 陆逊追到江岸，看着你走了。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

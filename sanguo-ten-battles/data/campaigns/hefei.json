@@ -1,0 +1,1311 @@
+{
+  "id": "hefei",
+  "name": "合肥之战",
+  "year": 215,
+  "max_turn": 10,
+  "intro": "曹操西征汉中，留张辽等以七千人守合肥。孙权率十万众围城，十余日不能拔——守城的关键不是城墙，是敌人不知道你敢出来。",
+  "terrain": "江淮",
+  "weather": "晴",
+  "prologue": {
+    "kicker": "汉 建 安 二 十 年 · 公 元 二 一 五 年",
+    "lead": "曹操西征张鲁，入汉中，留张辽、乐进、李典以七千人屯合肥。孙权尽起江东之众，号十万，围合肥。援军在千里之外，城中只有七千——这一仗没有后手，只有一次出城的胆量。",
+    "timeline": [
+      {
+        "when": "建安十三年（208）",
+        "what": "孙权与刘备破曹操于赤壁，南北对峙之势遂成。此后曹操屡下淮南，孙权屡上江北。"
+      },
+      {
+        "when": "建安初年至十三年",
+        "what": "扬州刺史刘馥镇合肥，广屯田、修城垒、积木石。合肥这座城，是他一砖一土垒起来的。"
+      },
+      {
+        "when": "建安十九年（214）",
+        "what": "孙权纳吕蒙之议，攻皖城，克之。曹操令张辽、乐进、李典率七千余人屯合肥，与皖城相持。"
+      },
+      {
+        "when": "建安二十年三月",
+        "what": "曹操西征张鲁。临行以密函授护军薛悌，函侧署曰「贼至乃发」。"
+      },
+      {
+        "when": "建安二十年八月",
+        "what": "孙权率十万众围合肥，连营于逍遥津北，粮自濡须坞舟运而至。"
+      },
+      {
+        "when": "建安二十年八月",
+        "what": "诸将启函，教曰：张、李将军出战，乐将军守，护军勿得与战。七千对十万，弃城而出——这是曹操留下的命令，也是一句没写出口的赌注。"
+      }
+    ],
+    "stake": "合肥是淮南门户。城破，则曹操西征之师归路尽断；城守，则十万吴军顿于坚城之下，粮尽自退。",
+    "order": "你执张辽。城中七千：你与本部四千，李典千五，乐进千五。孙权十万，已至城下。"
+  },
+  "history": {
+    "title": "合肥始末",
+    "lead": "建安二十年，孙权以十万众围合肥，张辽以七千守之。这一仗没有奇谋，只有一次出城，和一句「贼至乃发」。",
+    "chapters": [
+      {
+        "when": "建安十九年 · 五月",
+        "title": "皖城既失",
+        "text": "孙权纳吕蒙之议，攻皖城。吕蒙荐甘宁为升城督，凌晨进攻，食时破之，获其将士数万。曹操方有事于关中，不能东顾，只令张辽、乐进、李典率七千余人屯合肥。合肥城是刘馥所治：广屯田、修城垒、多积木石，城坚可守——但守城的只有七千人。此后一年，江东的兵锋始终指着这座城。"
+      },
+      {
+        "when": "建安二十年 · 三月",
+        "title": "汉中远去",
+        "text": "曹操西征张鲁，自陈仓出散关，入汉中。临行，他以一封密函授护军薛悌，函侧署曰「贼至乃发」——不许提前拆看。随行的谋臣将士都以为这是合肥的守御方略；没有人想到，这封函里写的不是「怎么守」，而是「什么时候出城」。曹操带走了关中、汉中几乎全部的主力，江淮之间只剩下七千人的一座孤城。"
+      },
+      {
+        "when": "建安二十年 · 八月",
+        "title": "十万人至",
+        "text": "孙权率十万众围合肥。吴军连营于逍遥津北，粮自濡须坞舟运而至，舳舻相衔。城中诸将共发密教，教曰：若孙权至者，张、李将军出战，乐将军守，护军勿得与战。诸将皆疑：以七千当十万，弃城而出，是送死。张辽说：公远征在外，比救至，彼破我必矣。是以教指及其未合逆击之，折其盛势，以安众心，然后可守也。成败之机，在此一战。"
+      },
+      {
+        "when": "建安二十年 · 八月",
+        "title": "私憾与公义",
+        "text": "张辽与李典素有旧隙——李典的族父李乾、从父李封都死于吕布之手，而张辽本是吕布的部将。张辽恐李典不从，欲独将其部出战。李典慨然曰：此国家大事，顾君计何如耳，吾可以私憾而忘公义乎！遂率众与张辽俱。合肥城内七千人，从此号令出一。史书把这一句记了下来，因为它是这场仗真正的第一道关口：不是城墙，是两个人之间的旧账。"
+      },
+      {
+        "when": "建安二十年 · 八月",
+        "title": "八百人",
+        "text": "于是张辽夜募敢从之士，得八百人，椎牛飨将士，明日大战。城中牛酒本是犒军之物，一夕而尽。八百人饱食被甲，余者皆立城上观之——他们知道这八百人要去哪里，也知道自己不会去。这是冷兵器时代最朴素的一次动员：不发军令，不发赏格，只杀牛、分肉、吃饱，然后开门。"
+      },
+      {
+        "when": "建安二十年 · 八月",
+        "title": "平旦陷阵",
+        "text": "平旦，张辽被甲持戟，先登陷阵，杀数十人，斩二将，大呼自名，冲垒入，至孙权麾下。孙权大惊，众不知所为，走登高冢，以长戟自守。张辽叱权下战，权不敢动；望见辽所将众少，乃聚围辽数重。辽左右麾围，直前急击，围开，将麾下数十人得出。余众号呼曰：将军弃我乎！辽复还突围，拔出余众。权人马皆披靡，无敢当者。自旦战至日中，吴人夺气。"
+      },
+      {
+        "when": "建安二十年 · 八月至九月",
+        "title": "十余日不能拔",
+        "text": "张辽还修守备，众心乃安，诸将咸服。孙权守合肥十余日，城不可拔；军中疫疾大作，死者甚众，乃引退。张辽觇望知之，率诸军追击，几复获权。孙权与凌统、甘宁、吕蒙、蒋钦以千余人断后，至逍遥津北；凌统率亲近三百人陷围，扶扞权出，桥版已彻，权策马越津，仅而得免。凌统左右尽死，身亦被创，度权已免，乃还。"
+      },
+      {
+        "when": "建安二十年 · 冬",
+        "title": "战后",
+        "text": "曹操自汉中还，至合肥，循行张辽战处，叹息者良久。乃增张辽兵，多留诸军，徙屯居巢。此后二十余年，孙权屡攻合肥而不下；黄初三年，张辽病笃，孙权犹敕诸将：张辽虽病，不可当也，慎之。合肥这一战定下的不只是淮南的归属，还有江东军中一句传了二十年的忌讳。"
+      }
+    ],
+    "aftermath": "合肥之守，以七千拒十万。张辽之所以能赢，不在城坚，而在他敢在十倍之众合围之前出城逆击——孙权十万人扎营十日，等的就是城中不敢出来。八百人冲营，折的不是吴军的兵，是吴军的胆；胆一破，十万人便守不住一座空营。这一仗真正的教训是：守城守的从来不是墙，是攻方那口气。"
+  },
+  "rules": {
+    "粮草权重": 1.7,
+    "关键点": "hefei",
+    "地名注": "合肥在淝水之北，逍遥津在其城南；孙权连营于津北，粮自濡须坞舟运而至",
+    "史实约束": "张辽以七千守合肥，孙权十万顿于城下十余日不能拔；胜负不在城墙，在敢不敢出城逆击",
+    "玩家势力": "wei",
+    "内讧势力": "wu",
+    "内讧概率": 0.08,
+    "AI": {
+      "说明": "孙权以十万之众围合肥，志在必取；然合肥城坚，七千守军据城而守，吴军连营于逍遥津北，日日在城下鼓噪而不并力急攻。他要的是城中自乱，不是拿十万人去填城壕。",
+      "factions": {
+        "wu": {
+          "进取": 0.5,
+          "性情": 0.18,
+          "劫粮": 0.0
+        },
+        "wei": {
+          "进取": 0.5,
+          "性情": 0.35,
+          "劫粮": 0.3
+        }
+      },
+      "守拙": [
+        {
+          "faction": "wu",
+          "forbid": "攻城",
+          "至回合": 10,
+          "限攻": [
+            "hefei"
+          ],
+          "城坚不退": true,
+          "why": "合肥城为刘馥所治，城坚堑深。孙权十万之众顿于城下十余日，始终不肯并力急攻 —— 他等的是城中自乱，不是拿十万人去填城壕。"
+        },
+        {
+          "faction": "wei",
+          "forbid": "攻城",
+          "至回合": 2,
+          "why": "张辽手里只有七千，先守住合肥。教令上写得明白：贼至乃发。"
+        }
+      ]
+    },
+    "可扮演": [
+      {
+        "faction": "wei",
+        "fate": "胜",
+        "stance": "守",
+        "brief": "七千人守合肥，对面十万。你手里有一封封好的教令，上面写着：贼至乃发。",
+        "难度": "难",
+        "难由": "七千对十万，城是曹操亲手加固的、教令是封好的 —— 但七千对十万，容错只有一次"
+      },
+      {
+        "faction": "wu",
+        "fate": "败",
+        "stance": "攻",
+        "brief": "十万大军，江东精锐尽出。城里有七千人 —— 可这座城，你父亲那一辈就没打下来过。",
+        "难度": "易",
+        "难由": "七千孤城、援军从寿春来还慢 —— 江东攻城向来不利索，这一次是最好的一次机会"
+      }
+    ],
+    "镜像整备": 1,
+    "镜像整备注": "大军初至，前 1 旬在途未集 —— 先定方略，再言攻城"
+  },
+  "factions": {
+    "wei": {
+      "id": "wei",
+      "name": "张辽",
+      "ruler": "张辽",
+      "color": "#4a7ba7",
+      "morale_base": 62,
+      "traits": {
+        "兵精": 1.12,
+        "死守": 1.1
+      }
+    },
+    "wu": {
+      "id": "wu",
+      "name": "孙权",
+      "ruler": "孙权",
+      "color": "#b03a2e",
+      "morale_base": 58,
+      "traits": {
+        "兵多": 1.2,
+        "水战": 1.15
+      }
+    }
+  },
+  "cities": {
+    "shouchun": {
+      "id": "shouchun",
+      "name": "寿春",
+      "faction_id": "wei",
+      "x": 2,
+      "y": 2,
+      "wall": 80,
+      "farmland": 3,
+      "population": 45000,
+      "store": 400
+    },
+    "hefei": {
+      "id": "hefei",
+      "name": "合肥",
+      "faction_id": "wei",
+      "x": 6,
+      "y": 4,
+      "wall": 95,
+      "farmland": 2,
+      "population": 30000,
+      "store": 45
+    },
+    "xiaoyao": {
+      "id": "xiaoyao",
+      "name": "逍遥津",
+      "faction_id": "wu",
+      "x": 6,
+      "y": 9,
+      "wall": 12,
+      "farmland": 0,
+      "terrain": "水",
+      "population": 4000,
+      "store": 0
+    },
+    "wan": {
+      "id": "wan",
+      "name": "皖城",
+      "faction_id": "wu",
+      "x": 11,
+      "y": 12,
+      "wall": 55,
+      "farmland": 2,
+      "population": 25000,
+      "store": 200
+    },
+    "ruxu": {
+      "id": "ruxu",
+      "name": "濡须坞",
+      "faction_id": "wu",
+      "x": 11,
+      "y": 7,
+      "wall": 70,
+      "farmland": 2,
+      "terrain": "水",
+      "population": 20000,
+      "store": 700
+    },
+    "jianye": {
+      "id": "jianye",
+      "name": "建业",
+      "faction_id": "wu",
+      "x": 13,
+      "y": 13,
+      "wall": 90,
+      "farmland": 4,
+      "population": 90000,
+      "store": 1200
+    }
+  },
+  "armies": {
+    "zhang_liao": {
+      "id": "zhang_liao",
+      "name": "张辽选锋",
+      "faction_id": "wei",
+      "troops": 4000,
+      "morale": 88,
+      "food": 30,
+      "fatigue": 0,
+      "commander": "张辽",
+      "command": 92,
+      "state": "防守",
+      "location": "hefei"
+    },
+    "li_dian": {
+      "id": "li_dian",
+      "name": "李典部",
+      "faction_id": "wei",
+      "troops": 1500,
+      "morale": 74,
+      "food": 20,
+      "fatigue": 0,
+      "commander": "李典",
+      "command": 80,
+      "state": "防守",
+      "location": "hefei"
+    },
+    "yue_jin": {
+      "id": "yue_jin",
+      "name": "乐进部",
+      "faction_id": "wei",
+      "troops": 1500,
+      "morale": 80,
+      "food": 20,
+      "fatigue": 0,
+      "commander": "乐进",
+      "command": 84,
+      "state": "防守",
+      "location": "hefei"
+    },
+    "sun_main": {
+      "id": "sun_main",
+      "name": "孙权中军",
+      "faction_id": "wu",
+      "troops": 70000,
+      "morale": 58,
+      "food": 120,
+      "fatigue": 0,
+      "commander": "孙权",
+      "command": 62,
+      "state": "防守",
+      "location": "xiaoyao"
+    },
+    "ling_tong": {
+      "id": "ling_tong",
+      "name": "凌统部",
+      "faction_id": "wu",
+      "troops": 12000,
+      "morale": 64,
+      "food": 40,
+      "fatigue": 0,
+      "commander": "凌统",
+      "command": 78,
+      "state": "防守",
+      "location": "xiaoyao"
+    },
+    "gan_ning": {
+      "id": "gan_ning",
+      "name": "甘宁部",
+      "faction_id": "wu",
+      "troops": 8000,
+      "morale": 62,
+      "food": 35,
+      "fatigue": 0,
+      "commander": "甘宁",
+      "command": 80,
+      "state": "防守",
+      "location": "wan"
+    },
+    "lv_meng": {
+      "id": "lv_meng",
+      "name": "吕蒙部",
+      "faction_id": "wu",
+      "troops": 6000,
+      "morale": 60,
+      "food": 40,
+      "fatigue": 0,
+      "commander": "吕蒙",
+      "command": 86,
+      "state": "防守",
+      "location": "wan"
+    },
+    "he_qi": {
+      "id": "he_qi",
+      "name": "贺齐部",
+      "faction_id": "wu",
+      "troops": 4000,
+      "morale": 54,
+      "food": 25,
+      "fatigue": 0,
+      "commander": "贺齐",
+      "command": 70,
+      "state": "防守",
+      "location": "ruxu"
+    }
+  },
+  "supply": {
+    "wei": {
+      "stock": 150,
+      "capacity": 600,
+      "route": 0.55,
+      "hub": "shouchun"
+    },
+    "wu": {
+      "stock": 1600,
+      "capacity": 4000,
+      "route": 0.96,
+      "hub": "ruxu"
+    }
+  },
+  "script": {
+    "note": "史实骨架 + 有限分叉。historical=true 的选项是史书上的选择。",
+    "beats": [
+      {
+        "id": "mijiao",
+        "turn": 1,
+        "title": "密教启封",
+        "text": "曹操西征张鲁，临行以密函授护军薛悌，函侧署曰「贼至乃发」。孙权十万已至，诸将共发之，教曰：若孙权至者，张、李将军出战，乐将军守，护军勿得与战。诸将皆疑：以七千当十万，弃城而出，与送死何异。",
+        "options": [
+          {
+            "id": "chuzhan",
+            "label": "依教出战，及其未合逆击之",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "kaixia"
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 6
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -2
+              }
+            ],
+            "reply": "辽曰：公远征在外，比救至，彼破我必矣。是以教指及其未合逆击之，折其盛势，以安众心，然后可守也。成败之机，在此一战。"
+          },
+          {
+            "id": "bicheng",
+            "label": "闭城固守，待汉中援兵",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "bicheng"
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -8
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": 4
+              }
+            ],
+            "reply": "援兵在千里之外。汉中至合肥，非月余不至；而十万人马正在合围。城中的粮，只够两个月。"
+          }
+        ]
+      },
+      {
+        "id": "sihan",
+        "turn": 2,
+        "title": "私憾",
+        "text": "张辽与李典素有旧隙——李典的族父死于吕布之手，而张辽本是吕布的部将。辽恐典不从，欲独将其部出战。典慨然曰：「此国家大事，顾君计何如耳，吾可以私憾而忘公义乎！」",
+        "options": [
+          {
+            "id": "shi",
+            "label": "释憾共事，与之并力",
+            "historical": true,
+            "requires": {
+              "flag": "kaixia",
+              "why": "既已定下闭城之议，便没有「并力出战」这回事"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "lidian"
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 5
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -2
+              }
+            ],
+            "reply": "李典率众与辽俱。城中七千，自此号令出一。"
+          },
+          {
+            "id": "ge",
+            "label": "各将本部，不相统属",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "gebu"
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -6
+              }
+            ],
+            "reply": "两军各守一段城墙，鼓角不相闻。李典的兵，张辽调不动。"
+          }
+        ]
+      },
+      {
+        "id": "xuanfeng",
+        "turn": 3,
+        "title": "选锋八百",
+        "text": "于是辽夜募敢从之士，得八百人，椎牛飨将士，明日大战。城中牛酒本是犒军之物，一夕而尽；八百人饱食被甲，余者皆立城上观之——他们知道这八百人要去哪里，也知道自己不会去。",
+        "options": [
+          {
+            "id": "baba",
+            "label": "椎牛飨士，以八百人决死",
+            "historical": true,
+            "requires": {
+              "flag": "lidian",
+              "why": "李典之众未肯并力，八百人出城便是孤军"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "xuanfeng"
+              },
+              {
+                "type": "store",
+                "city": "hefei",
+                "delta": -4
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 8
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -3
+              }
+            ],
+            "reply": "八百人食毕，无人言退。张辽自将其众，李典、乐进各守其城。"
+          },
+          {
+            "id": "quan",
+            "label": "尽发七千，倾巢一战",
+            "historical": false,
+            "requires": {
+              "flag": "kaixia",
+              "why": "既已定下闭城之议，便无倾巢可言"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "quanjun"
+              },
+              {
+                "type": "store",
+                "city": "hefei",
+                "delta": -6
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 2
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": 2
+              }
+            ],
+            "reply": "七千人尽出，城中只余老弱。此举若败，合肥无人可守——吴军在营中望见城头空虚，反倒警醒起来。"
+          },
+          {
+            "id": "shou",
+            "label": "不选锋，凭城自守",
+            "historical": false,
+            "effects": [
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -4
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": 3
+              }
+            ],
+            "reply": "八百人之议遂罢。城上鼓声依旧，只是不再有人提「出城」二字。"
+          }
+        ]
+      },
+      {
+        "id": "pingdan",
+        "turn": 4,
+        "title": "平旦",
+        "text": "平旦，合肥城门开。八百人饱食被甲，张辽持戟先登。逍遥津北连营十里，孙权中军麾盖在焉；吴军方起，未觉城中有人出来。",
+        "options": [
+          {
+            "id": "huigai",
+            "label": "直冲麾盖，逼孙权下战",
+            "historical": true,
+            "requires": {
+              "flag": "xuanfeng",
+              "why": "未选锋、未飨士，八百人凑不齐，冲不动连营"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "tuji"
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -20
+              },
+              {
+                "type": "troops",
+                "army": "sun_main",
+                "delta": -9000
+              },
+              {
+                "type": "troops",
+                "army": "ling_tong",
+                "delta": -1200
+              },
+              {
+                "type": "troops",
+                "army": "zhang_liao",
+                "delta": -260
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 16
+              }
+            ],
+            "reply": "辽被甲持戟，先登陷阵，杀数十人，斩二将，大呼自名，冲垒入，至权麾下。权大惊，众不知所为，走登高冢，以长戟自守。"
+          },
+          {
+            "id": "fentun",
+            "label": "不冲麾盖，先焚其粮屯",
+            "historical": false,
+            "requires": {
+              "flag": "xuanfeng",
+              "why": "未选锋、未飨士，八百人凑不齐，绕不到营后"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "fenliang"
+              },
+              {
+                "type": "route",
+                "faction": "wu",
+                "delta": -0.28
+              },
+              {
+                "type": "supply",
+                "faction": "wu",
+                "delta": -400
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -8
+              },
+              {
+                "type": "troops",
+                "army": "zhang_liao",
+                "delta": -400
+              }
+            ],
+            "reply": "八百人绕营而南，火起于粮车之间。吴军救火，阵形自乱；麾盖之下，孙权安然——他要的正是这一乱，只是乱得不够。"
+          },
+          {
+            "id": "huicheng",
+            "label": "按兵回城，不敢浪战",
+            "historical": false,
+            "effects": [
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -6
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": 4
+              }
+            ],
+            "reply": "城门复闭。吴军望见，鼓噪益甚——城中果不敢出。"
+          }
+        ]
+      },
+      {
+        "id": "fuhuan",
+        "turn": 5,
+        "title": "复还突围",
+        "text": "围开，辽将麾下数十人得出。余众号呼曰：「将军弃我乎！」",
+        "options": [
+          {
+            "id": "fuhuan",
+            "label": "复入重围，拔出余众",
+            "historical": true,
+            "requires": {
+              "flag": "tuji",
+              "why": "今日未曾冲垒，何来重围中的余众"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "fuhuan"
+              },
+              {
+                "type": "troops",
+                "army": "zhang_liao",
+                "delta": -240
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 12
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -8
+              }
+            ],
+            "reply": "辽复还突围，拔出余众。权人马皆披靡，无敢当者。自旦战至日中，吴人夺气。"
+          },
+          {
+            "id": "bufu",
+            "label": "既已得出，不复再入",
+            "historical": false,
+            "requires": {
+              "flag": "tuji",
+              "why": "今日未曾冲垒，也就没有「得不得出」这回事"
+            },
+            "effects": [
+              {
+                "type": "troops",
+                "army": "zhang_liao",
+                "delta": -700
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -12
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": 6
+              }
+            ],
+            "reply": "数十骑回城，余众陷于围中，尽没。城上望之，无人言笑。"
+          },
+          {
+            "id": "shouliang",
+            "label": "且战且退，尽收其粮",
+            "historical": false,
+            "requires": {
+              "flag": "fenliang",
+              "why": "此番出城冲的是麾盖，不是粮屯"
+            },
+            "effects": [
+              {
+                "type": "supply",
+                "faction": "wei",
+                "delta": 140
+              },
+              {
+                "type": "troops",
+                "army": "zhang_liao",
+                "delta": -320
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 4
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -2
+              }
+            ],
+            "reply": "八百人护着缴获的粮车回城。火没能烧到麾盖，却烧掉了吴军三日的口粮。"
+          },
+          {
+            "id": "shoubing",
+            "label": "收兵回城，闭门自守",
+            "historical": false,
+            "effects": [
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -4
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": 2
+              }
+            ],
+            "reply": "八百人全师而还，斩获不多。吴军见城中兵少，围之益急。"
+          }
+        ]
+      },
+      {
+        "id": "weicheng",
+        "turn": 6,
+        "title": "围城十余日",
+        "text": "权守合肥十余日，城不可拔。城中矢石渐少，粮亦见底；吴军连营十里，日日在城下鼓噪，欲使城中自乱。",
+        "options": [
+          {
+            "id": "jianshou",
+            "label": "坚守不出，候其自退",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "jianshou"
+              },
+              {
+                "type": "store",
+                "city": "hefei",
+                "delta": -12
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -4
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -4
+              }
+            ],
+            "reply": "城上偃旗息鼓，只以强弩守垛口。孙权每日使人骂战，城中不应。"
+          },
+          {
+            "id": "langzhan",
+            "label": "开城浪战，求一战定局",
+            "historical": false,
+            "effects": [
+              {
+                "type": "troops",
+                "army": "zhang_liao",
+                "delta": -1200
+              },
+              {
+                "type": "troops",
+                "army": "yue_jin",
+                "delta": -500
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -14
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": 5
+              }
+            ],
+            "reply": "七千出城，正撞十万之众。半日而溃，折兵近半，余者退入城中。"
+          },
+          {
+            "id": "qicheng",
+            "label": "弃城南走寿春",
+            "historical": false,
+            "effects": [
+              {
+                "type": "city",
+                "city": "hefei",
+                "faction": "wu"
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -20
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": 10
+              }
+            ],
+            "reply": "夜开南门，七千人退往寿春。合肥遂为孙权所有——淮南门户，自此洞开。"
+          }
+        ]
+      },
+      {
+        "id": "dayi",
+        "turn": 7,
+        "title": "吴中大疫",
+        "text": "吴军围城十余日，军中疫疾大作，死者甚众。权召诸将议去留；城中亦闻其鼓角渐稀。",
+        "options": [
+          {
+            "id": "jingdai",
+            "label": "静待其退，不趁其疫",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "dayi"
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -10
+              },
+              {
+                "type": "troops",
+                "army": "sun_main",
+                "delta": -12000
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 4
+              }
+            ],
+            "reply": "闭城休士，只令斥候远远看着。吴军每日埋人，鼓声一日少于一日。"
+          },
+          {
+            "id": "chenyi",
+            "label": "开城掩杀，趁疫取利",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "chenyi"
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -14
+              },
+              {
+                "type": "troops",
+                "army": "sun_main",
+                "delta": -6000
+              },
+              {
+                "type": "troops",
+                "army": "ling_tong",
+                "delta": -1500
+              },
+              {
+                "type": "troops",
+                "army": "zhang_liao",
+                "delta": -400
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -8
+              }
+            ],
+            "reply": "我军出城，吴军不能列阵，退者相蹈藉。然城中亦染其疫，病者日增——疫气不分敌我。"
+          }
+        ]
+      },
+      {
+        "id": "xiaoyao",
+        "turn": 8,
+        "title": "逍遥津",
+        "text": "权引退，大众已出，独与车下虎士千余人，并吕蒙、蒋钦、凌统、甘宁，从逍遥津北。辽觇望知之，即率步骑奄至。津上桥，桥版已彻。",
+        "options": [
+          {
+            "id": "zhui",
+            "label": "率诸军追击，几复获权",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "zhui"
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -12
+              },
+              {
+                "type": "troops",
+                "army": "sun_main",
+                "delta": -6000
+              },
+              {
+                "type": "troops",
+                "army": "ling_tong",
+                "delta": -2200
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 8
+              }
+            ],
+            "reply": "凌统率亲近三百人陷围，扶扞权出；桥败，权策马越津，仅而得免。凌统左右尽死，身亦被创。"
+          },
+          {
+            "id": "shou",
+            "label": "收兵不追，保全城池",
+            "historical": false,
+            "effects": [
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 2
+              },
+              {
+                "type": "supply",
+                "faction": "wei",
+                "delta": 60
+              }
+            ],
+            "reply": "吴军从容而去。城中的粮尽了，人也疲了——守住合肥，已经是这一仗的全部。"
+          }
+        ]
+      }
+    ],
+    "mirror": {
+      "wu": [
+        {
+          "id": "m_mijiao",
+          "turn": 1,
+          "title": "合肥城下",
+          "text": "十万大军抵合肥。斥候报：城中不过七千，张辽、李典、乐进皆在。",
+          "options": [
+            {
+              "id": "zhidi",
+              "label": "大军直抵城下，一鼓作气",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "wu",
+                  "delta": -4
+                },
+                {
+                  "type": "troops",
+                  "army": "sun_main",
+                  "delta": -3000
+                },
+                {
+                  "type": "flag",
+                  "name": "zhidi"
+                }
+              ],
+              "reply": "十万人的营寨从逍遥津一直排到城下。城里的七千人没有开城，也没有逃 —— 他们在等天亮。"
+            },
+            {
+              "id": "tan",
+              "label": "先遣轻骑探其虚实",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "wu",
+                  "delta": 2
+                },
+                {
+                  "type": "flag",
+                  "name": "tanlu"
+                }
+              ],
+              "reply": "斥候回报：城里只有七千，但张辽、李典、乐进都在，而且城头的鼓，一夜没停。"
+            },
+            {
+              "id": "duanliang",
+              "label": "围城不攻，先断其粮道",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "supply",
+                  "faction": "wei",
+                  "delta": -80
+                },
+                {
+                  "type": "route",
+                  "faction": "wei",
+                  "delta": -0.25
+                },
+                {
+                  "type": "morale",
+                  "faction": "wu",
+                  "delta": 3
+                },
+                {
+                  "type": "flag",
+                  "name": "duanliang"
+                }
+              ],
+              "reply": "你不攻。粮车一辆一辆被截在寿春道上 —— 七千人守得住城，守不住肚子。"
+            }
+          ]
+        },
+        {
+          "id": "m_xuanfeng",
+          "turn": 2,
+          "title": "八百冲阵",
+          "text": "天未亮，城门忽开。张辽率八百人直冲中军，喊的是你的名字。",
+          "options": [
+            {
+              "id": "jing",
+              "label": "中军未动，被其直冲麾盖",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "sun_main",
+                  "delta": -9000
+                },
+                {
+                  "type": "troops",
+                  "army": "ling_tong",
+                  "delta": -1200
+                },
+                {
+                  "type": "morale",
+                  "faction": "wu",
+                  "delta": -20
+                },
+                {
+                  "type": "morale",
+                  "faction": "wei",
+                  "delta": 16
+                }
+              ],
+              "reply": "八百人冲到你麾盖之下。你退上一座小丘，亲兵用长戟围成圈 —— 十万人看着你被八百人逼到高处。"
+            },
+            {
+              "id": "liangyi",
+              "label": "中军不动，两翼包抄",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "zhang_liao",
+                  "delta": -1500
+                },
+                {
+                  "type": "morale",
+                  "faction": "wei",
+                  "delta": -8
+                },
+                {
+                  "type": "morale",
+                  "faction": "wu",
+                  "delta": 6
+                }
+              ],
+              "reply": "八百人冲进来，没有冲乱中军。两翼合拢的时候，只跑回去几十个 —— 张辽是其中之一。"
+            },
+            {
+              "id": "houtu",
+              "label": "后撤立营，避其锋",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "wu",
+                  "delta": -6
+                },
+                {
+                  "type": "troops",
+                  "army": "sun_main",
+                  "delta": -1500
+                },
+                {
+                  "type": "flag",
+                  "name": "houtu"
+                }
+              ],
+              "reply": "你把大营往后挪了五里。张辽的八百人冲了个空 —— 但你的士气，也泄了一半。"
+            }
+          ]
+        },
+        {
+          "id": "m_weicheng",
+          "turn": 4,
+          "title": "围城十余日",
+          "text": "围城已十余日，城不下。军中暑热，病者日多。",
+          "options": [
+            {
+              "id": "dun",
+              "label": "顿兵城下，士卒疲疫",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "sun_main",
+                  "delta": -12000
+                },
+                {
+                  "type": "morale",
+                  "faction": "wu",
+                  "delta": -18
+                },
+                {
+                  "type": "morale",
+                  "faction": "wei",
+                  "delta": 4
+                }
+              ],
+              "reply": "第十三天，营里开始死人。不是战死的 —— 是热死的、病死的。合肥的城头，还是那面旗。"
+            },
+            {
+              "id": "lue",
+              "label": "分兵掠其属县，断合肥粮",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "supply",
+                  "faction": "wei",
+                  "delta": -120
+                },
+                {
+                  "type": "route",
+                  "faction": "wei",
+                  "delta": -0.3
+                },
+                {
+                  "type": "troops",
+                  "army": "sun_main",
+                  "delta": -3000
+                }
+              ],
+              "reply": "你不攻合肥，去攻它身后。属县一个个降了 —— 城里的七千人，开始数着米下锅。"
+            },
+            {
+              "id": "che",
+              "label": "撤围还师，保全兵力",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "wu",
+                  "delta": -4
+                },
+                {
+                  "type": "supply",
+                  "faction": "wu",
+                  "delta": 60
+                },
+                {
+                  "type": "flag",
+                  "name": "chewei"
+                }
+              ],
+              "reply": "你撤了。十万人来，十万人走，合肥的城头旗子没换。"
+            }
+          ]
+        },
+        {
+          "id": "m_xiaoyao",
+          "turn": 6,
+          "title": "逍遥津",
+          "text": "大军班师，渡逍遥津。张辽率步骑追至津北。",
+          "options": [
+            {
+              "id": "qing",
+              "label": "轻骑断后，身自当之",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "sun_main",
+                  "delta": -6000
+                },
+                {
+                  "type": "troops",
+                  "army": "ling_tong",
+                  "delta": -2200
+                },
+                {
+                  "type": "morale",
+                  "faction": "wu",
+                  "delta": -18
+                }
+              ],
+              "reply": "桥板被拆了一截。你的马退了三步，才跃过去 —— 凌统的三百人，没有一个回来。"
+            },
+            {
+              "id": "jing",
+              "label": "精兵殿后，大军先渡",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "sun_main",
+                  "delta": -2500
+                },
+                {
+                  "type": "troops",
+                  "army": "ling_tong",
+                  "delta": -800
+                },
+                {
+                  "type": "morale",
+                  "faction": "wu",
+                  "delta": -4
+                }
+              ],
+              "reply": "精兵列在桥头，大军一队一队过河。张辽追到津边，看了一眼那座桥，停了。"
+            },
+            {
+              "id": "ye",
+              "label": "连夜渡河，弃其辎重",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "sun_main",
+                  "delta": -1000
+                },
+                {
+                  "type": "supply",
+                  "faction": "wu",
+                  "delta": -100
+                },
+                {
+                  "type": "morale",
+                  "faction": "wu",
+                  "delta": -6
+                },
+                {
+                  "type": "flag",
+                  "name": "yedu"
+                }
+              ],
+              "reply": "辎重丢了一路。人过来了，旗也过来了 —— 只是这一夜之后，江东的兵再提起合肥，都要沉默一下。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

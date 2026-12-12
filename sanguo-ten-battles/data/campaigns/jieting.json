@@ -1,0 +1,1225 @@
+{
+  "id": "jieting",
+  "name": "街亭之战",
+  "year": 228,
+  "max_turn": 8,
+  "intro": "诸葛亮出祁山，南安、天水、安定三郡望风而降。魏国震动，曹叡亲镇长安，遣张郃率五万步骑西援。街亭是陇山道的咽喉：两边是山，中间一条谷，谷里一条水。守住谷口，陇右就是蜀的；丢了它，三郡得而复失。你带二万五千人先到，张郃还有十日路程。你有一整天时间看地形——把营扎在道上，还是扎在山上。",
+  "terrain": "陇右",
+  "weather": "晴",
+  "prologue": {
+    "kicker": "汉 建 兴 六 年 · 公 元 二 二 八 年",
+    "lead": "建兴六年春，诸葛亮第一次北伐。他命赵云、邓芝出斜谷为疑兵，自己率主力出祁山。陇右三郡——南安、天水、安定——望风而降，关中震动。这是蜀汉立国以来最好的一次机会：只要挡住从长安来的援军，陇右就归蜀了。挡援军的地方叫街亭。你被派去守它，带二万五千人；来的是张郃，五万步骑，从陈仓倍道兼行。你比张郃早到十天。这十天里你只做一件事：决定把营扎在哪里。",
+    "timeline": [
+      {
+        "when": "建兴六年 · 正月",
+        "what": "诸葛亮出汉中，扬声由斜谷取郿，使赵云、邓芝据箕谷为疑兵；自率主力攻祁山。"
+      },
+      {
+        "when": "建兴六年 · 二月",
+        "what": "南安、天水、安定三郡叛魏应亮，关中响震。魏明帝曹叡西镇长安，遣张郃督步骑五万拒之。"
+      },
+      {
+        "when": "建兴六年 · 二月",
+        "what": "诸葛亮不用魏延、吴壹为先锋，拔马谡督诸军在前，与张郃战于街亭。"
+      },
+      {
+        "when": "建兴六年 · 二月",
+        "what": "马谡违亮节度，依阻南山，不下据城。张郃绝其汲道，击，大破之，士卒离散。"
+      },
+      {
+        "when": "建兴六年 · 二月",
+        "what": "王平所领千人鸣鼓自守，张郃疑其伏兵，不往逼。平徐徐收合诸营遗迸，率将士而还。"
+      },
+      {
+        "when": "建兴六年 · 三月",
+        "what": "诸葛亮拔西县千余家还汉中，戮马谡及将军张休、李盛，夺黄袭等兵；王平特见崇显，加拜参军。"
+      }
+    ],
+    "stake": "街亭不是一座城，是一条谷。谷里有一条水。守住水，五万人展不开；丢了水，二万五千人守着一座山，山上没有水。",
+    "order": "你执马谡。蜀军二万五千：本部一万六千，李盛二千，王平一千，高翔六千在列柳城。魏军五万：张郃本部三万二千自陈仓来，郭淮八千在上邽，游楚五千在冀城，徐邈五千守陈仓。"
+  },
+  "history": {
+    "title": "街亭始末",
+    "lead": "建兴六年二月，马谡在街亭违令上山，张郃断其汲道，一击而溃。这一仗是诸葛亮第一次北伐的转折：三郡得而复失，赵云在箕谷也败，蜀军退回汉中。此后五年，诸葛亮再没有一次走到那么远——他一生最接近成功的那十天，输在一个扎营的位置上。",
+    "chapters": [
+      {
+        "when": "建兴六年 · 正月",
+        "title": "出祁山",
+        "text": "诸葛亮第一次北伐，走的是最不像蜀汉的一条路：不走秦岭栈道，绕到西边的祁山，从陇右进。这条路远，可它绕开了魏军重兵把守的斜谷、子午谷。陇右三郡本就不是魏国的老地盘，曹操当年打下来也没几年，人心不稳。蜀军一出祁山，南安、天水、安定三郡一起反了——天水太守马遵逃走上邽，姜维在冀城降了蜀。这是刘备死后蜀汉最好的一次机会，也是唯一一次魏国真正慌了的机会。"
+      },
+      {
+        "when": "建兴六年 · 二月",
+        "title": "选锋",
+        "text": "魏国朝议：谁去挡？曹叡说，非张郃不可。他给张郃五万步骑，又从长安调了禁军，自己亲镇长安。蜀汉这边，诸将都以为先锋该是魏延或者吴壹——这两个人跟着刘备打过汉中，是宿将。诸葛亮选了马谡。马谡三十九岁，襄阳人，才气过人，好论军计，诸葛亮南征时他献过「攻心为上」——那一年他二十七岁。诸葛亮待他像儿子。选他，一半是因为他懂，一半是因为要给他一个立功的机会。"
+      },
+      {
+        "when": "建兴六年 · 二月",
+        "title": "南山",
+        "text": "街亭是陇山道的一个口子：两边是山，中间一条谷，谷里一条水，往西通往陇右，往东通往关中。守住谷口，五万人在谷里展不开。马谡到了，看了看，把营扎在南山顶上。他的理由不是蠢：兵少，当道扎营，五万人一冲就垮；上山据险，敌人仰攻，一可当十。兵书上写着「居高临下，势如破竹」。他读过很多兵书，每一句都背得出来。"
+      },
+      {
+        "when": "建兴六年 · 二月",
+        "title": "王平",
+        "text": "王平不识字，认识的字不超过十个，小时候养在外祖父家，后来跟着曹操，汉中之战降了刘备。他在马上看了很久，说：舍水上山，若贼断我汲道，不战自溃。马谡不听。王平请分兵，马谡给了他一千人。一千人在道口扎营，鼓敲得很整齐。这是这个战场上唯一一个不读兵书的人，也是唯一一个说对了的人。"
+      },
+      {
+        "when": "建兴六年 · 二月",
+        "title": "汲道",
+        "text": "张郃到了，没有立刻攻。他绕着山看了一天，然后派人往上游去。他不攻营，他占水。山上二万五千人，一桶水要下到谷底去挑，挑上来的人被弓手射死在半坡上。第三天，兵士开始喝马血。张郃的营里，水车从河边一辆一辆往上拉。这一仗在开打之前就结束了：它不是一个战术问题，是一口井的问题。"
+      },
+      {
+        "when": "建兴六年 · 二月",
+        "title": "溃",
+        "text": "马谡驱兵下山死战。二万人从山坡上冲下来，冲到自己挖的壕沟前就散了。张郃的骑兵从两翼合上来，步兵随后。士卒离散，将校不能止。李盛战死，张休战死，马谡带着少数人往西逃。二万五千人，一夜之间没有了。"
+      },
+      {
+        "when": "建兴六年 · 二月",
+        "title": "鸣鼓",
+        "text": "王平在道口，一千人。他让士兵把鼓敲起来，敲得整整齐齐，自己骑马立在营前。张郃的斥候回报：道口有营，鼓声不乱，恐是伏兵。张郃没有去逼。一千人挡住了五万人半日——不是靠勇，是靠对方不知道这一千人后面有没有人。王平慢慢收拢各营的散兵，带着他们退回祁山。这一仗蜀军唯一成建制撤下来的，就是这一千人收拢的残部。"
+      },
+      {
+        "when": "建兴六年 · 三月",
+        "title": "西县",
+        "text": "诸葛亮在祁山，离街亭几百里。败报到了，他一句话没说，下令拔西县千余家，退回汉中。三郡得而复失。回到汉中，他做的第一件事是杀马谡——也杀了张休、李盛，夺了黄袭的兵。马谡下狱，写了一封信给他：明公视谡犹子，谡视明公犹父。诸葛亮回信说：吾与汝义同父子。然后还是杀了。行刑那天他哭了，十万人都看见他哭。蒋琬说：天下未定而戮智计之士，可惜。诸葛亮说：孙武所以能制胜于天下者，用法明也。"
+      }
+    ],
+    "aftermath": "街亭之后，诸葛亮上疏自贬三级，为右将军、行丞相事。这一年冬天他第二次北伐，出散关，围陈仓，粮尽而还。第三次取武都、阴平。第四次出祁山，射杀张郃。第五次出斜谷，死于五丈原。他后半生所有的仗，都从街亭那十天里开始——他再也没有把先锋交给一个只读过兵书的人。"
+  },
+  "rules": {
+    "粮草权重": 1.6,
+    "关键点": "jieting",
+    "地名注": "街亭在陇山道口，两山夹一谷，谷中有水，是关中入陇右的咽喉；列柳城在街亭东北，高翔屯此护侧翼；上邽、冀城是陇右魏军的据点；陈仓是张郃来路与粮道起点；祁山在西南，是诸葛亮大军所在",
+    "史实约束": "马谡违亮节度，舍水上山；张郃绝其汲道，大破之，士卒离散；王平千人鸣鼓自守，收散兵而还",
+    "玩家势力": "shu",
+    "内讧概率": 0.0,
+    "天时": {
+      "固定": "晴",
+      "why": "建兴六年二月，陇右旱。这一仗的胜负全在一条水上——若是雨天，汲道断不断都不成立，山上的人接雨水也能活。"
+    },
+    "评级注": {
+      "S": "照谷口打，不照兵书打。五万人展不开，十天后自己走了。",
+      "A": "街亭守住了。史书上那一页写的是另一件事——但那一次，山上没有水。",
+      "B": "守住了，可折的人比该折的多。这条谷本来能守得更省。",
+      "C": "惨胜。街亭还在，二万五千人剩下不到一半——再守十天就守不住了。",
+      "D": "你上了山。兵书上写着居高临下，兵书上没写山上有没有水。"
+    },
+    "AI": {
+      "说明": "张郃五万倍道而来，利在速战：他的粮从关中运，路上走十五日，五万人一天吃五百石。马谡兵少，利在守：守住谷口，五万人展不开，拖到张郃粮尽，或者拖到诸葛亮的主力从祁山上来。所以这一仗不是谁能打，是谁先撑不住。",
+      "factions": {
+        "wei": {
+          "进取": 0.86,
+          "性情": 0.12,
+          "劫粮": 0.0
+        },
+        "shu": {
+          "进取": 0.35,
+          "性情": 0.3,
+          "劫粮": 0.3
+        }
+      },
+      "不取空城": [
+        "wei"
+      ],
+      "守拙": [
+        {
+          "faction": "wei",
+          "forbid": "攻城",
+          "至回合": 8,
+          "城坚不退": true,
+          "why": "张郃五万倍道而来，到了谷口却一次也不攻坚：他要的是那条水，不是那一圈栅。饥渴的营自己会开。"
+        }
+      ]
+    },
+    "评分": {
+      "胜局": 52,
+      "循史": 9,
+      "决断": 10,
+      "兵员": 17,
+      "后勤": 12
+    },
+    "评分注": "史书那条路是死路（上山、断水、下山死战），所以「胜局」压到 52 分，「循史」只占 8：照抄史书必然 0 分，而唯一的 S 在谷口，不在山上。",
+    "可扮演": [
+      {
+        "faction": "shu",
+        "fate": "败",
+        "stance": "守",
+        "brief": "两万五千人守街亭，对面五万。你要做的是让他展不开 —— 可他偏偏是张郃。",
+        "难度": "难",
+        "难由": "两万五对五万，对面是张郃的骑兵，你的任务只是让他展不开 —— 一个错就没有第二个"
+      },
+      {
+        "faction": "wei",
+        "fate": "胜",
+        "stance": "攻",
+        "brief": "五万人从陈仓来，街亭在两百里外。马谡已经先到了 —— 问题是他把营扎在了哪里。",
+        "难度": "易",
+        "难由": "五万对两万五，骑兵急行、路在你这边 —— 赶到就是赢"
+      }
+    ],
+    "镜像整备": 1,
+    "镜像整备注": "大军初至，前 1 旬在途未集 —— 先定方略，再言攻城"
+  },
+  "factions": {
+    "shu": {
+      "id": "shu",
+      "name": "蜀汉",
+      "ruler": "刘禅",
+      "color": "#a2594a",
+      "morale_base": 72,
+      "traits": {
+        "据险": 1.22,
+        "兵精": 1.05
+      }
+    },
+    "wei": {
+      "id": "wei",
+      "name": "魏",
+      "ruler": "曹叡",
+      "color": "#4a6b8a",
+      "morale_base": 74,
+      "traits": {
+        "骑战": 1.15,
+        "兵多": 1.12
+      }
+    }
+  },
+  "cities": {
+    "qishan": {
+      "id": "qishan",
+      "name": "祁山",
+      "faction_id": "shu",
+      "x": 3,
+      "y": 12,
+      "wall": 60,
+      "farmland": 2,
+      "population": 18000,
+      "store": 220,
+      "terrain": "关"
+    },
+    "jieting": {
+      "id": "jieting",
+      "name": "街亭",
+      "faction_id": "shu",
+      "x": 7,
+      "y": 9,
+      "wall": 78,
+      "farmland": 1,
+      "population": 8000,
+      "store": 120,
+      "terrain": "关"
+    },
+    "lieliucheng": {
+      "id": "lieliucheng",
+      "name": "列柳城",
+      "faction_id": "shu",
+      "x": 11,
+      "y": 10,
+      "wall": 45,
+      "farmland": 1,
+      "population": 5000,
+      "store": 60,
+      "terrain": "关"
+    },
+    "shanggui": {
+      "id": "shanggui",
+      "name": "上邽",
+      "faction_id": "wei",
+      "x": 4,
+      "y": 5,
+      "wall": 70,
+      "farmland": 3,
+      "population": 30000,
+      "store": 260,
+      "terrain": "原"
+    },
+    "jicheng": {
+      "id": "jicheng",
+      "name": "冀城",
+      "faction_id": "wei",
+      "x": 1,
+      "y": 2,
+      "wall": 50,
+      "farmland": 3,
+      "population": 22000,
+      "store": 180,
+      "terrain": "原"
+    },
+    "lueyang": {
+      "id": "lueyang",
+      "name": "略阳",
+      "faction_id": "wei",
+      "x": 11,
+      "y": 5,
+      "wall": 55,
+      "farmland": 2,
+      "population": 12000,
+      "store": 140,
+      "terrain": "关"
+    },
+    "chencang": {
+      "id": "chencang",
+      "name": "陈仓",
+      "faction_id": "wei",
+      "x": 14,
+      "y": 2,
+      "wall": 75,
+      "farmland": 4,
+      "population": 40000,
+      "store": 420,
+      "terrain": "关"
+    }
+  },
+  "armies": {
+    "ma_su": {
+      "id": "ma_su",
+      "name": "马谡中军",
+      "faction_id": "shu",
+      "troops": 16000,
+      "morale": 76,
+      "food": 18,
+      "fatigue": 0,
+      "commander": "马谡",
+      "command": 76,
+      "state": "防守",
+      "location": "jieting"
+    },
+    "li_sheng": {
+      "id": "li_sheng",
+      "name": "李盛部",
+      "faction_id": "shu",
+      "troops": 2000,
+      "morale": 70,
+      "food": 18,
+      "fatigue": 0,
+      "commander": "李盛",
+      "command": 66,
+      "state": "防守",
+      "location": "jieting"
+    },
+    "wang_ping": {
+      "id": "wang_ping",
+      "name": "王平部",
+      "faction_id": "shu",
+      "troops": 1000,
+      "morale": 80,
+      "food": 18,
+      "fatigue": 0,
+      "commander": "王平",
+      "command": 82,
+      "state": "防守",
+      "location": "jieting"
+    },
+    "gao_xiang": {
+      "id": "gao_xiang",
+      "name": "高翔部",
+      "faction_id": "shu",
+      "troops": 6000,
+      "morale": 72,
+      "food": 18,
+      "fatigue": 0,
+      "commander": "高翔",
+      "command": 74,
+      "state": "防守",
+      "location": "lieliucheng"
+    },
+    "zhang_he": {
+      "id": "zhang_he",
+      "name": "张郃前军",
+      "faction_id": "wei",
+      "troops": 32000,
+      "morale": 76,
+      "food": 20,
+      "fatigue": 12,
+      "commander": "张郃",
+      "command": 90,
+      "state": "发兵",
+      "location": "chencang"
+    },
+    "guo_huai": {
+      "id": "guo_huai",
+      "name": "郭淮部",
+      "faction_id": "wei",
+      "troops": 8000,
+      "morale": 72,
+      "food": 20,
+      "fatigue": 4,
+      "commander": "郭淮",
+      "command": 80,
+      "state": "防守",
+      "location": "shanggui"
+    },
+    "you_chu": {
+      "id": "you_chu",
+      "name": "游楚部",
+      "faction_id": "wei",
+      "troops": 5000,
+      "morale": 68,
+      "food": 20,
+      "fatigue": 0,
+      "commander": "游楚",
+      "command": 66,
+      "state": "防守",
+      "location": "jicheng"
+    },
+    "xu_miao": {
+      "id": "xu_miao",
+      "name": "徐邈部",
+      "faction_id": "wei",
+      "troops": 5000,
+      "morale": 70,
+      "food": 20,
+      "fatigue": 0,
+      "commander": "徐邈",
+      "command": 70,
+      "state": "防守",
+      "location": "chencang"
+    }
+  },
+  "supply": {
+    "shu": {
+      "stock": 700,
+      "capacity": 1200,
+      "route": 0.95,
+      "hub": "qishan"
+    },
+    "wei": {
+      "stock": 760,
+      "capacity": 1600,
+      "route": 0.92,
+      "hub": "chencang"
+    }
+  },
+  "script": {
+    "beats": [
+      {
+        "id": "nanshan",
+        "turn": 1,
+        "title": "陇坻",
+        "text": "建兴六年二月。你到街亭的时候，张郃还在陈仓以东，还有十天路程。你有一整天看地形。两边是山，中间一条谷，谷底一条水，水从西往东流。谷口宽不到二里，两万人横过来刚好把路堵死——可是堵在这里，五万人一冲，前排就得用身子去顶。南山在左手，坡陡，山顶平，能扎营。站在山顶往下看，谷里的人像一条线。",
+        "options": [
+          {
+            "id": "shangshan",
+            "label": "上南山据险：居高临下，势如破竹",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "shangshan"
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 4
+              }
+            ],
+            "reply": "你把营扎在山上。兵士往山上背土木，背了一天，都说这地势好——从上面推石头下去都能砸死人。王平在马上看了很久，没有说话。他后来只说了一句：山上没有井。"
+          },
+          {
+            "id": "dangdao",
+            "label": "当道扎营，据险守谷口，不使一骑得过",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "dangdao"
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 2
+              }
+            ],
+            "reply": "你把营横在谷口，前营到后营一里半，左右两翼都贴着山脚。这不是兵书上最漂亮的那一句，但兵书上还有一句：先为不可胜，以待敌之可胜。李盛问：不上山，万一他冲开怎么办。你说：他冲开，我们背后还有一道；他冲不开，他就得在这条谷里住下来。"
+          }
+        ]
+      },
+      {
+        "id": "wangping",
+        "turn": 2,
+        "title": "王平",
+        "text": "王平来了。他是巴西宕渠人，小时候养在外祖父家，姓何，后来改回王；识的字不超过十个，从曹操那边降过来的，汉中之战时还是个校尉。他说话很直：舍水上山，若贼断我汲道，不战自溃。请你分兵，他下山去守道口。他只要一千人。",
+        "options": [
+          {
+            "id": "bie",
+            "label": "分兵一千，使王平别屯道口，鸣鼓自守",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "wangping"
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 2
+              }
+            ],
+            "reply": "你给了他一千人。他下山，在道口另立一营，把鼓架起来。你说：一千人够吗。他说：够了，我又不打。你当时没听懂这句话，后来懂了。"
+          },
+          {
+            "id": "quan",
+            "label": "不听：我据险而守，他上得来吗",
+            "historical": false,
+            "requires": {
+              "flag": "shangshan",
+              "why": "营已在山上，这话只能对自己说一遍"
+            },
+            "effects": [
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": -2
+              }
+            ],
+            "reply": "你说：我据险而守，他断我汲道？他能上山吗。王平不再说话。他站在帐外，往谷底那条水上看了很久。他识不了几个字，可他会看水。"
+          },
+          {
+            "id": "dang",
+            "label": "给他三千，专守汲道：水在，人在",
+            "historical": false,
+            "requires": {
+              "flag": "dangdao",
+              "why": "营在谷口，水就在营后，用不着另派人"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "shuikou"
+              },
+              {
+                "type": "troops",
+                "army": "ma_su",
+                "delta": -3000
+              },
+              {
+                "type": "troops",
+                "army": "wang_ping",
+                "delta": 2000
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 3
+              }
+            ],
+            "reply": "你说：一千人太少，给你三千，水一天断，你提头来见。他愣了一下——他准备了一肚子话要说为什么水要紧，你一句都没让他说。三千人是从中军抽的，里头有一千是刚从山上撤下来、还没喘匀气的；走到水口，那一千就散了一半。你的营薄了一线，他的营也厚不起来了。"
+          }
+        ]
+      },
+      {
+        "id": "zhanghe",
+        "turn": 3,
+        "title": "张郃至",
+        "text": "张郃到了。五万人停在谷外，没有立刻攻。他的斥候绕着山看了一整天，看到的是什么，你猜得到。第二天天亮，他的兵动了——没有往你的营来，往上游去。",
+        "options": [
+          {
+            "id": "duanshui",
+            "label": "他要断水。下山夺汲道",
+            "historical": true,
+            "requires": {
+              "flag": "shangshan",
+              "why": "营在谷口，水在营后，他要断也断不着"
+            },
+            "effects": [
+              {
+                "type": "move",
+                "army": "zhang_he",
+                "city": "jieting"
+              },
+              {
+                "type": "flag",
+                "name": "duanshui"
+              },
+              {
+                "type": "morale",
+                "army": "ma_su",
+                "delta": -18
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": -6
+              },
+              {
+                "type": "troops",
+                "army": "li_sheng",
+                "delta": -800
+              }
+            ],
+            "reply": "你派李盛下山。他冲到半坡就被射回来了，折了八百人，水边一个人也没剩下。张郃没有追——他不用追，水已经在他手里了。"
+          },
+          {
+            "id": "qishan",
+            "label": "连夜弃山，全军下到谷口，与王平合营",
+            "historical": false,
+            "requires": {
+              "flag": "wangping",
+              "why": "山下没有营接应，此刻下山就是被人追着砍"
+            },
+            "effects": [
+              {
+                "type": "move",
+                "army": "zhang_he",
+                "city": "jieting"
+              },
+              {
+                "type": "flag",
+                "name": "dangdao"
+              },
+              {
+                "type": "flag",
+                "name": "kouguan"
+              },
+              {
+                "type": "troops",
+                "army": "ma_su",
+                "delta": -4500
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": -10
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": 4
+              }
+            ],
+            "reply": "半夜，你把兵从山上带下来。王平在道口举着火把等，火把只点了三支——他怕张郃看见。山道只容两人并行，前队到了谷底，后队的火把还在半山腰；中间有人踩空，有人把伤兵放在路边再也没回来，有人趁黑投了魏营。天亮清点，应到一万四，站在谷口的不满一万一。山上那道挖了一半的壕沟，还空在那里。这一夜没有人说话，包括你自己。"
+          },
+          {
+            "id": "kouguan",
+            "label": "严守谷口，他来攻就让他填沟",
+            "historical": false,
+            "requires": {
+              "flag": "dangdao",
+              "why": "营在谷口，水在营后，他要断也断不着"
+            },
+            "effects": [
+              {
+                "type": "move",
+                "army": "zhang_he",
+                "city": "jieting"
+              },
+              {
+                "type": "flag",
+                "name": "kouguan"
+              },
+              {
+                "type": "troops",
+                "army": "zhang_he",
+                "delta": -3500
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -12
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 4
+              }
+            ],
+            "reply": "他的骑兵在谷口展不开，前排挤成一团，后排还在往里推。推到午后，退了。谷口前留下三千多具尸首，一半是他自己的人挤倒踩死的。"
+          }
+        ]
+      },
+      {
+        "id": "ke",
+        "turn": 4,
+        "title": "耗",
+        "text": "第四天。两边都没有动。张郃在谷外换马、修车，不攻——他在等一件比进攻更省力的事。你也在等：等他粮尽，或者等祁山的方向来一支兵。谁的营里先传出「没有」这两个字，这一仗就结束了。",
+        "options": [
+          {
+            "id": "xiazhan",
+            "label": "驱兵下山死战，夺回水源",
+            "historical": true,
+            "requires": {
+              "flag": "duanshui",
+              "why": "水还在自己手里，用不着下山"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "xiazhan"
+              },
+              {
+                "type": "troops",
+                "army": "ma_su",
+                "delta": -5000
+              },
+              {
+                "type": "morale",
+                "army": "ma_su",
+                "delta": -24
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": -6
+              }
+            ],
+            "reply": "兵士开始喝马血的时候，你下令下山。二万人从山坡上往下冲，冲到自己挖的壕沟前就已经散了——上山的时候挖的沟，现在挡住了自己。张郃的骑兵从两翼合上来。"
+          },
+          {
+            "id": "shou",
+            "label": "补栅、抬伤兵，等他再攻",
+            "historical": false,
+            "requires": {
+              "flag": "kouguan",
+              "why": "营在山上，栅补不补都一样——人在山上，水在谷底"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "shou"
+              },
+              {
+                "type": "troops",
+                "army": "zhang_he",
+                "delta": -4500
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -14
+              },
+              {
+                "type": "troops",
+                "army": "ma_su",
+                "delta": -1200
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 2
+              }
+            ],
+            "reply": "第二天的攻比第一天短。他把骑兵留在后面，用步卒填沟，填到一半就收兵了。你的伤兵抬下去，栅补上。夜里你听见谷外有马在叫，叫得很乱——他的马也没有草了。"
+          }
+        ]
+      },
+      {
+        "id": "lieliucheng",
+        "turn": 5,
+        "title": "列柳城",
+        "text": "郭淮从上邽出来了。他没有打街亭，他打列柳城——高翔在那里，六千人。高翔遣人来告急：郭淮八千人到了城下，再不来，列柳城就没了。你知道他为什么打那里：列柳城一丢，街亭的东北就空了。",
+        "options": [
+          {
+            "id": "jiu",
+            "label": "分兵往救：李盛带三千人去",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "jiuyuan"
+              },
+              {
+                "type": "troops",
+                "army": "li_sheng",
+                "delta": -1500
+              },
+              {
+                "type": "troops",
+                "army": "gao_xiang",
+                "delta": -2000
+              },
+              {
+                "type": "city",
+                "city": "lieliucheng",
+                "faction": "wei"
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": -8
+              }
+            ],
+            "reply": "李盛带三千人去了，半路被郭淮的游骑截住，折了两千。列柳城当天就破了，高翔带着残兵往街亭跑。你东北那一片，现在是空的。"
+          },
+          {
+            "id": "qi",
+            "label": "弃列柳城，专守街亭，不出一兵",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "qicheng"
+              },
+              {
+                "type": "city",
+                "city": "lieliucheng",
+                "faction": "wei"
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": -4
+              },
+              {
+                "type": "troops",
+                "army": "gao_xiang",
+                "delta": -1500
+              }
+            ],
+            "reply": "你没有派兵。高翔守了一天，弃城往西走，六千人剩下五千。他回来的时候没有看你。你知道他在想什么：六千人守一座城，你连三千都不肯给。可你也知道：这条谷要是丢了，六千人谁都不用回来。"
+          }
+        ]
+      },
+      {
+        "id": "liang",
+        "turn": 6,
+        "title": "粮车",
+        "text": "斥候回来了，说了三件事：张郃的粮车三天没到；关中到略阳的道上，民夫开始逃；他的营里在杀马。五万人一天吃五百石，从陈仓运到街亭，路上要走十五天——他比你还急。",
+        "options": [
+          {
+            "id": "tuwei",
+            "label": "突围，往祁山方向走，能走多少算多少",
+            "historical": true,
+            "requires": {
+              "flag": "xiazhan",
+              "why": "谷口还在手里，此刻突围等于把街亭让出去"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "tuwei"
+              },
+              {
+                "type": "troops",
+                "army": "ma_su",
+                "delta": -2500
+              },
+              {
+                "type": "morale",
+                "army": "ma_su",
+                "delta": -10
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": -8
+              }
+            ],
+            "reply": "你带着剩下的人往西南走。张郃没有追——他不用追，路上没有水。走到祁山，二万五千人剩下不到六千。李盛没有跟上来。"
+          },
+          {
+            "id": "dai",
+            "label": "再守一旬：他的粮比我们先断",
+            "historical": false,
+            "requires": {
+              "flag": "shou",
+              "why": "营还没立稳，说这话只是给自己壮胆"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "dailiang"
+              },
+              {
+                "type": "supply",
+                "faction": "wei",
+                "delta": -180
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -16
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 2
+              }
+            ],
+            "reply": "你让人把谷口前的尸首拖走，把沟再挖深一尺。第五天，他的营里开始有兵往东走——不是逃，是回去背粮。第六天，他的马杀了一半。"
+          }
+        ]
+      },
+      {
+        "id": "san",
+        "turn": 7,
+        "title": "散",
+        "text": "第七天。两边都在数自己还剩什么：他数马，你数人。马杀了还有肉，人跑了就什么都没有了。",
+        "options": [
+          {
+            "id": "shandis",
+            "label": "山上的兵已经不听号令了",
+            "historical": true,
+            "requires": {
+              "flag": "tuwei",
+              "why": "还有一仗没打完"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "shandis"
+              },
+              {
+                "type": "morale",
+                "army": "ma_su",
+                "delta": -14
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": -4
+              },
+              {
+                "type": "state",
+                "army": "ma_su",
+                "state": "溃散",
+                "why": "士卒离散，将校不能止"
+              }
+            ],
+            "reply": "第七天，山上的营先散的不是队形，是号令。你传下去的话，走到第三营就传不动了；有些人自己往下走，走到半坡被张郃的游骑截住；有些人干脆坐着不动。谷口那边，王平把鼓敲起来，一千人站着没动——他那边有水。"
+          },
+          {
+            "id": "zaigong",
+            "label": "他最后一次攻，顶住这一下",
+            "historical": false,
+            "requires": {
+              "flag": "dailiang",
+              "why": "还没守到他粮尽，此刻谈不上最后一攻"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "zaigong"
+              },
+              {
+                "type": "troops",
+                "army": "zhang_he",
+                "delta": -4000
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -12
+              },
+              {
+                "type": "troops",
+                "army": "ma_su",
+                "delta": -900
+              }
+            ],
+            "reply": "他把剩下能打的都推上来了，攻了一个上午。谷口前的尸首堆到齐腰高，他的兵踩着尸首往上爬，爬到最后自己退了。退的时候没有人追，你的人也站不起来了。"
+          }
+        ]
+      },
+      {
+        "id": "shoubing",
+        "turn": 8,
+        "title": "收",
+        "text": "第八天早上。谷外的营空了——不是拔营走的，是散完的：夜里走一批，早上走一批，最后连鼓都没人敲。你的斥候跟出去二十里，回来说：道上全是他的兵，往东走，没有队形。",
+        "options": [
+          {
+            "id": "hui",
+            "label": "收兵。街亭还在我手里，够了",
+            "historical": false,
+            "requires": {
+              "flag": "zaigong",
+              "why": "他还没退，收什么兵"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "tui"
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -26
+              },
+              {
+                "type": "troops",
+                "army": "zhang_he",
+                "delta": -6000
+              },
+              {
+                "type": "state",
+                "army": "zhang_he",
+                "state": "溃散",
+                "why": "粮尽，士卒逃散，不能止"
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 10
+              }
+            ],
+            "reply": "你让人把谷口前的尸首埋了，把水口重新围起来。王平来报：各营收拢的散兵，一共一千七百人。你说：够了。他站在那里没走，很久才说了一句：那天在山下，我听见水响。"
+          },
+          {
+            "id": "zhui",
+            "label": "追出去三十里，能杀多少算多少",
+            "historical": false,
+            "requires": {
+              "flag": "zaigong",
+              "why": "他还没退，追谁"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "zhui"
+              },
+              {
+                "type": "morale",
+                "faction": "wei",
+                "delta": -26
+              },
+              {
+                "type": "troops",
+                "army": "zhang_he",
+                "delta": -14000
+              },
+              {
+                "type": "state",
+                "army": "zhang_he",
+                "state": "溃散",
+                "why": "粮尽，士卒逃散，不能止"
+              },
+              {
+                "type": "troops",
+                "army": "ma_su",
+                "delta": -2500
+              },
+              {
+                "type": "morale",
+                "faction": "shu",
+                "delta": 6
+              }
+            ],
+            "reply": "你追了三十里。他的后队回头打了一场，打得很难看——饿着肚子的人拼命，比吃饱的人更狠。折了两千五百人，换他八千。可这一路追下去，关中到略阳的道上，三个月不会有魏军的粮车。"
+          }
+        ],
+        "shiwai": true
+      }
+    ],
+    "mirror": {
+      "wei": [
+        {
+          "id": "m_chujing",
+          "turn": 1,
+          "title": "出陈仓",
+          "text": "街亭急报：蜀军已至。诸将请急趋，也有人请待郭淮会师。",
+          "options": [
+            {
+              "id": "ji",
+              "label": "急趋街亭，昼夜兼行",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "move",
+                  "army": "zhang_he",
+                  "city": "lueyang"
+                },
+                {
+                  "type": "troops",
+                  "army": "zhang_he",
+                  "delta": -500
+                },
+                {
+                  "type": "morale",
+                  "faction": "wei",
+                  "delta": 5
+                },
+                {
+                  "type": "flag",
+                  "name": "jiqu"
+                }
+              ],
+              "reply": "五万人昼夜兼行，两百里走了五天。到略阳的时候，马谡的营已经在山上了。"
+            },
+            {
+              "id": "wen",
+              "label": "稳步而进，先据略阳",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "move",
+                  "army": "zhang_he",
+                  "city": "lueyang"
+                },
+                {
+                  "type": "morale",
+                  "faction": "wei",
+                  "delta": 2
+                }
+              ],
+              "reply": "你按着辎重走。到略阳时，蜀军的营垒已经立好了 —— 可你的兵也歇足了。"
+            },
+            {
+              "id": "dai",
+              "label": "待郭淮会师，合兵而后进",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "move",
+                  "army": "zhang_he",
+                  "city": "lueyang"
+                },
+                {
+                  "type": "move",
+                  "army": "guo_huai",
+                  "city": "lueyang"
+                },
+                {
+                  "type": "morale",
+                  "faction": "wei",
+                  "delta": 3
+                },
+                {
+                  "type": "supply",
+                  "faction": "wei",
+                  "delta": -80
+                }
+              ],
+              "reply": "郭淮的八千人到了略阳。五万八对两万五 —— 可马谡也多了一旬的时间。"
+            }
+          ]
+        },
+        {
+          "id": "m_jieting",
+          "turn": 3,
+          "title": "街亭",
+          "text": "蜀军屯于南山，不在当道。诸将请攻。",
+          "options": [
+            {
+              "id": "duanshui",
+              "label": "断其汲道，围而不攻",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": -20
+                },
+                {
+                  "type": "troops",
+                  "army": "ma_su",
+                  "delta": -3000
+                },
+                {
+                  "type": "flag",
+                  "name": "duanshui"
+                }
+              ],
+              "reply": "你把山围了，把水断了。第三天，山上开始有人往下跑。"
+            },
+            {
+              "id": "gong",
+              "label": "强攻营垒，一鼓而下",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "ma_su",
+                  "delta": -4000
+                },
+                {
+                  "type": "troops",
+                  "army": "zhang_he",
+                  "delta": -3000
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": 2
+                }
+              ],
+              "reply": "仰攻。山上滚木擂石下来，你折了三千 —— 可蜀军的营盘也松了。"
+            },
+            {
+              "id": "rao",
+              "label": "绕道断其粮",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "supply",
+                  "faction": "shu",
+                  "delta": -200
+                },
+                {
+                  "type": "route",
+                  "faction": "shu",
+                  "delta": -0.3
+                }
+              ],
+              "reply": "你绕到祁山道上，烧了三十车粮。山上的兵，从今天起要数着米吃。"
+            }
+          ]
+        },
+        {
+          "id": "m_zhui",
+          "turn": 6,
+          "title": "追击",
+          "text": "蜀军溃散，弃甲而走。诸将请追。",
+          "options": [
+            {
+              "id": "zhui",
+              "label": "追至，大破之",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "ma_su",
+                  "delta": -8000
+                },
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": -15
+                },
+                {
+                  "type": "troops",
+                  "army": "gao_xiang",
+                  "delta": -4000
+                }
+              ],
+              "reply": "你追了三十里。马谡的兵散在山道上，收都收不拢。"
+            },
+            {
+              "id": "shou",
+              "label": "取街亭而止，不追",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "shu",
+                  "delta": -8
+                },
+                {
+                  "type": "morale",
+                  "faction": "wei",
+                  "delta": 3
+                }
+              ],
+              "reply": "你停在街亭。陇道断了 —— 诸葛亮的主力，从此回不了汉中。"
+            },
+            {
+              "id": "lie",
+              "label": "分兵取列柳城",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "gao_xiang",
+                  "delta": -5000
+                },
+                {
+                  "type": "city",
+                  "city": "lieliucheng",
+                  "faction": "wei"
+                }
+              ],
+              "reply": "列柳城也拿下了。高翔的六千人，只跑出去一千。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1692 @@
+{
+  "id": "xiangfan",
+  "name": "襄樊之战",
+  "year": 219,
+  "max_turn": 10,
+  "intro": "关羽以荆州三万众围曹仁于樊城，借汉水之暴涨，一夕没于禁七军，威震华夏。可他的根在江陵，而江陵的守将正在算另一笔账——这一仗打到最后，比的不是樊城几时破，是他回头的时候城还在不在。",
+  "terrain": "荆襄",
+  "weather": "雨",
+  "prologue": {
+    "kicker": "汉 建 安 二 十 四 年 · 公 元 二 一 九 年",
+    "lead": "建安二十四年，刘备取了汉中，进位汉中王，拜关羽为前将军、假节钺。这是关羽一生里权力最大的一年——荆州三郡的军政钱粮，全在他一个人手上。也是同一年，他带走了荆州几乎所有的兵，去打樊城。樊城离江陵四百里，中间隔一条汉水。水涨起来的时候，它帮了关羽一个大忙；等到关羽要回头，这条水路已经归了别人。",
+    "timeline": [
+      {
+        "when": "建安二十四年 · 五月",
+        "what": "刘备定汉中，自称汉中王，拜关羽前将军、假节钺。荆州事无大小，一决于羽。"
+      },
+      {
+        "when": "建安二十四年 · 七月",
+        "what": "关羽留南郡太守糜芳守江陵、将军傅士仁屯公安，自率荆州之众北攻曹仁于樊。曹仁人马数千，城不没者数板。"
+      },
+      {
+        "when": "建安二十四年 · 八月",
+        "what": "大霖雨十余日，汉水暴溢，平地水数丈。于禁所督七军三万人皆没。禁降，羽斩将军庞德。"
+      },
+      {
+        "when": "建安二十四年 · 九月",
+        "what": "梁、郏、陆浑群盗遥受羽印号，为之支党。羽威震华夏。曹操议徙许都以避其锐。司马懿、蒋济曰：可劝权蹑其后，许割江南以封权，则樊围自解。"
+      },
+      {
+        "when": "建安二十四年 · 十月",
+        "what": "吕蒙称病还建业，陆逊代屯陆口。逊致书关羽，辞甚卑下。羽览书，意大安，稍撤荆州守兵以赴樊。"
+      },
+      {
+        "when": "建安二十四年 · 闰十月",
+        "what": "吕蒙至寻阳，尽伏精兵于船中，使白衣摇橹，作商贾人服。羽所置江边屯候尽收缚之。傅士仁、糜芳皆降，江陵入吴。"
+      }
+    ],
+    "stake": "荆州是关羽的根。三万人围樊城，粮从江陵来；可守江陵的糜芳怕他，守公安的傅士仁恨他。",
+    "order": "你执关羽。荆州之众三万：你与本部二万六千（关平随军），糜芳二千五守江陵，傅士仁千五守公安。曹仁九千守樊城，于禁七军三万六千（庞德为先锋）屯樊北，徐晃万五自宛城来。吕蒙万六屯陆口。"
+  },
+  "history": {
+    "title": "襄樊始末",
+    "lead": "建安二十四年，关羽围樊城，水淹七军，威震华夏。四个月后，他死在临沮，荆州归吴。这一仗他每一步都做对了，所以才会输。",
+    "chapters": [
+      {
+        "when": "建安二十四年 · 五月",
+        "title": "假节钺",
+        "text": "刘备取汉中，进位汉中王，拜关羽为前将军、假节钺。假节钺是什么意思：荆州境内，他可以先斩后奏。关羽的生年史书不载，这一年他年近六十。从涿郡跟着刘备出来，走了三十多年，终于有了一块自己的地盘。地盘是荆州三郡——南郡、武陵、零陵，加上一个名义上借来的荆州。这块地夹在曹操和孙权中间，北边是樊城、襄阳，东边是孙权的江夏。他守着它，也困在它里面。"
+      },
+      {
+        "when": "建安二十四年 · 七月",
+        "title": "樊城之下",
+        "text": "关羽留糜芳守江陵、傅士仁屯公安，自率荆州之众北攻樊城。曹仁人马数千，守城，城不没者数板。满宠劝曹仁：山水速疾，冀其不久。若弃城去，洪河以南非复国家有也。曹仁乃沉白马，与军人盟誓，示以必死。关羽围数重，外内断绝，城中粮食欲尽，救兵不至——樊城其实已经撑不住了，只是还没塌。"
+      },
+      {
+        "when": "建安二十四年 · 八月",
+        "title": "七军皆没",
+        "text": "曹操遣于禁督七军三万人救樊，庞德为先锋。于禁屯樊北十里。八月，大霖雨十余日，汉水暴溢，平地水数丈。于禁的七军是步兵骑兵，扎在樊北的低地上，一夜之间全泡在水里，无处可走。关羽有水军——荆州的水军是他真正的本钱，从江陵顺汉水上来，乘大船就攻之。七军皆没。于禁降，庞德立而不跪，骂不绝口，遂斩之。"
+      },
+      {
+        "when": "建安二十四年 · 九月",
+        "title": "威震华夏",
+        "text": "三万人没了，樊城成了一座孤岛。梁、郏、陆浑的群盗都遥受关羽的印号，做他的支党；自许都以南，百姓扰扰。曹操在洛阳，议徙许都以避其锐。这是关羽一生里最亮的一个月——一个荆州的守将，逼得当朝丞相想搬家。司马懿和蒋济拦住曹操：刘备、孙权外亲内疏，关羽得志，权必不愿也。可遣人劝权蹑其后，许割江南以封权，则樊围自解。曹操听了。这一计不用一兵一卒，用的是关羽背后那道墙的裂缝。"
+      },
+      {
+        "when": "建安二十四年 · 十月",
+        "title": "一封卑辞的信",
+        "text": "吕蒙称病还建业，孙权问谁能代，蒙曰：陆逊意思深长，才堪负重，观其规虑，终可大任。陆逊到陆口，先给关羽写了一封信：前承观衅而动，以律行师，小举大克，一何巍巍……仆书生疏迟，忝所不堪，喜邻威德，乐自倾尽。一封信，全是恭维，全是自贬。关羽看完，意大安，无复所嫌——他把荆州的守兵一批一批调去了樊城。这不是疏忽，这是判断：一个刚上任的偏将军，说话这么软，能有什么本事。"
+      },
+      {
+        "when": "建安二十四年 · 闰十月",
+        "title": "白衣",
+        "text": "吕蒙至寻阳，把精兵全藏在船舱里，让士兵穿上白衣摇橹，扮作商人，昼夜兼行。关羽在江边设的屯候，一个一个被收缚，所以关羽一点消息也没得到。船到南郡，傅士仁先降，糜芳随后。糜芳为什么降：关羽出军以来，芳、仁供给军资不悉相救，羽言「还当治之」，二人咸怀惧不安。孙权阴诱之，二人使人迎权。江陵城门开的时候，吕蒙没有杀一个人。"
+      },
+      {
+        "when": "建安二十四年 · 十一月",
+        "title": "家眷",
+        "text": "吕蒙入据江陵，尽得关羽及将士家属，皆抚慰之，约令军中不得干历人家，有所求取。关羽在回师的路上，几次派人来问，吕蒙都厚待来使，让他们在城里周游，家家致问，有的还带回家书。使者回去，将士私下相问，都知道家里没事，待遇比平时还好。于是关羽的兵，再无斗心。曹操遣徐晃救曹仁，晃扬声攻围头屯而密攻四冢，关羽自将五千出战，不利，退走，围遂解。"
+      },
+      {
+        "when": "建安二十四年 · 十二月",
+        "title": "麦城",
+        "text": "关羽还当阳，西保麦城。孙权使诱之，羽伪降，立幡旗为象人于城上，因遁走，兵皆解散，唯十余骑从。十二月，潘璋司马马忠获羽及子平于临沮，斩之。荆州遂入吴。这一仗里，关羽赢了所有该赢的仗：他围住了樊城，他淹了七军，他吓得曹操想迁都。他唯一没算到的是，那两座城里的守将，一个怕他的军法，一个恨他的轻慢——而他把自己所有的兵，都带到了四百里外。"
+      }
+    ],
+    "aftermath": "襄樊之战，关羽没有犯任何一个明显的错。围樊城是对的，借水势是对的，抽调守兵北上也算得过来——陆逊那封信写得太软，软到不像一个敌人写的。可这三个「对」叠在一起，就是江陵空了。这一仗真正的教训不是「骄兵必败」，是：**你打的是一个方向，你的根在另一个方向**。三万人围樊城的时候，江陵城里剩不到三千人；而吕蒙要的从来不是樊城，是那三千人守着的门。"
+  },
+  "rules": {
+    "粮草权重": 1.8,
+    "关键点": "jiangling",
+    "地名注": "樊城在汉水之北，襄阳在汉水之南，两城隔水相望；江陵是南郡治所，关羽的粮仓与家眷都在那里；公安在江陵下游，是荆州的东门；陆口在江东岸，吕蒙屯兵之处",
+    "史实约束": "关羽围樊城，水淹七军擒于禁斩庞德；吕蒙白衣渡江袭荆州，糜芳傅士仁降，羽败走麦城",
+    "玩家势力": "liu",
+    "内讧势力": "cao",
+    "内讧概率": 0.08,
+    "天时": {
+      "固定": "雨",
+      "why": "建安二十四年八月，大霖雨十余日，汉水暴溢。这一仗的天气不是花边，是胜负手——雨一停，于禁的七军就从水里爬出来了。"
+    },
+    "隐秘要地": {
+      "fancheng": {
+        "flag": "shuiyan",
+        "why": "樊城城不没者数板，曹仁沉白马盟誓，人马数千守得死。不借汉水之势，攻不动它。"
+      }
+    },
+    "评级注": {
+      "S": "你没照史书走 —— 所以江陵的门这一次是关着的。",
+      "A": "改动不大，只是把荆州的兵留在了荆州。史书上那两座城门，这一次没开。",
+      "B": "赢是赢了，可换了三四步打法，兵也折了不少。",
+      "C": "荆州保住了，别处丢得太多 —— 这一仗赢得不像赢。",
+      "D": "照史书走，就照史书的结局收场。这不是你打错了：那几步本来就通向这里。"
+    },
+    "AI": {
+      "说明": "曹操方以救樊为名，实欲待孙权袭羽之后，坐收其利；孙权方按兵陆口，等关羽把荆州的兵撤空。两家都在等，只有关羽在打。",
+      "factions": {
+        "cao": {
+          "进取": 0.42,
+          "性情": 0.22,
+          "劫粮": 0.25
+        },
+        "wu": {
+          "进取": 0.3,
+          "性情": 0.1,
+          "劫粮": 0.0
+        },
+        "liu": {
+          "进取": 0.7,
+          "性情": 0.35,
+          "劫粮": 0.45
+        }
+      },
+      "守拙": [
+        {
+          "faction": "cao",
+          "forbid": "攻城",
+          "至回合": 8,
+          "限攻": [
+            "weitou"
+          ],
+          "why": "曹仁被围在樊城，出不来；徐晃的救兵在建安二十四年十月才到。此前曹军只有一个动作：守。"
+        },
+        {
+          "faction": "wu",
+          "forbid": "攻城",
+          "至回合": 10,
+          "限攻": [
+            "gongan",
+            "jiangling"
+          ],
+          "城坚不退": true,
+          "why": "吕蒙白衣渡江，带的是藏在船舱里的精兵和商船，利在袭取，不利攻坚。江陵若闭门自守，他攻不动一座郡城 —— 史书上他拿下江陵，靠的是糜芳开门。"
+        },
+        {
+          "faction": "liu",
+          "forbid": "攻城",
+          "至回合": 12,
+          "限攻": [
+            "fancheng",
+            "xiangyang"
+          ],
+          "why": "关羽此来只为樊城、襄阳，不曾越过汉水去碰宛城与许都。"
+        }
+      ]
+    },
+    "可扮演": [
+      {
+        "faction": "liu",
+        "fate": "败",
+        "stance": "攻",
+        "brief": "你水淹七军，威震华夏。可江陵在你身后，而孙权一直在看。",
+        "难度": "中",
+        "难由": "樊城已城不没者数板、于禁七军尽没，声势在你这边 —— 但江陵公安守备是空的，孙权的信使已经在路上"
+      },
+      {
+        "faction": "cao",
+        "fate": "胜",
+        "stance": "守",
+        "brief": "樊城被围，于禁七军尽没。你手里还有徐晃的一万五 —— 但真正能解围的，是江南那个人。",
+        "难度": "难",
+        "难由": "七军尽没、樊城将破、许都已议迁都 —— 你手里能立刻动的只有徐晃那支新兵"
+      },
+      {
+        "faction": "wu",
+        "fate": "胜",
+        "stance": "攻",
+        "brief": "荆州在关羽身后，门是虚掩的。你要的从来不是樊城 —— 是江陵。",
+        "难度": "易",
+        "难由": "江陵、公安的守将本就不肯为关羽死战，主力全在樊城 —— 一万人够拿两座空城"
+      }
+    ],
+    "镜像整备": 1,
+    "镜像整备注": "大军初至，前 1 旬在途未集 —— 先定方略，再言攻城",
+    "胜局目标": [
+      {
+        "faction": "liu",
+        "cities": [
+          "fancheng"
+        ],
+        "note": "樊城在手"
+      },
+      {
+        "faction": "cao",
+        "cities": [
+          "fancheng"
+        ],
+        "note": "樊城不失"
+      },
+      {
+        "faction": "wu",
+        "cities": [
+          "jiangling",
+          "gongan"
+        ],
+        "note": "江陵、公安在手"
+      }
+    ]
+  },
+  "factions": {
+    "liu": {
+      "id": "liu",
+      "name": "关羽",
+      "ruler": "关羽",
+      "color": "#8a4f4f",
+      "morale_base": 72,
+      "traits": {
+        "兵精": 1.1,
+        "水战": 1.22
+      }
+    },
+    "cao": {
+      "id": "cao",
+      "name": "曹操",
+      "ruler": "曹操",
+      "color": "#4a7ba7",
+      "morale_base": 68,
+      "traits": {
+        "兵多": 1.15,
+        "据险": 1.08
+      }
+    },
+    "wu": {
+      "id": "wu",
+      "name": "孙权",
+      "ruler": "孙权",
+      "color": "#c08a3e",
+      "morale_base": 70,
+      "traits": {
+        "水战": 1.25,
+        "袭取": 1.1
+      }
+    }
+  },
+  "cities": {
+    "jiangling": {
+      "id": "jiangling",
+      "name": "江陵",
+      "faction_id": "liu",
+      "x": 1,
+      "y": 12,
+      "wall": 85,
+      "farmland": 3,
+      "population": 60000,
+      "store": 500
+    },
+    "gongan": {
+      "id": "gongan",
+      "name": "公安",
+      "faction_id": "liu",
+      "x": 5,
+      "y": 13,
+      "wall": 50,
+      "farmland": 1,
+      "population": 15000,
+      "store": 120
+    },
+    "maicheng": {
+      "id": "maicheng",
+      "name": "麦城",
+      "faction_id": "liu",
+      "x": 1,
+      "y": 7,
+      "wall": 40,
+      "farmland": 1,
+      "population": 8000,
+      "store": 60
+    },
+    "weitou": {
+      "id": "weitou",
+      "name": "围头",
+      "faction_id": "liu",
+      "x": 5,
+      "y": 6,
+      "wall": 55,
+      "farmland": 0,
+      "population": 2000,
+      "store": 60
+    },
+    "fancheng": {
+      "id": "fancheng",
+      "name": "樊城",
+      "faction_id": "cao",
+      "x": 9,
+      "y": 6,
+      "wall": 88,
+      "farmland": 2,
+      "population": 30000,
+      "store": 200
+    },
+    "xiangyang": {
+      "id": "xiangyang",
+      "name": "襄阳",
+      "faction_id": "cao",
+      "x": 11,
+      "y": 2,
+      "wall": 80,
+      "farmland": 3,
+      "population": 40000,
+      "store": 300
+    },
+    "wancheng": {
+      "id": "wancheng",
+      "name": "宛城",
+      "faction_id": "cao",
+      "x": 13,
+      "y": 10,
+      "wall": 70,
+      "farmland": 3,
+      "population": 50000,
+      "store": 400
+    },
+    "lukou": {
+      "id": "lukou",
+      "name": "陆口",
+      "faction_id": "wu",
+      "x": 9,
+      "y": 13,
+      "wall": 45,
+      "farmland": 1,
+      "population": 12000,
+      "store": 200,
+      "terrain": "水"
+    }
+  },
+  "armies": {
+    "guan_yu": {
+      "id": "guan_yu",
+      "name": "关羽中军",
+      "faction_id": "liu",
+      "troops": 26000,
+      "morale": 88,
+      "food": 30,
+      "fatigue": 0,
+      "commander": "关羽",
+      "command": 95,
+      "state": "发兵",
+      "location": "weitou"
+    },
+    "mi_fang": {
+      "id": "mi_fang",
+      "name": "糜芳部",
+      "faction_id": "liu",
+      "troops": 2500,
+      "morale": 58,
+      "food": 25,
+      "fatigue": 0,
+      "commander": "糜芳",
+      "command": 62,
+      "state": "防守",
+      "location": "jiangling"
+    },
+    "shi_ren": {
+      "id": "shi_ren",
+      "name": "傅士仁部",
+      "faction_id": "liu",
+      "troops": 1500,
+      "morale": 52,
+      "food": 20,
+      "fatigue": 0,
+      "commander": "傅士仁",
+      "command": 55,
+      "state": "防守",
+      "location": "gongan"
+    },
+    "cao_ren": {
+      "id": "cao_ren",
+      "name": "曹仁部",
+      "faction_id": "cao",
+      "troops": 9000,
+      "morale": 72,
+      "food": 18,
+      "fatigue": 0,
+      "commander": "曹仁",
+      "command": 86,
+      "state": "防守",
+      "location": "fancheng"
+    },
+    "yu_jin": {
+      "id": "yu_jin",
+      "name": "于禁七军",
+      "faction_id": "cao",
+      "troops": 36000,
+      "morale": 70,
+      "food": 30,
+      "fatigue": 0,
+      "commander": "于禁",
+      "command": 78,
+      "state": "防守",
+      "location": "fancheng"
+    },
+    "xu_huang": {
+      "id": "xu_huang",
+      "name": "徐晃部",
+      "faction_id": "cao",
+      "troops": 15000,
+      "morale": 78,
+      "food": 30,
+      "fatigue": 0,
+      "commander": "徐晃",
+      "command": 88,
+      "state": "防守",
+      "location": "wancheng"
+    },
+    "lv_meng": {
+      "id": "lv_meng",
+      "name": "吕蒙部",
+      "faction_id": "wu",
+      "troops": 16000,
+      "morale": 86,
+      "food": 30,
+      "fatigue": 0,
+      "commander": "吕蒙",
+      "command": 90,
+      "state": "防守",
+      "location": "lukou"
+    }
+  },
+  "supply": {
+    "liu": {
+      "stock": 800,
+      "capacity": 1500,
+      "route": 0.82,
+      "hub": "jiangling"
+    },
+    "cao": {
+      "stock": 900,
+      "capacity": 2000,
+      "route": 0.94,
+      "hub": "wancheng"
+    },
+    "wu": {
+      "stock": 500,
+      "capacity": 1200,
+      "route": 0.96,
+      "hub": "lukou"
+    }
+  },
+  "script": {
+    "note": "史实骨架 + 有限分叉。historical=true 的选项是史书上的选择 —— 在此役里，它多半通向败亡。",
+    "beats": [
+      {
+        "id": "beifa",
+        "turn": 1,
+        "title": "北伐",
+        "text": "建安二十四年七月，你拜前将军、假节钺，荆州事无大小一决于你。曹仁在樊城只有数千人，满宠说山水速疾，冀其不久——他赌的是雨季会过去。你把荆州的兵点了一遍：三万。留糜芳守江陵，傅士仁守公安，剩下的全带走。",
+        "options": [
+          {
+            "id": "beifa",
+            "label": "留糜芳守江陵，自率主力围樊城",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "beifa"
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": 6
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -3
+              }
+            ],
+            "reply": "出兵那日，江陵南门上一面旗，写着一个「糜」。你没有回头——樊城只有四百里，快的话，秋天就能回来。"
+          },
+          {
+            "id": "xianshou",
+            "label": "先固荆州，添兵江陵、公安，再图北伐",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "jingzhou_bei"
+              },
+              {
+                "type": "flag",
+                "name": "beifa"
+              },
+              {
+                "type": "troops",
+                "army": "guan_yu",
+                "delta": -2000
+              },
+              {
+                "type": "troops",
+                "army": "mi_fang",
+                "delta": 1200
+              },
+              {
+                "type": "troops",
+                "army": "shi_ren",
+                "delta": 800
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": -6
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": 4
+              }
+            ],
+            "reply": "你先在江陵留了两千兵，又把公安的城墙加高三尺。晚了一个月出兵，曹仁把城外的水门都筑上了——可你身后那两座城，从此不是空的了。"
+          }
+        ]
+      },
+      {
+        "id": "qijun",
+        "turn": 2,
+        "title": "七军",
+        "text": "曹操遣于禁督七军三万人救樊，庞德为先锋。于禁屯樊北十里，与庞德分营。庞德常曰：吾受国恩，义在效死。每战必先登，一箭射中你的额头。七军扎在樊北的低地上，营垒连绵十里——三万人，一眼望不到头。",
+        "options": [
+          {
+            "id": "qijun",
+            "label": "据高阜，敛兵不战，待其自困",
+            "historical": true,
+            "requires": {
+              "flag": "beifa",
+              "why": "未曾出兵，无从与七军相持"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "qijun"
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": 4
+              }
+            ],
+            "reply": "你把营往高处挪了半里，任庞德在下面骂。三万人一天的粮是三百石，于禁带的是三十天的——他要的是速战，你要的是等。"
+          },
+          {
+            "id": "banji",
+            "label": "乘其半渡，击之于汉水",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "banji"
+              },
+              {
+                "type": "troops",
+                "army": "yu_jin",
+                "delta": -2500
+              },
+              {
+                "type": "troops",
+                "army": "guan_yu",
+                "delta": -3000
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -4
+              }
+            ],
+            "reply": "于禁的兵多，半渡也不乱。你的前锋被压回水里，折了三千。回来的时候，雨已经下起来了。"
+          }
+        ]
+      },
+      {
+        "id": "dashui",
+        "turn": 3,
+        "title": "大水",
+        "text": "八月，大霖雨十余日，汉水暴溢，平地水数丈。于禁的七军是步骑，扎在樊北的洼地上，一夜之间全泡在水里，无处可走。你的水军从江陵顺汉水上来，大船就泊在营外——荆州的水军是你真正的本钱，二十年前你练的就是这个。",
+        "options": [
+          {
+            "id": "shuiyan",
+            "label": "乘大船就攻之，以水军蹙七军",
+            "historical": true,
+            "requires": {
+              "flag": "qijun",
+              "why": "未据高阜，自己的营也泡在水里"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "shuiyan"
+              },
+              {
+                "type": "troops",
+                "army": "yu_jin",
+                "delta": -28000
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -16
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": 10
+              }
+            ],
+            "reply": "七军没于水。三万人抱木而浮，剩下的八千在堤上，弓都拉不开。庞德的营扎在高处，还在射——他的箭射完了，就短兵接。"
+          },
+          {
+            "id": "qiangong",
+            "label": "不理会七军，趁雨直攻樊城",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "qiangong"
+              },
+              {
+                "type": "troops",
+                "army": "guan_yu",
+                "delta": -3500
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": -6
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": 2
+              }
+            ],
+            "reply": "雨里攻城，云梯陷在泥里。夯土的墙泡了水反而更结实——樊城的墙，越泡越硬。你的兵在城下泡了三天，七军在背后笑了三天。"
+          }
+        ]
+      },
+      {
+        "id": "xiangjiang",
+        "turn": 4,
+        "title": "降将",
+        "text": "于禁降。庞德被擒，立而不跪。你说：卿兄在汉中，我欲以卿为将，不早降何为？德骂曰：竖子，何谓降也！魏王带甲百万，威振天下。汝刘备庸才耳，岂能敌邪！我宁为国家鬼，不为贼将也。堤上还有八千人，泡在水里，等一句话。",
+        "options": [
+          {
+            "id": "shoujiang",
+            "label": "受于禁之降，斩庞德，尽虏七军送江陵",
+            "historical": true,
+            "requires": {
+              "flag": "shuiyan",
+              "why": "水势未成，七军尚在堤上结阵"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "weizhen"
+              },
+              {
+                "type": "troops",
+                "army": "yu_jin",
+                "delta": -8000
+              },
+              {
+                "type": "state",
+                "army": "yu_jin",
+                "state": "溃散",
+                "why": "于禁降，七军解甲"
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": 12
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -12
+              },
+              {
+                "type": "supply",
+                "faction": "liu",
+                "delta": 100
+              }
+            ],
+            "reply": "于禁降了，庞德死了。三万人被送到江陵——江陵的粮，从此要多养三万个嘴。你没想过这三万人的家眷，日后会是谁手里的一张牌。"
+          },
+          {
+            "id": "kengjiang",
+            "label": "尽坑七军，以绝后患",
+            "historical": false,
+            "requires": {
+              "flag": "shuiyan",
+              "why": "水势未成，七军尚在堤上结阵"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "kengjiang"
+              },
+              {
+                "type": "troops",
+                "army": "yu_jin",
+                "delta": -8000
+              },
+              {
+                "type": "state",
+                "army": "yu_jin",
+                "state": "溃散",
+                "why": "七军尽坑于樊北"
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": 4
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -8
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": 6
+              }
+            ],
+            "reply": "三万人埋在樊北的泥里。这一手没让曹军更怕你，只让江东得了话柄——孙权对使者说：关羽杀降，这样的人，可以与他共盟么。"
+          }
+        ]
+      },
+      {
+        "id": "weizhen",
+        "turn": 5,
+        "title": "威震华夏",
+        "text": "梁、郏、陆浑的群盗都遥受你的印号，做你的支党；自许都以南，百姓扰扰。曹操在洛阳议徙许都以避你的锐。细作来报：司马懿、蒋济拦住了他——刘备、孙权外亲内疏，关羽得志，权必不愿也。可遣人劝权蹑其后，许割江南以封权，则樊围自解。曹操听了。",
+        "options": [
+          {
+            "id": "weicheng",
+            "label": "乘胜围樊城，遣别将围襄阳",
+            "historical": true,
+            "requires": {
+              "flag": "weizhen",
+              "why": "未破七军，威名未立，围城只是徒耗"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "weicheng"
+              },
+              {
+                "type": "troops",
+                "army": "cao_ren",
+                "delta": -1500
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": 8
+              }
+            ],
+            "reply": "樊城围数重，内外断绝。城里的粮，吃到九月见底——曹仁开始杀马。你不知道许都那边有一封信已经发往江东，你只知道城快塌了。"
+          },
+          {
+            "id": "beishang",
+            "label": "乘胜北上，直取许都",
+            "historical": false,
+            "requires": {
+              "flag": "weizhen",
+              "why": "未破七军，不足以撼许都"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "beishang"
+              },
+              {
+                "type": "route",
+                "faction": "liu",
+                "delta": -0.18
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": 10
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -8
+              }
+            ],
+            "reply": "你往北走，许都以南处处响应。可你越往北，身后那条江就越空——从江陵运一石粮到许都城下，路上要吃两石。"
+          }
+        ]
+      },
+      {
+        "id": "zeqiu",
+        "turn": 6,
+        "title": "军资",
+        "text": "糜芳在江陵、傅士仁在公安，供给军资，不悉相救。你的军令传回去只有四个字：还当治之。二人咸怀惧不安。细作说，江东的使者已经进过公安的城门——他没说进去做什么，你也没问。",
+        "options": [
+          {
+            "id": "zeqiu",
+            "label": "责让糜芳、傅士仁，言还当治之",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "xianxi"
+              },
+              {
+                "type": "troops",
+                "army": "mi_fang",
+                "delta": -400
+              },
+              {
+                "type": "troops",
+                "army": "shi_ren",
+                "delta": -300
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": -3
+              }
+            ],
+            "reply": "四个字传回江陵，糜芳把府库的账本翻了三遍。他不是怕账——他是南郡太守，刘备的小舅子，他怕的是你那句「还当治之」。"
+          },
+          {
+            "id": "fuwei",
+            "label": "遣使抚慰，且分兵益其守",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "jingzhou_bei"
+              },
+              {
+                "type": "troops",
+                "army": "guan_yu",
+                "delta": -1500
+              },
+              {
+                "type": "troops",
+                "army": "mi_fang",
+                "delta": 1000
+              },
+              {
+                "type": "troops",
+                "army": "shi_ren",
+                "delta": 500
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": 4
+              }
+            ],
+            "reply": "使者带去江陵的不是军令，是三坛酒和一封手书。糜芳接了酒，江陵的城门从此每夜换三次岗——他还是怕你，但更怕别人。"
+          }
+        ]
+      },
+      {
+        "id": "beici",
+        "turn": 7,
+        "title": "卑辞",
+        "text": "吕蒙称病还建业，孙权问谁能代，蒙曰：陆逊意思深长，才堪负重，观其规虑，终可大任。陆逊到陆口，先给你写了一封信：前承观衅而动，以律行师，小举大克，一何巍巍……仆书生疏迟，忝所不堪，喜邻威德，乐自倾尽。通篇恭维，通篇自贬。",
+        "options": [
+          {
+            "id": "chebing",
+            "label": "信其无谋，稍撤荆州守兵以赴樊",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "chebing"
+              },
+              {
+                "type": "troops",
+                "army": "mi_fang",
+                "delta": -700
+              },
+              {
+                "type": "troops",
+                "army": "shi_ren",
+                "delta": -400
+              },
+              {
+                "type": "troops",
+                "army": "guan_yu",
+                "delta": 1100
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": 3
+              }
+            ],
+            "reply": "陆口那边一封接一封地恭维，江陵这边一队接一队地北上。城还是那座城，人少了——而你觉得，这才是对的：樊城差一口气，兵当然该往樊城去。"
+          },
+          {
+            "id": "liubing",
+            "label": "留兵守江陵，不起陆逊之诈",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "jingzhou_bei"
+              },
+              {
+                "type": "troops",
+                "army": "guan_yu",
+                "delta": -1200
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": -4
+              }
+            ],
+            "reply": "你把陆逊的信读了三遍。字越恭谨，越不对劲——一个刚接任的偏将军，何必把话说得这么低。你留下了两千人，樊城那边，只能再等一个月。"
+          }
+        ]
+      },
+      {
+        "id": "bairi",
+        "turn": 8,
+        "title": "白衣",
+        "text": "吕蒙至寻阳，尽伏精兵于船中，使白衣摇橹，作商贾人服，昼夜兼行。你在江边设的屯候，一个一个被收缚，所以你一点消息也没得到。船到南郡，傅士仁在公安，糜芳在江陵，两座城门，两副心思。",
+        "options": [
+          {
+            "id": "bairi",
+            "label": "二将开门出降，江陵入吴",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "jingzhou_shi"
+              },
+              {
+                "type": "city",
+                "city": "gongan",
+                "faction": "wu"
+              },
+              {
+                "type": "city",
+                "city": "jiangling",
+                "faction": "wu"
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": -16
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": 8
+              },
+              {
+                "type": "route",
+                "faction": "liu",
+                "delta": -0.35
+              }
+            ],
+            "reply": "傅士仁先降，糜芳随后。江陵城门开的时候，吕蒙没有杀一个人——他把你的将士家眷都安置好了，一个个问寒问暖。"
+          },
+          {
+            "id": "jushou",
+            "label": "糜芳、傅士仁闭城拒守",
+            "historical": false,
+            "requires": {
+              "flag": "jingzhou_bei",
+              "why": "荆州守兵已撤，城中空虚，二将无胆拒守"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "jingzhou_cun"
+              },
+              {
+                "type": "troops",
+                "army": "mi_fang",
+                "delta": -600
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": 8
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -8
+              }
+            ],
+            "reply": "糜芳闭了城门。吕蒙的船在江上停了三天——他算准了城里没人，没算准糜芳这一次没开门。三天的雨，把白衣都泡透了。"
+          }
+        ]
+      },
+      {
+        "id": "xuhuang",
+        "turn": 9,
+        "title": "长驱直入",
+        "text": "曹操自洛阳南征，驻摩陂，遣徐晃救曹仁。徐晃的兵多是新募，他不敢硬碰，于是扬声当攻围头屯，而密攻四冢。四冢是你围城的骨架——四冢一破，围就散了。",
+        "options": [
+          {
+            "id": "yingzhan",
+            "label": "自将步骑五千出战",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "yingzhan"
+              },
+              {
+                "type": "troops",
+                "army": "guan_yu",
+                "delta": -5000
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": -10
+              }
+            ],
+            "reply": "徐晃长驱直入，一路踏穿你围城的营垒。五千人退回来，剩不到三千——胡修、傅方都死了。你第一次觉得，樊城也许攻不下来。"
+          },
+          {
+            "id": "tuishou",
+            "label": "退保围头，收紧营垒，不与交锋",
+            "historical": false,
+            "requires": {
+              "flag": "jingzhou_bei",
+              "why": "后路已空，退保围头就是把自己关在樊城与江陵之间"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "kunfan"
+              },
+              {
+                "type": "troops",
+                "army": "guan_yu",
+                "delta": -600
+              },
+              {
+                "type": "troops",
+                "army": "cao_ren",
+                "delta": -2200
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -12
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": 4
+              }
+            ],
+            "reply": "你不迎战，只是把围城的营垒又收紧了一圈。徐晃在外面绕了七天，找不到缝。樊城里的粮，已经吃到最后一斗——曹仁开始杀马，然后开始煮弩。"
+          },
+          {
+            "id": "nangui",
+            "label": "解围南归，回救荆州",
+            "historical": false,
+            "requires": {
+              "flag": "jingzhou_shi",
+              "why": "荆州无恙，此围正紧，解围何往"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "huishi"
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": -6
+              },
+              {
+                "type": "morale",
+                "faction": "wu",
+                "delta": -4
+              }
+            ],
+            "reply": "围解了。你带着三万人往回走，走到半路，才知道江陵的城门早已换了旗号——你亲手送走的三万俘虏，正站在城头看着你。"
+          }
+        ]
+      },
+      {
+        "id": "maicheng",
+        "turn": 10,
+        "title": "麦城",
+        "text": "十二月，你在麦城。城小，兵散，粮尽。孙权使人来诱降，你伪许之，立幡旗、作象人于城上，想趁夜遁走。可这一次，往哪走？",
+        "options": [
+          {
+            "id": "maicheng",
+            "label": "弃城突围，走临沮入川",
+            "historical": true,
+            "requires": {
+              "flag": "jingzhou_shi",
+              "why": "荆州未失，后路尚在，何必弃军而走"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "maicheng"
+              },
+              {
+                "type": "troops",
+                "army": "guan_yu",
+                "delta": -9000
+              },
+              {
+                "type": "state",
+                "army": "guan_yu",
+                "state": "溃散",
+                "why": "兵皆解散，唯十余骑从"
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": -25
+              }
+            ],
+            "reply": "兵皆解散，唯十余骑从。十二月，潘璋司马马忠获你与关平于临沮。父子俱死，荆州遂为吴有。"
+          },
+          {
+            "id": "pocheng",
+            "label": "并力攻樊城，破之而后回师",
+            "historical": false,
+            "requires": {
+              "flag": "kunfan",
+              "why": "樊城未至粮尽，此时强攻只是拿人去填城壕"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "fan_po"
+              },
+              {
+                "type": "city",
+                "city": "fancheng",
+                "faction": "liu"
+              },
+              {
+                "type": "troops",
+                "army": "cao_ren",
+                "delta": -3000
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -20
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": 14
+              }
+            ],
+            "reply": "樊城破了。曹仁带着几十骑弃城而走，满宠在城头烧了最后一批文书。汉水以南，再无曹家的旗——而你身后，江陵的城门还开着。"
+          },
+          {
+            "id": "xichuan",
+            "label": "弃荆州，突围西走，奔西川",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "xichuan"
+              },
+              {
+                "type": "troops",
+                "army": "guan_yu",
+                "delta": -6000
+              },
+              {
+                "type": "morale",
+                "faction": "liu",
+                "delta": -14
+              }
+            ],
+            "reply": "你带着残兵往西。身后是荆州，前面是三峡。走过去了，人是活的，地是丢的——这一趟回去，你连江陵的城门都不敢看。",
+            "requires": {
+              "flag": "jingzhou_shi",
+              "why": "荆州尚在，弃之何往"
+            }
+          }
+        ]
+      }
+    ],
+    "mirror": {
+      "cao": [
+        {
+          "id": "m_dashui",
+          "turn": 3,
+          "title": "大水",
+          "text": "汉水暴涨，于禁七军屯于低洼。樊城城墙只露出几尺。",
+          "options": [
+            {
+              "id": "yan",
+              "label": "七军仍屯低洼，待水退",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "yu_jin",
+                  "delta": -36000
+                },
+                {
+                  "type": "state",
+                  "army": "yu_jin",
+                  "state": "溃散",
+                  "why": "汉水暴涨，七军尽没"
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": -16
+                },
+                {
+                  "type": "troops",
+                  "army": "cao_ren",
+                  "delta": -3000
+                }
+              ],
+              "reply": "一夜之间，七军成了鱼鳖。于禁降了 —— 樊城只剩曹仁几千人，站在水里。"
+            },
+            {
+              "id": "yi",
+              "label": "急移七军于高地，弃其辎重",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "yu_jin",
+                  "delta": -6000
+                },
+                {
+                  "type": "supply",
+                  "faction": "cao",
+                  "delta": -300
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": -2
+                }
+              ],
+              "reply": "七军上了高地，辎重全泡在水里。人还在 —— 三万人，还能打。"
+            },
+            {
+              "id": "che",
+              "label": "撤七军还宛城，只留曹仁守樊",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "yu_jin",
+                  "delta": -2000
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": -4
+                },
+                {
+                  "type": "flag",
+                  "name": "chejun"
+                }
+              ],
+              "reply": "七军退回宛城。樊城的兵少了，可水也淹不着了 —— 关羽拿下一座空城，也没什么可得。"
+            }
+          ]
+        },
+        {
+          "id": "m_lianwu",
+          "turn": 5,
+          "title": "联孙权",
+          "text": "司马懿、蒋济说：孙权不愿关羽得志，可遣使许以江南之地，令其蹑其后。",
+          "options": [
+            {
+              "id": "lian",
+              "label": "许孙权以江南，令袭关羽之后",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "flag",
+                  "name": "sun_xi"
+                },
+                {
+                  "type": "city",
+                  "city": "jiangling",
+                  "faction": "wu"
+                },
+                {
+                  "type": "city",
+                  "city": "gongan",
+                  "faction": "wu"
+                },
+                {
+                  "type": "troops",
+                  "army": "guan_yu",
+                  "delta": -6000
+                },
+                {
+                  "type": "morale",
+                  "faction": "liu",
+                  "delta": -14
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": 8
+                },
+                {
+                  "type": "supply",
+                  "faction": "cao",
+                  "delta": -100
+                }
+              ],
+              "reply": "使者往东去了。关羽还在樊城城下 —— 他不知道，自己的后门已经被人推开。"
+            },
+            {
+              "id": "zi",
+              "label": "自守待变，不求吴",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": -2
+                },
+                {
+                  "type": "supply",
+                  "faction": "cao",
+                  "delta": -200
+                }
+              ],
+              "reply": "你不求人。樊城自己撑 —— 撑一天是一天。"
+            },
+            {
+              "id": "qiu",
+              "label": "遣使求孙权出兵，许以荆州",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "flag",
+                  "name": "sun_xi"
+                },
+                {
+                  "type": "city",
+                  "city": "gongan",
+                  "faction": "wu"
+                },
+                {
+                  "type": "morale",
+                  "faction": "liu",
+                  "delta": -6
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": 3
+                }
+              ],
+              "reply": "你把荆州许了出去。孙权回信很快 —— 快得像早就在等这封信。"
+            }
+          ]
+        },
+        {
+          "id": "m_xuhuang",
+          "turn": 7,
+          "title": "徐晃解围",
+          "text": "徐晃新兵至，诸将请待。晃曰：贼围堑鹿角十重，吾兵少，当长驱而进。",
+          "options": [
+            {
+              "id": "changqu",
+              "label": "长驱直入，解樊城之围",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "guan_yu",
+                  "delta": -6000
+                },
+                {
+                  "type": "morale",
+                  "faction": "liu",
+                  "delta": -12
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": 8
+                },
+                {
+                  "type": "city",
+                  "city": "xiangyang",
+                  "faction": "cao"
+                }
+              ],
+              "reply": "徐晃一路冲进去，连破十重鹿角。樊城的围，解了。"
+            },
+            {
+              "id": "huan",
+              "label": "缓进，待其自疲",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "guan_yu",
+                  "delta": -2000
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": 2
+                }
+              ],
+              "reply": "你按兵不动。关羽的粮一天比一天紧 —— 可樊城也在水里泡着。"
+            },
+            {
+              "id": "ji",
+              "label": "急攻围头，直取关羽本营",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "guan_yu",
+                  "delta": -8000
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": 6
+                },
+                {
+                  "type": "troops",
+                  "army": "cao_ren",
+                  "delta": -2000
+                }
+              ],
+              "reply": "你直取围头。关羽回身迎战 —— 樊城的围松了，可曹仁的兵也快打光了。"
+            }
+          ]
+        }
+      ],
+      "wu": [
+        {
+          "id": "m_lukou",
+          "turn": 3,
+          "title": "陆口",
+          "text": "关羽围樊城，荆州空虚。吕蒙称病还建业，陆逊代之，致书关羽，辞极卑下。",
+          "options": [
+            {
+              "id": "zhuang",
+              "label": "令吕蒙称病，陆逊代任，卑辞骄之",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "liu",
+                  "delta": 4
+                },
+                {
+                  "type": "morale",
+                  "faction": "wu",
+                  "delta": 2
+                },
+                {
+                  "type": "flag",
+                  "name": "lukou"
+                }
+              ],
+              "reply": "陆逊的信写得极谦卑。关羽看完，笑了一声，把后方的兵调去了樊城。"
+            },
+            {
+              "id": "qin",
+              "label": "亲督军，直取荆州",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "wu",
+                  "delta": 4
+                },
+                {
+                  "type": "morale",
+                  "faction": "liu",
+                  "delta": -2
+                }
+              ],
+              "reply": "你不藏了。江边的战船一字排开 —— 关羽也把后方的兵收了回去。"
+            },
+            {
+              "id": "guan",
+              "label": "观望，待两家两败",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "wu",
+                  "delta": -2
+                },
+                {
+                  "type": "supply",
+                  "faction": "wu",
+                  "delta": 80
+                }
+              ],
+              "reply": "你按兵不动。樊城那边打得越久，你的粮就越足 —— 可荆州的门，也在慢慢关上。"
+            }
+          ]
+        },
+        {
+          "id": "m_baiyi",
+          "turn": 5,
+          "title": "白衣",
+          "text": "关羽尽调后方之兵赴樊城。江陵、公安，只剩糜芳、傅士仁。",
+          "options": [
+            {
+              "id": "baiyi",
+              "label": "白衣渡江，袭其后方",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "city",
+                  "city": "jiangling",
+                  "faction": "wu"
+                },
+                {
+                  "type": "city",
+                  "city": "gongan",
+                  "faction": "wu"
+                },
+                {
+                  "type": "morale",
+                  "faction": "liu",
+                  "delta": -20
+                },
+                {
+                  "type": "troops",
+                  "army": "mi_fang",
+                  "delta": -2500
+                },
+                {
+                  "type": "troops",
+                  "army": "shi_ren",
+                  "delta": -1500
+                }
+              ],
+              "reply": "商船靠岸，白衣的人下了船。江陵、公安，一座接一座开了门 —— 关羽的家，没了。"
+            },
+            {
+              "id": "zheng",
+              "label": "正面取江陵，不藏兵",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "lv_meng",
+                  "delta": -3000
+                },
+                {
+                  "type": "morale",
+                  "faction": "liu",
+                  "delta": -4
+                }
+              ],
+              "reply": "战船靠岸，正面攻城。江陵守了两天 —— 可这两天，够关羽回师了。"
+            },
+            {
+              "id": "dai",
+              "label": "待关羽回师，半道邀击",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "wu",
+                  "delta": -2
+                },
+                {
+                  "type": "morale",
+                  "faction": "liu",
+                  "delta": 3
+                }
+              ],
+              "reply": "你等他从樊城回来。路上打，比城下打省力 —— 但他也可能不回来。"
+            }
+          ]
+        },
+        {
+          "id": "m_maicheng",
+          "turn": 7,
+          "title": "麦城",
+          "text": "关羽退守麦城，兵少粮尽，遣使请降。",
+          "options": [
+            {
+              "id": "qin",
+              "label": "断其归路，擒关羽",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "guan_yu",
+                  "delta": -20000
+                },
+                {
+                  "type": "state",
+                  "army": "guan_yu",
+                  "state": "溃散",
+                  "why": "归路被断，父子俱没"
+                },
+                {
+                  "type": "city",
+                  "city": "maicheng",
+                  "faction": "wu"
+                },
+                {
+                  "type": "city",
+                  "city": "weitou",
+                  "faction": "wu"
+                },
+                {
+                  "type": "morale",
+                  "faction": "wu",
+                  "delta": 10
+                }
+              ],
+              "reply": "潘璋断了他的归路。麦城破了，关羽父子被擒 —— 荆州，回来了。"
+            },
+            {
+              "id": "fang",
+              "label": "网开一面，纵其西走",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "wu",
+                  "delta": -4
+                },
+                {
+                  "type": "morale",
+                  "faction": "liu",
+                  "delta": 2
+                }
+              ],
+              "reply": "你放开西门。关羽往西去了 —— 荆州还是你的，可这个人还活着。"
+            },
+            {
+              "id": "quan",
+              "label": "遣使劝降，许其不死",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "guan_yu",
+                  "delta": -5000
+                },
+                {
+                  "type": "morale",
+                  "faction": "liu",
+                  "delta": -6
+                }
+              ],
+              "reply": "使者去了，回来说：关羽背对着他，一句话也没说。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

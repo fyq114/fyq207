@@ -1,0 +1,1525 @@
+{
+  "id": "tongguan",
+  "name": "潼关之战",
+  "year": 211,
+  "max_turn": 12,
+  "terrain": "关陇",
+  "weather": "晴",
+  "intro": "关西铁骑冲阵，曹操几为所擒。正面打不赢，就只能从人心上拆——离间一封涂改过的信。",
+  "prologue": {
+    "kicker": "汉 建 安 十 六 年 · 公 元 二 一 一 年",
+    "lead": "赤壁之后三年，曹操没有再下江，而是回头收拾北方。建安十六年三月，他遣钟繇讨张鲁——路要过关中。关中诸将疑其名为讨张鲁、实为袭己，十部之众遂合。",
+    "timeline": [
+      {
+        "when": "建安十三年（208）",
+        "what": "赤壁之败。曹操退保南郡，恐朝廷有变，遂还北方。此后数年，他不谈江南，只谈关陇。"
+      },
+      {
+        "when": "建安十五年（210）",
+        "what": "筑铜雀台，下令求贤，不问出身。北方已定，唯关中未服——那里有天下最精的骑兵。"
+      },
+      {
+        "when": "建安十六年 · 三月",
+        "what": "遣司隶校尉钟繇讨张鲁于汉中，使夏侯渊等出河东，与繇会。关中诸将大疑：讨张鲁何以要过我的地界？"
+      },
+      {
+        "when": "建安十六年 · 四月至六月",
+        "what": "马超、韩遂、侯选、程银、杨秋等十部俱反，众十余万，屯潼关。又各遣子为质，求以河为界。曹操不许。"
+      },
+      {
+        "when": "建安十六年 · 七月",
+        "what": "曹操自邺南征，议者皆曰：关西兵精，又习长矛，非精选前锋不可当。公曰：战在我，非在贼也。"
+      },
+      {
+        "when": "建安十六年 · 八月",
+        "what": "公至潼关，与贼夹关而军。关城北临大河，南据高原，一夫守之，千军难过——正面，是打不进去的。"
+      }
+    ],
+    "stake": "关西之兵，天下精骑。曹操十万，关中十万，兵力相当；可平原上一冲阵，步卒挡不住骑兵。这是一场不能在正面赢的仗：强攻则挫，求和则养患。",
+    "order": "你执曹操。中军自弘农向潼关，徐晃先驱屯洛阳，曹仁护粮于许都。马超以精骑屯潼关，韩遂与庞德在渭南，长安是关中军的粮仓。"
+  },
+  "history": {
+    "title": "潼关始末",
+    "lead": "建安十六年，曹操以十万之众西征关中。对面也是十万，而且是最善冲阵的关西骑兵。这一战他一次都没打算在正面赢——他要的是把敌人从关城里请出来，再把已经合起来的十部拆开。",
+    "chapters": [
+      {
+        "when": "建安十六年 · 三月至七月",
+        "title": "关中之疑",
+        "text": "曹操遣钟繇讨张鲁，使夏侯渊出河东与会。关中诸将闻大军西行，皆疑其袭己。马超、韩遂遂合侯选、程银、杨秋等十部，众十余万，屯于潼关。诸将请以兵讨之，公曰：关中诸将，本无大志，特为自保耳。若急之，其势必合。乃亲将击之。"
+      },
+      {
+        "when": "建安十六年 · 八月",
+        "title": "潼关之下",
+        "text": "公至潼关，与贼夹关而军。关城北临大河，南据高原，关道狭隘，一夫守之，千军难过。诸将请急攻，公不许，而悉众向潼关，示以必攻之势——暗地里，已使徐晃、朱灵将四千人自蒲阪津夜渡，营于河西。贼悉众来守潼关，河西遂虚。"
+      },
+      {
+        "when": "建安十六年 · 闰八月",
+        "title": "北渡之危",
+        "text": "公自潼关北渡。船少，士卒争舟，公独与许褚及虎士百余人留南岸断后。马超率步骑万余赴之，矢下如雨。公据胡床不动，许褚扶公上船，船工中流矢死，褚左手举马鞍蔽公，右手撑船，仅乃得渡。校尉丁斐纵牛马以饵贼，贼乱取牛马，公乃得脱。是日，公几为超所擒。"
+      },
+      {
+        "when": "建安十六年 · 闰八月",
+        "title": "诸将问故",
+        "text": "既济，诸将问：初贼守潼关，渭北道缺，公不从河东击冯翊，而反守潼关，引日而后北渡，何也？公曰：贼守潼关，若吾入河东，贼必引兵守诸津，则西河未可渡也。吾故盛兵向潼关，贼悉众南守，西河之备虚，故徐晃、朱灵得渡。既渡，贼不能与我争西河，吾军遂得北渡。此所谓示之以弱、骄之以利也。"
+      },
+      {
+        "when": "建安十六年 · 九月",
+        "title": "渭南相持",
+        "text": "公循河而南，据渭南为营。关中骑卒日夜叩营，公令坚壁不出，士卒皆愤，请战者日数至。公曰：贼兵精，然转粮自关中，道远而难继；我但坚守，不过百日，其众自溃。时关中诸部本以利合，久顿于外，粮日益少，人心日益离。"
+      },
+      {
+        "when": "建安十六年 · 九月",
+        "title": "伪许其和",
+        "text": "超等果以粮尽，遣使请割河西之地以和，且欲遣子为质。公问计于贾诩，诩曰：离之而已。公曰：解。乃伪许其和，而约与韩遂相见。遂与公旧相识，遂请与公语。"
+      },
+      {
+        "when": "建安十六年 · 九月",
+        "title": "阵前交语",
+        "text": "公与遂交马而语，移时，不及军事，但说京都旧故，拊手欢笑。既罢，超等问遂：曹公何言？遂曰：无所言。超等疑之。他日，公又与遂书，多所点窜，如遂改定者；超等见书，愈疑遂。由是关中诸将互相猜贰，兵虽合而心已离。"
+      },
+      {
+        "when": "建安十六年 · 九月",
+        "title": "渭南之战",
+        "text": "公乃与超期战：先以轻兵挑之，贼悉众来攻，良久，公纵虎骑夹击，大破之。成宜、李堪等皆死，韩遂、马超走凉州，杨秋奔安定。关中遂平。公曰：关中长远，若贼各依险阻，征之不一二年不可定也。今皆来集，其众虽多，莫相归服，军无适主，一举可灭，为功差易。"
+      }
+    ],
+    "aftermath": "潼关之胜，不在兵多。十万对十万，正面无可胜之理——所以他一次都没打算在正面赢。佯攻潼关、潜渡蒲阪，是把敌人从关城里请出来；阵前叙旧、涂改书信，是把已经合起来的十部再拆开。真正的胜负手，是贾诩那两个字：离之。关西之众非不精，只是以利合者，必以利散。"
+  },
+  "rules": {
+    "粮草权重": 1.7,
+    "关键点": "tongguan",
+    "地名注": "潼关当东西大道，北临黄河、南据高原；蒲阪津在其北，为渡河之所；渭南在渭水之南，是决战之地",
+    "史实约束": "关西兵精骑，正面难与争锋；曹操佯攻潼关、潜渡蒲阪，再以离间拆其同盟",
+    "玩家势力": "cao",
+    "内讧势力": "han",
+    "内讧概率": 0.12,
+    "同盟": [
+      {
+        "id": "guanzhong",
+        "name": "关中联军",
+        "members": [
+          "ma",
+          "han"
+        ]
+      }
+    ],
+    "AI": {
+      "说明": "关西诸部起兵，本为守关中而拒曹操，据潼关、屯渭南，只求把关东之兵挡在关外，不曾东出争锋。马超性急敢战，韩遂老于兵事而部众不一。",
+      "factions": {
+        "ma": {
+          "进取": 0.72,
+          "性情": 0.45,
+          "劫粮": 0.35
+        },
+        "han": {
+          "进取": 0.3,
+          "性情": 0.3,
+          "劫粮": 0.25
+        },
+        "cao": {
+          "进取": 0.6,
+          "性情": 0.3,
+          "劫粮": 0.55
+        }
+      },
+      "守拙": [
+        {
+          "faction": "ma",
+          "forbid": "攻城",
+          "至回合": 3,
+          "限攻": [
+            "hongnong"
+          ],
+          "开闸旗标": "duhe",
+          "why": "关西之兵为守关中而起，据潼关以拒曹操，不肯弃险东出。曹军若已入关，则必争弘农以断其归路。"
+        },
+        {
+          "faction": "han",
+          "forbid": "攻城",
+          "至回合": 12,
+          "限攻": [
+            "hongnong"
+          ],
+          "why": "韩遂老于西州，部众不一，只求保渭南之屯，不争一时之锋。"
+        }
+      ]
+    },
+    "可扮演": [
+      {
+        "faction": "cao",
+        "fate": "胜",
+        "stance": "攻",
+        "brief": "你带十万西来，对面是关西铁骑。正面撞，你撞不过 —— 所以你要让他们自己散开。",
+        "难度": "中",
+        "难由": "十万对十万，正面撞不过关西铁骑、潼关又是一夫当关 —— 你的胜机在离间，不在野战"
+      },
+      {
+        "faction": "ma",
+        "fate": "败",
+        "stance": "守",
+        "brief": "五万铁骑守在潼关。曹操怕的不是你的兵，是你和韩遂两个人站在一起。他这一路来，只为把你们分开。",
+        "难度": "中",
+        "难由": "铁骑在关、地势在你这边 —— 可联军十部各听各的，曹操只要买通一张嘴"
+      },
+      {
+        "faction": "han",
+        "fate": "败",
+        "stance": "守",
+        "brief": "你和马超各带一军守着关中，合起来才挡得住曹操。他派人来跟你说话 —— 只说几句话，不用打，就能把你们拆开。",
+        "难度": "难",
+        "难由": "三万人是联军里薄的那一半，且史书里先被说动的就是你"
+      }
+    ],
+    "镜像整备": 1,
+    "镜像整备注": "大军初至，前 1 旬在途未集 —— 先定方略，再言攻城"
+  },
+  "factions": {
+    "cao": {
+      "id": "cao",
+      "name": "曹操",
+      "ruler": "曹操",
+      "color": "#4a7ba7",
+      "morale_base": 64,
+      "traits": {
+        "兵精": 1.1,
+        "挟天子": 1.03,
+        "骑战": 0.9
+      }
+    },
+    "ma": {
+      "id": "ma",
+      "name": "马超",
+      "ruler": "马超",
+      "color": "#b03a2e",
+      "morale_base": 74,
+      "traits": {
+        "骑战": 1.3,
+        "兵精": 1.06,
+        "据险": 1.2
+      }
+    },
+    "han": {
+      "id": "han",
+      "name": "韩遂",
+      "ruler": "韩遂",
+      "color": "#c08a3e",
+      "morale_base": 56,
+      "traits": {
+        "骑战": 1.08,
+        "令不一": 0.86,
+        "据险": 1.06
+      }
+    }
+  },
+  "cities": {
+    "anding": {
+      "id": "anding",
+      "name": "安定",
+      "faction_id": "ma",
+      "x": 12,
+      "y": 1,
+      "wall": 55,
+      "farmland": 2,
+      "population": 30000,
+      "store": 300
+    },
+    "puban": {
+      "id": "puban",
+      "name": "蒲阪津",
+      "faction_id": "ma",
+      "x": 7,
+      "y": 2,
+      "wall": 30,
+      "farmland": 1,
+      "population": 6000,
+      "store": 120,
+      "terrain": "水"
+    },
+    "changan": {
+      "id": "changan",
+      "name": "长安",
+      "faction_id": "han",
+      "x": 13,
+      "y": 4,
+      "wall": 85,
+      "farmland": 4,
+      "population": 120000,
+      "store": 1000
+    },
+    "hongnong": {
+      "id": "hongnong",
+      "name": "弘农",
+      "faction_id": "cao",
+      "x": 6,
+      "y": 6,
+      "wall": 60,
+      "farmland": 2,
+      "population": 30000,
+      "store": 260
+    },
+    "tongguan": {
+      "id": "tongguan",
+      "name": "潼关",
+      "faction_id": "ma",
+      "x": 9,
+      "y": 6,
+      "wall": 95,
+      "farmland": 1,
+      "population": 8000,
+      "store": 320,
+      "terrain": "关"
+    },
+    "luoyang": {
+      "id": "luoyang",
+      "name": "洛阳",
+      "faction_id": "cao",
+      "x": 4,
+      "y": 8,
+      "wall": 85,
+      "farmland": 3,
+      "population": 70000,
+      "store": 520
+    },
+    "xu": {
+      "id": "xu",
+      "name": "许都",
+      "faction_id": "cao",
+      "x": 1,
+      "y": 9,
+      "wall": 90,
+      "farmland": 4,
+      "population": 150000,
+      "store": 900
+    },
+    "weinan": {
+      "id": "weinan",
+      "name": "渭南",
+      "faction_id": "han",
+      "x": 11,
+      "y": 10,
+      "wall": 45,
+      "farmland": 3,
+      "population": 40000,
+      "store": 420,
+      "terrain": "原"
+    }
+  },
+  "armies": {
+    "cao_main": {
+      "id": "cao_main",
+      "name": "曹操中军",
+      "faction_id": "cao",
+      "troops": 58000,
+      "morale": 66,
+      "food": 70,
+      "fatigue": 4,
+      "commander": "曹操",
+      "command": 90,
+      "state": "待命",
+      "location": "hongnong"
+    },
+    "cao_xu": {
+      "id": "cao_xu",
+      "name": "徐晃先遣",
+      "faction_id": "cao",
+      "troops": 22000,
+      "morale": 72,
+      "food": 50,
+      "fatigue": 2,
+      "commander": "徐晃",
+      "command": 84,
+      "state": "待命",
+      "location": "luoyang"
+    },
+    "cao_ren": {
+      "id": "cao_ren",
+      "name": "曹仁护粮",
+      "faction_id": "cao",
+      "troops": 20000,
+      "morale": 64,
+      "food": 60,
+      "fatigue": 0,
+      "commander": "曹仁",
+      "command": 80,
+      "state": "防守",
+      "location": "xu"
+    },
+    "ma_main": {
+      "id": "ma_main",
+      "name": "马超铁骑",
+      "faction_id": "ma",
+      "troops": 52000,
+      "morale": 76,
+      "food": 60,
+      "fatigue": 5,
+      "commander": "马超",
+      "command": 90,
+      "state": "防守",
+      "location": "tongguan"
+    },
+    "ma_de": {
+      "id": "ma_de",
+      "name": "庞德部",
+      "faction_id": "ma",
+      "troops": 18000,
+      "morale": 70,
+      "food": 45,
+      "fatigue": 3,
+      "commander": "庞德",
+      "command": 82,
+      "state": "防守",
+      "location": "weinan"
+    },
+    "han_main": {
+      "id": "han_main",
+      "name": "韩遂部",
+      "faction_id": "han",
+      "troops": 30000,
+      "morale": 56,
+      "food": 45,
+      "fatigue": 5,
+      "commander": "韩遂",
+      "command": 66,
+      "state": "防守",
+      "location": "weinan"
+    }
+  },
+  "supply": {
+    "cao": {
+      "stock": 900,
+      "capacity": 4200,
+      "route": 0.74,
+      "hub": "xu"
+    },
+    "ma": {
+      "stock": 700,
+      "capacity": 1600,
+      "route": 0.7,
+      "hub": "tongguan"
+    },
+    "han": {
+      "stock": 260,
+      "capacity": 900,
+      "route": 0.6,
+      "hub": "changan"
+    }
+  },
+  "script": {
+    "note": "史实骨架 + 有限分叉。historical=true 的选项是史书上的选择。离间要一缕一缕地做：先伪许其和，才有阵前交语；先离间，才谈得上决战。",
+    "beats": [
+      {
+        "id": "guanzhong",
+        "turn": 1,
+        "title": "关中之变",
+        "text": "三月，遣钟繇讨张鲁，使夏侯渊出河东。关中诸将闻大军西行，皆疑其袭己：马超、韩遂合十部之众十余万，屯于潼关。众议汹汹，或请速讨，或请缓之。",
+        "options": [
+          {
+            "id": "go",
+            "label": "亲率大军西征，一战定之",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "qinzheng"
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": 4
+              },
+              {
+                "type": "supply",
+                "faction": "cao",
+                "delta": -60
+              }
+            ],
+            "reply": "公曰：关中诸将，本无大志，特为自保耳。若急之，其势必合；缓之，则自相疑贰。乃自将击之。"
+          },
+          {
+            "id": "send",
+            "label": "遣一上将讨之，公居中调度",
+            "historical": false,
+            "effects": [
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -5
+              },
+              {
+                "type": "troops",
+                "army": "cao_main",
+                "delta": -3000
+              }
+            ],
+            "reply": "关中诸部闻朝廷只遣偏师，益无所惮，合兵愈急。前锋与贼小战，不利。"
+          }
+        ]
+      },
+      {
+        "id": "tongguan",
+        "turn": 2,
+        "title": "急攻潼关",
+        "text": "公至弘农，前临潼关。关城北临大河，南据高原，关道狭隘，一夫守之，千军难过。诸将请急攻，曰：贼若入关而守，关中之民必附之。",
+        "options": [
+          {
+            "id": "feint",
+            "label": "盛兵向潼关，潜遣徐晃、朱灵渡蒲阪津",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "shengdong"
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": 2
+              }
+            ],
+            "reply": "公悉众向潼关，示以必攻。贼果悉众南守。暗地里，徐晃、朱灵已以四千人自蒲阪津夜渡，营于河西——贼的背后，已经有我的人了。"
+          },
+          {
+            "id": "storm",
+            "label": "并力急攻，先破关城",
+            "historical": false,
+            "effects": [
+              {
+                "type": "troops",
+                "army": "cao_main",
+                "delta": -7000
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -8
+              },
+              {
+                "type": "morale",
+                "faction": "ma",
+                "delta": 3
+              }
+            ],
+            "reply": "仰攻关城，矢石交下，士卒死伤相枕。关西骑卒自高原驰突而下，我军不能立。关，打不进去。"
+          }
+        ]
+      },
+      {
+        "id": "duhe",
+        "turn": 3,
+        "title": "蒲阪之夜",
+        "text": "徐晃既渡，比明而营栅已立。公自潼关北渡，船少，士卒争舟。马超率步骑万余赴之，矢下如雨——这是半渡，是兵法上最凶的一刻。",
+        "options": [
+          {
+            "id": "secure",
+            "label": "先遣精锐据河西为营，大军继之",
+            "historical": true,
+            "requires": {
+              "flag": "shengdong",
+              "why": "未分兵佯攻潼关，关西骑卒全在河岸，此时渡河必为半渡所击"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "duhe"
+              },
+              {
+                "type": "troops",
+                "army": "cao_xu",
+                "delta": -1200
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": 6
+              },
+              {
+                "type": "route",
+                "faction": "cao",
+                "delta": 0.06
+              }
+            ],
+            "reply": "公令将士先据河西为营，大军次之。超等追至，见营垒已成，乃退。公曰：贼所以不敢击我者，以我营在河西也。渡河是过河，不是攻城——河西一片滩头，不夺他一城一地；夺的是「我过得去，你不能不来」。"
+          },
+          {
+            "id": "rush",
+            "label": "全军一拥而渡，争舟而进",
+            "historical": false,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "duhe"
+              },
+              {
+                "type": "troops",
+                "army": "cao_main",
+                "delta": -9000
+              },
+              {
+                "type": "troops",
+                "army": "cao_xu",
+                "delta": -2500
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -12
+              },
+              {
+                "type": "route",
+                "faction": "cao",
+                "delta": -0.08
+              }
+            ],
+            "reply": "半渡而击，士卒溺死者众。公赖丁斐纵牛马以饵贼，贼乱取牛马，公乃得脱，须发皆焦。所谓几为超所擒，就是这一日。"
+          }
+        ]
+      },
+      {
+        "id": "wengu",
+        "turn": 4,
+        "title": "诸将问故",
+        "text": "既济，诸将问：初贼守潼关，渭北道缺，公不从河东击冯翊，而反守潼关，引日而后北渡，何也？",
+        "options": [
+          {
+            "id": "explain",
+            "label": "示之以弱，骄之以利——先让贼把兵都堆到潼关",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "shiruo"
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": 5
+              },
+              {
+                "type": "morale",
+                "faction": "ma",
+                "delta": -2
+              }
+            ],
+            "reply": "公曰：贼守潼关，若吾入河东，贼必引兵守诸津，西河未可渡也。吾故盛兵向潼关，贼悉众南守，西河之备虚，故二将得渡。此所谓示之以弱也。诸将乃服。"
+          },
+          {
+            "id": "haste",
+            "label": "不必多言，趁其未集，疾趋渭南",
+            "historical": false,
+            "effects": [
+              {
+                "type": "troops",
+                "army": "cao_main",
+                "delta": -2500
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -3
+              }
+            ],
+            "reply": "疾行无备，为贼游骑所邀，折兵数千。军中颇有怨言：丞相自有主张，何必问我。"
+          }
+        ]
+      },
+      {
+        "id": "weinan",
+        "turn": 5,
+        "title": "渭南相持",
+        "text": "公循河而南，据渭南为营。关中骑卒日夜叩营，公令坚壁不出。士卒皆愤，请战者日数至。而关中之粮，自长安转输，道远而难继。",
+        "options": [
+          {
+            "id": "hold",
+            "label": "坚壁不战，待其粮尽众离",
+            "historical": true,
+            "effects": [
+              {
+                "type": "flag",
+                "name": "jianbi"
+              },
+              {
+                "type": "supply",
+                "faction": "cao",
+                "delta": -50
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -4
+              },
+              {
+                "type": "morale",
+                "faction": "ma",
+                "delta": -3
+              },
+              {
+                "type": "morale",
+                "faction": "han",
+                "delta": -5
+              }
+            ],
+            "reply": "公曰：贼兵精，然转粮远。我但坚守，不过百日，其众自溃。诸将虽愤，莫敢言战。关西诸部久顿于外，粮日少，心日离。",
+            "requires": {
+              "flag": "duhe",
+              "why": "大军尚未渡河，还夹关而军，据不了渭南，也谈不上相持"
+            }
+          },
+          {
+            "id": "fight",
+            "label": "乘其初至，一鼓破之",
+            "historical": false,
+            "effects": [
+              {
+                "type": "troops",
+                "army": "cao_main",
+                "delta": -9000
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -10
+              },
+              {
+                "type": "morale",
+                "faction": "ma",
+                "delta": 4
+              }
+            ],
+            "reply": "关西铁骑冲阵，我军阵脚摇动，折兵近万，退保营垒。公曰：吾固知不可。"
+          }
+        ]
+      },
+      {
+        "id": "qinghe",
+        "turn": 6,
+        "title": "马超请和",
+        "text": "超等果以粮尽，遣使请割河西之地以和，且欲遣子为质。公问计于贾诩。",
+        "options": [
+          {
+            "id": "fake",
+            "label": "伪许其和，以缓其兵",
+            "historical": true,
+            "requires": {
+              "flag": "jianbi",
+              "why": "未坚壁相持，贼未疲敝，此时言和，彼必疑我"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "xuhe"
+              },
+              {
+                "type": "supply",
+                "faction": "cao",
+                "delta": -30
+              },
+              {
+                "type": "morale",
+                "faction": "ma",
+                "delta": 2
+              }
+            ],
+            "reply": "公问计于诩，诩曰：离之而已。公曰：解。乃伪许其和——和是假的，要的是他们肯来见我。"
+          },
+          {
+            "id": "refuse",
+            "label": "拒其请，示以必战",
+            "historical": false,
+            "effects": [
+              {
+                "type": "morale",
+                "faction": "ma",
+                "delta": 8
+              },
+              {
+                "type": "morale",
+                "faction": "han",
+                "delta": 4
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": 3
+              }
+            ],
+            "reply": "超等知不可和，遂合兵急攻。关中诸部本以利合：闻和则散，闻战则奋。拒之，适使之一心。"
+          }
+        ]
+      },
+      {
+        "id": "lijian",
+        "turn": 7,
+        "title": "阵前交语",
+        "text": "韩遂请与公会语。公与遂有旧，乃阵前交马，语移时，不及军事，但说京都旧故，拊手欢笑。既罢，超等问遂：曹公何言？遂曰：无所言。超等疑之。",
+        "options": [
+          {
+            "id": "divide",
+            "label": "阵前叙旧，又与遂涂改之书",
+            "historical": true,
+            "requires": {
+              "flag": "xuhe",
+              "why": "已拒其和，两军相攻，无从阵前交语"
+            },
+            "effects": [
+              {
+                "type": "flag",
+                "name": "lijian"
+              },
+              {
+                "type": "morale",
+                "faction": "han",
+                "delta": -26
+              },
+              {
+                "type": "morale",
+                "faction": "ma",
+                "delta": -16
+              },
+              {
+                "type": "troops",
+                "army": "han_main",
+                "delta": -4000
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": 4
+              }
+            ],
+            "reply": "他日，公又与遂书，多所点窜，如遂改定者。超等见书，愈疑遂。由是关中诸将互相猜贰——兵虽合，心已离。"
+          },
+          {
+            "id": "force",
+            "label": "不必用间，以力取之",
+            "historical": false,
+            "effects": [
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -3
+              },
+              {
+                "type": "morale",
+                "faction": "ma",
+                "delta": 3
+              }
+            ],
+            "reply": "公曰：吾以直取之。然十万之众据险而阵，非一日可破。军中亦有言：丞相不用贾诩之谋，何也？"
+          }
+        ]
+      },
+      {
+        "id": "juezhan",
+        "turn": 8,
+        "title": "渭南决战",
+        "text": "马超既疑韩遂，两军不复相顾。公乃与超期战：先以轻兵挑之，贼悉众来攻。此刻风吹旗脚，虎骑已张两翼。",
+        "options": [
+          {
+            "id": "pincer",
+            "label": "轻兵诱战，良久，纵虎骑夹击",
+            "historical": true,
+            "requires": {
+              "flag": "lijian",
+              "why": "关中诸部犹合，此时决战，是以十万当十万，胜负在彼不在我"
+            },
+            "effects": [
+              {
+                "type": "troops",
+                "army": "ma_main",
+                "delta": -36000
+              },
+              {
+                "type": "state",
+                "army": "ma_main",
+                "state": "溃散",
+                "why": "铁骑失其阵，自相蹂践"
+              },
+              {
+                "type": "troops",
+                "army": "ma_de",
+                "delta": -18000
+              },
+              {
+                "type": "troops",
+                "army": "han_main",
+                "delta": -21000
+              },
+              {
+                "type": "state",
+                "army": "han_main",
+                "state": "溃散",
+                "why": "韩遂部先走，众遂大溃"
+              },
+              {
+                "type": "morale",
+                "faction": "ma",
+                "delta": -30
+              },
+              {
+                "type": "morale",
+                "faction": "han",
+                "delta": -30
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": 12
+              },
+              {
+                "type": "flag",
+                "name": "weinan_win"
+              }
+            ],
+            "reply": "先以轻兵挑之，贼悉众来攻，良久，纵虎骑夹击，大破之。成宜、李堪等皆死，韩遂、马超走凉州。关中遂平。"
+          },
+          {
+            "id": "now",
+            "label": "不待其离，即刻决战",
+            "historical": false,
+            "effects": [
+              {
+                "type": "troops",
+                "army": "cao_main",
+                "delta": -14000
+              },
+              {
+                "type": "morale",
+                "faction": "cao",
+                "delta": -10
+              },
+              {
+                "type": "morale",
+                "faction": "ma",
+                "delta": 6
+              },
+              {
+                "type": "morale",
+                "faction": "han",
+                "delta": 4
+              }
+            ],
+            "reply": "十万对十万，骑卒冲阵，我军死伤甚众，退保渭南。公叹曰：贼未离而击之，是我自合其势也。"
+          }
+        ]
+      }
+    ],
+    "mirror": {
+      "ma": [
+        {
+          "id": "m_tongguan",
+          "turn": 2,
+          "title": "急攻潼关",
+          "text": "曹操盛兵向潼关，旌旗数十里。韩遂说：不如并力急攻，破其前锋。",
+          "options": [
+            {
+              "id": "jigong",
+              "label": "并力急攻潼关",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "ma",
+                  "delta": -6
+                },
+                {
+                  "type": "troops",
+                  "army": "ma_main",
+                  "delta": -8000
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": 4
+                }
+              ],
+              "reply": "你攻的是关。徐晃、朱灵已经从蒲阪津过了河 —— 曹操把旗子插在关前，人却去了河西。"
+            },
+            {
+              "id": "shoupu",
+              "label": "分兵守蒲阪津，不使曹军西渡",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "ma_main",
+                  "delta": -2000
+                },
+                {
+                  "type": "morale",
+                  "faction": "ma",
+                  "delta": 4
+                },
+                {
+                  "type": "flag",
+                  "name": "shoupu"
+                }
+              ],
+              "reply": "蒲阪津的渡口立起了鹿角。徐晃的船在河心转了三圈，回去了。"
+            },
+            {
+              "id": "xiqidao",
+              "label": "留韩遂守关，自率铁骑袭其粮道",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "cao_main",
+                  "delta": -6000
+                },
+                {
+                  "type": "supply",
+                  "faction": "cao",
+                  "delta": -180
+                },
+                {
+                  "type": "morale",
+                  "faction": "ma",
+                  "delta": 5
+                },
+                {
+                  "type": "flag",
+                  "name": "xiqidao"
+                }
+              ],
+              "reply": "铁骑绕到弘农以西。曹操的粮车烧了三十辆 —— 他不能再这样慢慢地等下去了。"
+            }
+          ]
+        },
+        {
+          "id": "m_qinghe",
+          "turn": 4,
+          "title": "曹操请和",
+          "text": "曹操遣使持书，愿割河东之地，各罢兵。韩遂颇有意。",
+          "options": [
+            {
+              "id": "xu",
+              "label": "许其和，欲割地而罢兵",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "ma",
+                  "delta": -6
+                },
+                {
+                  "type": "morale",
+                  "faction": "han",
+                  "delta": -10
+                },
+                {
+                  "type": "flag",
+                  "name": "zhongji2"
+                }
+              ],
+              "reply": "信写得很客气，说愿意割河东。韩遂信了 —— 你半信半疑地收了兵。两军之间，第一次有了空隙。"
+            },
+            {
+              "id": "ju",
+              "label": "拒其和，示以必战",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "ma",
+                  "delta": 6
+                },
+                {
+                  "type": "morale",
+                  "faction": "han",
+                  "delta": 4
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": -3
+                }
+              ],
+              "reply": "你把来使赶了回去。韩遂看着你，也把刀按回了鞘里。"
+            },
+            {
+              "id": "zhai",
+              "label": "许和而严备，将计就计",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "ma",
+                  "delta": 2
+                },
+                {
+                  "type": "flag",
+                  "name": "yanbei"
+                }
+              ],
+              "reply": "你回了信，说愿意谈。同时把哨探放出二十里 —— 曹操想拖，你就陪他拖，但不陪他松。"
+            }
+          ]
+        },
+        {
+          "id": "m_lijian",
+          "turn": 5,
+          "title": "阵前交语",
+          "text": "曹操单骑出阵，约韩遂叙旧。二人马上交谈良久，笑声可闻。",
+          "options": [
+            {
+              "id": "yu",
+              "label": "由韩遂与曹操阵前叙旧",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "han",
+                  "delta": -26
+                },
+                {
+                  "type": "morale",
+                  "faction": "ma",
+                  "delta": -16
+                },
+                {
+                  "type": "troops",
+                  "army": "han_main",
+                  "delta": -4000
+                }
+              ],
+              "reply": "他们说了半个时辰。曹操回阵时，还回头看了一眼 —— 那一眼，是给全军看的。你营里开始有人问：韩将军是不是有事瞒着？"
+            },
+            {
+              "id": "jue",
+              "label": "绝不与语，只以弓矢相待",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "ma",
+                  "delta": 3
+                },
+                {
+                  "type": "morale",
+                  "faction": "han",
+                  "delta": 3
+                },
+                {
+                  "type": "flag",
+                  "name": "bujiao"
+                }
+              ],
+              "reply": "曹操在阵前喊了三声，你一次也没有回头。韩遂的兵看见你如此，心也定了。"
+            }
+          ]
+        },
+        {
+          "id": "m_juezhan",
+          "turn": 6,
+          "title": "渭南决战",
+          "text": "曹操渡渭立营，以轻兵诱战。你的铁骑在营前列阵。",
+          "options": [
+            {
+              "id": "chong",
+              "label": "铁骑冲阵，一决胜负",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "ma_main",
+                  "delta": -36000
+                },
+                {
+                  "type": "state",
+                  "army": "ma_main",
+                  "state": "溃散",
+                  "why": "铁骑失其阵，自相蹂践"
+                },
+                {
+                  "type": "troops",
+                  "army": "ma_de",
+                  "delta": -18000
+                },
+                {
+                  "type": "troops",
+                  "army": "han_main",
+                  "delta": -21000
+                },
+                {
+                  "type": "state",
+                  "army": "han_main",
+                  "state": "溃散",
+                  "why": "韩遂军先散"
+                }
+              ],
+              "reply": "轻兵一触即走，你的铁骑追了进去 —— 两边忽然立起拒马。铁骑失了阵，自相蹂践。韩遂那边，先散了。"
+            },
+            {
+              "id": "tui",
+              "label": "退守安定，以骑扰其粮道",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "ma_main",
+                  "delta": -6000
+                },
+                {
+                  "type": "morale",
+                  "faction": "ma",
+                  "delta": -4
+                },
+                {
+                  "type": "supply",
+                  "faction": "cao",
+                  "delta": -250
+                },
+                {
+                  "type": "route",
+                  "faction": "cao",
+                  "delta": -0.12
+                },
+                {
+                  "type": "flag",
+                  "name": "tuianding"
+                }
+              ],
+              "reply": "渭南丢了，但铁骑还在。曹操的粮车从弘农往西，一天比一天难走 —— 他进了关中，却出不去。"
+            },
+            {
+              "id": "xi",
+              "label": "分兵袭河东，断其归路",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "cao_main",
+                  "delta": -9000
+                },
+                {
+                  "type": "supply",
+                  "faction": "cao",
+                  "delta": -200
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": -8
+                },
+                {
+                  "type": "morale",
+                  "faction": "ma",
+                  "delta": 4
+                }
+              ],
+              "reply": "你分出一万骑，绕过渭南直扑河东。曹操第一次回头看了 —— 他身后的路，比面前难走。"
+            }
+          ]
+        }
+      ],
+      "han": [
+        {
+          "id": "m_tongguan",
+          "turn": 2,
+          "title": "急攻潼关",
+          "text": "曹操盛兵向潼关，旌旗数十里。韩遂说：不如并力急攻，破其前锋。",
+          "options": [
+            {
+              "id": "jigong",
+              "label": "并力急攻潼关",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "ma",
+                  "delta": -6
+                },
+                {
+                  "type": "troops",
+                  "army": "ma_main",
+                  "delta": -8000
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": 4
+                }
+              ],
+              "reply": "你攻的是关。徐晃、朱灵已经从蒲阪津过了河 —— 曹操把旗子插在关前，人却去了河西。"
+            },
+            {
+              "id": "shoupu",
+              "label": "分兵守蒲阪津，不使曹军西渡",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "ma_main",
+                  "delta": -2000
+                },
+                {
+                  "type": "morale",
+                  "faction": "ma",
+                  "delta": 4
+                },
+                {
+                  "type": "flag",
+                  "name": "shoupu"
+                }
+              ],
+              "reply": "蒲阪津的渡口立起了鹿角。徐晃的船在河心转了三圈，回去了。"
+            },
+            {
+              "id": "xiqidao",
+              "label": "留韩遂守关，自率铁骑袭其粮道",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "cao_main",
+                  "delta": -6000
+                },
+                {
+                  "type": "supply",
+                  "faction": "cao",
+                  "delta": -180
+                },
+                {
+                  "type": "morale",
+                  "faction": "ma",
+                  "delta": 5
+                },
+                {
+                  "type": "flag",
+                  "name": "xiqidao"
+                }
+              ],
+              "reply": "铁骑绕到弘农以西。曹操的粮车烧了三十辆 —— 他不能再这样慢慢地等下去了。"
+            }
+          ]
+        },
+        {
+          "id": "m_qinghe",
+          "turn": 4,
+          "title": "曹操请和",
+          "text": "曹操遣使持书，愿割河东之地，各罢兵。韩遂颇有意。",
+          "options": [
+            {
+              "id": "xu",
+              "label": "许其和，欲割地而罢兵",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "ma",
+                  "delta": -6
+                },
+                {
+                  "type": "morale",
+                  "faction": "han",
+                  "delta": -10
+                },
+                {
+                  "type": "flag",
+                  "name": "zhongji2"
+                }
+              ],
+              "reply": "信写得很客气，说愿意割河东。韩遂信了 —— 你半信半疑地收了兵。两军之间，第一次有了空隙。"
+            },
+            {
+              "id": "ju",
+              "label": "拒其和，示以必战",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "ma",
+                  "delta": 6
+                },
+                {
+                  "type": "morale",
+                  "faction": "han",
+                  "delta": 4
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": -3
+                }
+              ],
+              "reply": "你把来使赶了回去。韩遂看着你，也把刀按回了鞘里。"
+            },
+            {
+              "id": "zhai",
+              "label": "许和而严备，将计就计",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "ma",
+                  "delta": 2
+                },
+                {
+                  "type": "flag",
+                  "name": "yanbei"
+                }
+              ],
+              "reply": "你回了信，说愿意谈。同时把哨探放出二十里 —— 曹操想拖，你就陪他拖，但不陪他松。"
+            }
+          ]
+        },
+        {
+          "id": "m_lijian",
+          "turn": 5,
+          "title": "阵前交语",
+          "text": "曹操单骑出阵，约韩遂叙旧。二人马上交谈良久，笑声可闻。",
+          "options": [
+            {
+              "id": "yu",
+              "label": "由韩遂与曹操阵前叙旧",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "han",
+                  "delta": -26
+                },
+                {
+                  "type": "morale",
+                  "faction": "ma",
+                  "delta": -16
+                },
+                {
+                  "type": "troops",
+                  "army": "han_main",
+                  "delta": -4000
+                }
+              ],
+              "reply": "他们说了半个时辰。曹操回阵时，还回头看了一眼 —— 那一眼，是给全军看的。你营里开始有人问：韩将军是不是有事瞒着？"
+            },
+            {
+              "id": "jue",
+              "label": "绝不与语，只以弓矢相待",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "morale",
+                  "faction": "ma",
+                  "delta": 3
+                },
+                {
+                  "type": "morale",
+                  "faction": "han",
+                  "delta": 3
+                },
+                {
+                  "type": "flag",
+                  "name": "bujiao"
+                }
+              ],
+              "reply": "曹操在阵前喊了三声，你一次也没有回头。韩遂的兵看见你如此，心也定了。"
+            }
+          ]
+        },
+        {
+          "id": "m_juezhan",
+          "turn": 6,
+          "title": "渭南决战",
+          "text": "曹操渡渭立营，以轻兵诱战。你的铁骑在营前列阵。",
+          "options": [
+            {
+              "id": "chong",
+              "label": "铁骑冲阵，一决胜负",
+              "historical": true,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "ma_main",
+                  "delta": -36000
+                },
+                {
+                  "type": "state",
+                  "army": "ma_main",
+                  "state": "溃散",
+                  "why": "铁骑失其阵，自相蹂践"
+                },
+                {
+                  "type": "troops",
+                  "army": "ma_de",
+                  "delta": -18000
+                },
+                {
+                  "type": "troops",
+                  "army": "han_main",
+                  "delta": -21000
+                },
+                {
+                  "type": "state",
+                  "army": "han_main",
+                  "state": "溃散",
+                  "why": "韩遂军先散"
+                }
+              ],
+              "reply": "轻兵一触即走，你的铁骑追了进去 —— 两边忽然立起拒马。铁骑失了阵，自相蹂践。韩遂那边，先散了。"
+            },
+            {
+              "id": "tui",
+              "label": "退守安定，以骑扰其粮道",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "ma_main",
+                  "delta": -6000
+                },
+                {
+                  "type": "morale",
+                  "faction": "ma",
+                  "delta": -4
+                },
+                {
+                  "type": "supply",
+                  "faction": "cao",
+                  "delta": -250
+                },
+                {
+                  "type": "route",
+                  "faction": "cao",
+                  "delta": -0.12
+                },
+                {
+                  "type": "flag",
+                  "name": "tuianding"
+                }
+              ],
+              "reply": "渭南丢了，但铁骑还在。曹操的粮车从弘农往西，一天比一天难走 —— 他进了关中，却出不去。"
+            },
+            {
+              "id": "xi",
+              "label": "分兵袭河东，断其归路",
+              "historical": false,
+              "effects": [
+                {
+                  "type": "troops",
+                  "army": "cao_main",
+                  "delta": -9000
+                },
+                {
+                  "type": "supply",
+                  "faction": "cao",
+                  "delta": -200
+                },
+                {
+                  "type": "morale",
+                  "faction": "cao",
+                  "delta": -8
+                },
+                {
+                  "type": "morale",
+                  "faction": "ma",
+                  "delta": 4
+                }
+              ],
+              "reply": "你分出一万骑，绕过渭南直扑河东。曹操第一次回头看了 —— 他身后的路，比面前难走。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
