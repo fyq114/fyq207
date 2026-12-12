@@ -1,12 +1,13 @@
-> ## 📚 本仓库包含三个相互独立的项目
+> ## 📚 本仓库包含四个相互独立的项目
 >
 > | 目录 | 项目 | 性质 | 技术栈 |
 > |---|---|---|---|
 > | `/`（根目录） | **Personal Finance Dashboard** | 个人理财看板（交互式应用） | Python / Streamlit / Plotly |
 > | [`/financing-constraints-patent-output/`](financing-constraints-patent-output/) | **融资约束与企业专利产出** | 计量经济学实证研究（论文 + 可复现代码） | Stata / Python |
 > | [`/cellular-automata-life/`](cellular-automata-life/) | **元胞自动机 · 生命游戏** | 从零手写的元胞自动机演示（交互式动画） | Python / Matplotlib |
+> | [`/sanguo-ten-battles/`](sanguo-ten-battles/) | **三国 · 十大战役** | 回合制战棋游戏（十场战役，可换势力执掌） | Python / pygame |
 >
-> 三个项目之间没有代码或数据依赖，可各自独立克隆与运行。下方为根目录项目（Personal Finance Dashboard）的说明。
+> 四个项目之间没有代码或数据依赖，可各自独立克隆与运行。下方为根目录项目（Personal Finance Dashboard）的说明。
 
 ---
 
